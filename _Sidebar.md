@@ -5,6 +5,7 @@
 - [Text](Text)
 - [Embeddings](Embeddings)
 - [Fuzzy](Fuzzy)
+- [Metrics](Metrics)
 
 ### Project
 
