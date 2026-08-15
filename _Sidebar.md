@@ -42,7 +42,6 @@
 - [0032-fbeta-substitutes-tp-predicted-and-support-algebraically](0032-fbeta-substitutes-tp-predicted-and-support-algebraically)
 - [0033-compensated-sum-is-neumaiers-variant](0033-compensated-sum-is-neumaiers-variant)
 - [0034-dropout-is-refused-for-want-of-a-user](0034-dropout-is-refused-for-want-of-a-user)
-- [README](README)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
 - [numpy](numpy)
