@@ -4,8 +4,8 @@
 
 ## Context
 
-[`R2.Score`](Metrics-regression#r2score) and
-[`ExplainedVariance.Score`](Metrics-regression#explainedvariancescore)
+[`R2.Score`](Metrics-r2-score) and
+[`ExplainedVariance.Score`](Metrics-explainedvariance-score)
 both divide by the variance of `yTrue`, both take `forceFinite`, and both were
 assumed — before this was checked against scikit-learn 1.9.0 rather than read
 off its source — to handle a zero denominator the same way. They do not.

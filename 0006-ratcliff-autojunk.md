@@ -19,7 +19,7 @@ treated as "junk" and ignored when finding matching blocks. This can change
 
 ## Consequences
 
-- For any input ≤ 200 elements, [`RatcliffObershelp.Similarity`](Text-distances#ratcliffobershelpsimilarity) is identical to
+- For any input ≤ 200 elements, [`RatcliffObershelp.Similarity`](Text-ratcliffobershelp-similarity) is identical to
   `difflib` by default (autojunk doesn't trigger).
 - Beyond 200 elements, DataNet may differ from `difflib` **by default** (but
   coincides with `difflib(autojunk=False)`). This is a deliberate choice: autojunk

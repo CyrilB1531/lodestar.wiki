@@ -108,7 +108,7 @@ a threshold written to defend them would have removed a doubling.
 
 ### The arguments moved into `MultiClassRocOptions`, a `ref struct`
 
-[`RocAuc.MultiClass`](Metrics-classification#rocaucmulticlass)
+[`RocAuc.MultiClass`](Metrics-rocauc-multiclass)
 used to take strategy, averaging, labels and sample weights as trailing
 parameters. `MaxDegreeOfParallelism` would have been a fifth, and an
 options value carries the whole set instead.
@@ -237,7 +237,7 @@ library with no performance budget to defend.
 
 ## Consequences
 
-- [`RocAuc.MultiClass`](Metrics-classification#rocaucmulticlass)'s
+- [`RocAuc.MultiClass`](Metrics-rocauc-multiclass)'s
   parameter list changed shape before the package's first release.
   `DataNet.Metrics` has never shipped, so this is a change to an
   unreleased surface; after 0.1.0 the same change would have been breaking, and
@@ -275,7 +275,7 @@ library with no performance budget to defend.
   fresh arrays, most of them on the large-object heap at that size, replaced by
   four rentals from `ArrayPool<T>.Shared`.
 - **The binary entry point pays a small unadvertised cost.**
-  [`RocAuc.Score`](Metrics-classification#rocaucscore) used to
+  [`RocAuc.Score`](Metrics-rocauc-score) used to
   allocate two fresh arrays and now rents four, because it shares
   `BinaryRoc.Scratch` with the multiclass drivers and two of the four —
   `Scratch.Binary` and `Scratch.Column`, where a driver compacts one class's

@@ -1,0 +1,10 @@
+# MeanSquaredError
+
+The average squared miss: the metric models are trained on, and the one big errors dominate.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`MeanSquaredError.Score`](Metrics-meansquarederror-score) | The mean of the squared residuals. |
+| [`MeanSquaredError.PerOutput`](Metrics-meansquarederror-peroutput) | One mean squared error per output, unreduced. |

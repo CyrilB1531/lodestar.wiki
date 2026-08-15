@@ -1,0 +1,10 @@
+# MeanAbsolutePercentageError
+
+The miss as a fraction of the truth, for targets whose scale changes from sample to sample.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`MeanAbsolutePercentageError.Score`](Metrics-meanabsolutepercentageerror-score) | The mean of `\|yTrue - yPred\| / \|yTrue\|`, with the denominator clamped away from zero. |
+| [`MeanAbsolutePercentageError.PerOutput`](Metrics-meanabsolutepercentageerror-peroutput) | One mean absolute percentage error per output, unreduced. |

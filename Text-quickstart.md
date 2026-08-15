@@ -33,9 +33,9 @@ allocated for the inputs.
 
 Each of the three has a reference entry giving its parameters, its behaviour on
 empty inputs and the trap that comes with it:
-[`Levenshtein.Distance`](Text-distances#levenshteindistance),
-[`Levenshtein.NormalizedSimilarity`](Text-distances#levenshteinnormalizedsimilarity)
-and [`Levenshtein.NormalizedDistance`](Text-distances#levenshteinnormalizeddistance).
+[`Levenshtein.Distance`](Text-levenshtein-distance),
+[`Levenshtein.NormalizedSimilarity`](Text-levenshtein-normalizedsimilarity)
+and [`Levenshtein.NormalizedDistance`](Text-levenshtein-normalizeddistance).
 
 ## Unicode: choosing the comparison unit
 

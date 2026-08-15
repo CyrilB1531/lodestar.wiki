@@ -1,0 +1,11 @@
+# RocAuc
+
+The metric for a model that outputs a score rather than a decision: how often it ranks a positive
+above a negative.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`RocAuc.Score`](Metrics-rocauc-score) | Area under the ROC curve for two classes. |
+| [`RocAuc.MultiClass`](Metrics-rocauc-multiclass) | Area under the ROC curve for more than two classes, by reducing to binary problems. |

@@ -67,10 +67,10 @@ random, weighted asks how it does on a *sample* picked at random.
 
 In C#, the mode is an enum rather than a string, so a typo is a compile error
 instead of a `ValueError` at the end of a run. One
-[`ConfusionMatrix.Compute`](Metrics-classification#confusionmatrixcompute)
+[`ConfusionMatrix.Compute`](Metrics-confusionmatrix-compute)
 pass feeds both
-[`F1.Score`](Metrics-classification#f1score) and
-[`ClassificationReport.Compute`](Metrics-classification#classificationreportcompute):
+[`F1.Score`](Metrics-f1-score) and
+[`ClassificationReport.Compute`](Metrics-classificationreport-compute):
 
 ```csharp
 using DataNet.Metrics;
@@ -84,7 +84,7 @@ Console.WriteLine(ClassificationReport.Compute(cm).ToText()); // what sklearn pr
 ```
 
 Two differences from the Python spelling are deliberate. `average=None` becomes
-[`F1.PerClass`](Metrics-classification#f1perclass), a method,
+[`F1.PerClass`](Metrics-f1-perclass), a method,
 because it returns one value per class rather than a scalar — an enum member
 cannot change its method's return type. And
 `Averaging.Binary` throws on a target with more than two classes instead of
