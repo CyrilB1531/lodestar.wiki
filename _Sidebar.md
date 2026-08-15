@@ -2,9 +2,9 @@
 
 - [Home](Home)
 
-- [Text](Text-quickstart)
-- [Embeddings](Embeddings-embeddings)
-- [Fuzzy](Fuzzy-migrating-from-rapidfuzz)
+- [Text](Text)
+- [Embeddings](Embeddings)
+- [Fuzzy](Fuzzy)
 
 ### Project
 
