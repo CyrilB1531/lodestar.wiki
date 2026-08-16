@@ -64,4 +64,5 @@ This is Unicode pitfall #1 when porting from Python; it's documented in detail i
 - [From string to vector](Text-vectorization) — bag of words, TF-IDF, cosine
 - [Semantic search with embeddings](Embeddings-embeddings)
 - [Migrating from rapidfuzz](Fuzzy-migrating-from-rapidfuzz)
+- [Which metric?](Metrics-metrics) — evaluating a model, and which number to report
 - [Python → C# equivalence table](equivalence)
