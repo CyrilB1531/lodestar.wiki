@@ -2,7 +2,7 @@
 
 ## Namespaces
 
-- [DataNet.Text.Distances](Text-distances)
+- [Lodestar.Text.Distances](Text-distances)
 
 ## Guides
 
