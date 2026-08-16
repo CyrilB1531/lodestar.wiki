@@ -8,7 +8,9 @@
 - [Embeddings](Embeddings)
   - [0.3.1](Embeddings-0.3.1-embeddings)
 - [Fuzzy](Fuzzy)
+  - [0.3.1](Fuzzy-0.3.1-migrating-from-rapidfuzz)
 - [Metrics](Metrics)
+  - [0.2.0](Metrics-0.2.0-accuracy)
 
 ### Project
 
