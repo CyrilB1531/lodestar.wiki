@@ -5,7 +5,7 @@ you installed.
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
-| `Lodestar.Text` | unreleased | [Text](Text) |
+| `Lodestar.Text` | 0.3.1 | [Text](Text) |
 | `DataNet.Embeddings` | 0.3.0 | [Embeddings](Embeddings) |
 | `DataNet.Fuzzy` | 0.3.0 | [Fuzzy](Fuzzy) |
 | `DataNet.Metrics` | 0.1.0 | [Metrics](Metrics) |

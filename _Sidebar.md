@@ -3,6 +3,7 @@
 - [Home](Home)
 
 - [Text](Text)
+  - [0.3.1](Text-0.3.1-quickstart)
 - [Embeddings](Embeddings)
 - [Fuzzy](Fuzzy)
 - [Metrics](Metrics)

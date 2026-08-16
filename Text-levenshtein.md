@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.3.1** — read [its documentation](Text-0.3.1-quickstart).
+
 # Levenshtein
 
 The edit distance most people mean when they say "how close are these two strings".
