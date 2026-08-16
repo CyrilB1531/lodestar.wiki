@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.1** — read [its documentation](Text-0.3.1-quickstart).
-
 # Hamming
 
 Position-by-position comparison: the measure for fixed-width codes, where nothing ever shifts

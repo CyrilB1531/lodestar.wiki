@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.1** — read [its documentation](Text-0.3.1-quickstart).
-
 # Distances — `Lodestar.Text.Distances`
 
 How different are two pieces of text? Every type on this page answers that, and they disagree on
