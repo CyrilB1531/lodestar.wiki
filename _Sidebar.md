@@ -49,6 +49,7 @@
 - [0033-compensated-sum-is-neumaiers-variant](0033-compensated-sum-is-neumaiers-variant)
 - [0034-dropout-is-refused-for-want-of-a-user](0034-dropout-is-refused-for-want-of-a-user)
 - [0035-a-null-pre-split-is-removed-with-invert-not-isolated](0035-a-null-pre-split-is-removed-with-invert-not-isolated)
+- [0036-a-member-may-ship-without-an-oracle-if-it-says-so](0036-a-member-may-ship-without-an-oracle-if-it-says-so)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)

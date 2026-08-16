@@ -8,4 +8,5 @@
 - [Lodestar.Metrics — classification](Metrics-classification)
 - [Lodestar.Metrics — regression](Metrics-regression)
 - [Lodestar.Metrics — clustering](Metrics-clustering)
+- [Lodestar.Metrics — ranking](Metrics-ranking)
 
