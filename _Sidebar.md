@@ -4,6 +4,7 @@
 
 - [Text](Text)
   - [0.3.1](Text-0.3.1-quickstart)
+  - [0.3.2](Text-0.3.2-quickstart)
 - [Embeddings](Embeddings)
   - [0.3.1](Embeddings-0.3.1-embeddings)
 - [Fuzzy](Fuzzy)
