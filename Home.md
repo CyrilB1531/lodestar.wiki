@@ -1,4 +1,4 @@
-# DataNet
+# Lodestar
 
 A data-science toolkit for C#/.NET. Each package documents itself, at the version
 you installed.
@@ -6,6 +6,6 @@ you installed.
 | Package | Latest released | Documentation |
 | --- | --- | --- |
 | `Lodestar.Text` | 0.3.1 | [Text](Text) |
-| `DataNet.Embeddings` | 0.3.0 | [Embeddings](Embeddings) |
-| `DataNet.Fuzzy` | 0.3.0 | [Fuzzy](Fuzzy) |
-| `DataNet.Metrics` | 0.1.0 | [Metrics](Metrics) |
+| `Lodestar.Embeddings` | unreleased | [Embeddings](Embeddings) |
+| `Lodestar.Fuzzy` | unreleased | [Fuzzy](Fuzzy) |
+| `Lodestar.Metrics` | unreleased | [Metrics](Metrics) |

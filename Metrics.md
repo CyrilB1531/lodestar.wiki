@@ -2,7 +2,7 @@
 
 ## Namespaces
 
-- [DataNet.Metrics — classification](Metrics-classification)
-- [DataNet.Metrics — regression](Metrics-regression)
-- [DataNet.Metrics — clustering](Metrics-clustering)
+- [Lodestar.Metrics — classification](Metrics-classification)
+- [Lodestar.Metrics — regression](Metrics-regression)
+- [Lodestar.Metrics — clustering](Metrics-clustering)
 
