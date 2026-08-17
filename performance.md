@@ -86,11 +86,11 @@ Short-job measurement, `[MemoryDiagnoser]` (dev machine — indicative).
 
 | Method | Mean | Allocated |
 | --- | ---: | ---: |
-| `Fuzz.Ratio` | ~2.5 µs | **0 B** |
-| `Fuzz.TokenSortRatio` | ~5.3 µs | 1.3 KB |
-| `Fuzz.TokenSetRatio` | ~15 µs | 5.6 KB |
-| `Fuzz.WRatio` | ~25 µs | 7.0 KB |
-| `Fuzz.PartialRatio` | ~460 µs | 0 B |
+| [`Fuzz.Ratio`](Fuzzy-fuzz-ratio) | ~2.5 µs | **0 B** |
+| [`Fuzz.TokenSortRatio`](Fuzzy-fuzz-tokensortratio) | ~5.3 µs | 1.3 KB |
+| [`Fuzz.TokenSetRatio`](Fuzzy-fuzz-tokensetratio) | ~15 µs | 5.6 KB |
+| [`Fuzz.WRatio`](Fuzzy-fuzz-wratio) | ~25 µs | 7.0 KB |
+| [`Fuzz.PartialRatio`](Fuzzy-fuzz-partialratio) | ~460 µs | 0 B |
 
 > `PartialRatio` is markedly slower: the current sliding-window scan is `O(n·m²)`
 > (a full Indel per window). It is correct and zero-alloc, but a bit-parallel or
