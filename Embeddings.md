@@ -6,6 +6,7 @@
 ## Namespaces
 
 - [Lodestar.Embeddings.Onnx](Embeddings-onnx)
+- [Lodestar.Embeddings.Tokenization](Embeddings-tokenization)
 
 ## Guides
 
