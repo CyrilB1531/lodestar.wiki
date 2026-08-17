@@ -41,9 +41,9 @@ implemented, never retrofitted at the end (§6.1 of the brief).
 
 | Python | Library | C# | Differences |
 | --- | --- | --- | --- |
-| `soundex(s)` | jellyfish | `Soundex.Encode(s)` | Initial letter + 3 digits. Exact parity (402 words). |
-| `metaphone(s)` | jellyfish | `Metaphone.Encode(s)` | Parity on real words; jellyfish non-word quirks not reproduced ([decision 0007](0007-metaphone-scope)). |
-| `nysiis(s)` | jellyfish | `Nysiis.Encode(s)` | Non-truncated variant. Exact parity (402 words). |
+| `soundex(s)` | jellyfish | [`Soundex.Encode(s)`](Text-soundex-encode) | Initial letter + 3 digits. Exact parity (402 words). |
+| `metaphone(s)` | jellyfish | [`Metaphone.Encode(s)`](Text-metaphone-encode) | Parity on real words; jellyfish non-word quirks not reproduced ([decision 0007](0007-metaphone-scope)). |
+| `nysiis(s)` | jellyfish | [`Nysiis.Encode(s)`](Text-nysiis-encode) | Non-truncated variant. Exact parity (402 words). |
 
 ## Lodestar.Text — sparse vectorization
 
