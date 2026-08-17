@@ -123,6 +123,11 @@ TfidfVectorizer reloaded = TfidfVectorizer.Load("model.json");
 CsrMatrix scored = reloaded.Transform(newDocuments);   // no refit
 ```
 
+Entry by entry: [`TfidfVectorizer.Save`](Text-tfidfvectorizer-save)
+writes the vocabulary and the document frequencies together, and
+[`TfidfVectorizer.Load`](Text-tfidfvectorizer-load) reads both back,
+so a reloaded model weights exactly as the original did.
+
 The equivalent of `joblib.dump` / `joblib.load`, with two differences that
 matter. The artifact is **versioned JSON, not a pickle** — it is data, never
 code, so it can be diffed, reviewed and read from a source you do not control.

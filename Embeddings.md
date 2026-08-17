@@ -3,6 +3,10 @@
 
 # Embeddings
 
+## Namespaces
+
+- [Lodestar.Embeddings.Onnx](Embeddings-onnx)
+
 ## Guides
 
 - [Semantic search with embeddings](Embeddings-embeddings)
