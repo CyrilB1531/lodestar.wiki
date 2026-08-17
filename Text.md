@@ -8,6 +8,7 @@
 - [Lodestar.Text](Text-core)
 - [Lodestar.Text.Distances](Text-distances)
 - [Lodestar.Text.Persistence](Text-persistence)
+- [Lodestar.Text.Stemming](Text-stemming)
 - [Lodestar.Text.Vectorization](Text-vectorizers)
 
 ## Guides
