@@ -29,7 +29,7 @@ TokenizationResult t = wp.Encode("playing");   // pieces: play ##ing
 ```
 
 A stock HuggingFace BERT `tokenizer.json` — `BertPreTokenizer` plus a full
-`BertNormalizer` — **is refused** by `TokenizerJsonLoader.LoadWordPiece`; that is
+`BertNormalizer` — **is refused** by [`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece); that is
 the correct outcome, not a gap, since Lodestar does not reproduce those steps.
 `VocabTxtLoader` is the route for BERT, and `LoadWordPiece` is for a `tokenizer.json`
 whose pipeline already matches Lodestar's own (see
@@ -91,10 +91,10 @@ models are refused outright.
 
 | Family | Class | How to load |
 | --- | --- | --- |
-| BERT, DistilBERT, and the WordPiece family | `WordPieceTokenizer` | `VocabTxtLoader` or `TokenizerJsonLoader.LoadWordPiece` |
-| T5, ALBERT, camemBERT, XLM-R | `SentencePieceTokenizer` | `SentencePieceModelLoader` or `TokenizerJsonLoader.LoadUnigram` |
-| GPT-2 and its byte-level descendants | `BpeTokenizer` | `BpeFilesLoader` or `TokenizerJsonLoader.LoadBpe` |
-| Llama-3, Qwen2 | `BpeTokenizer` with `BpePatterns.Llama3` / `BpePatterns.Qwen2` | `TokenizerJsonLoader.LoadBpe` |
+| BERT, DistilBERT, and the WordPiece family | `WordPieceTokenizer` | `VocabTxtLoader` or [`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece) |
+| T5, ALBERT, camemBERT, XLM-R | `SentencePieceTokenizer` | `SentencePieceModelLoader` or [`TokenizerJsonLoader.LoadUnigram`](Embeddings-tokenizerjsonloader-loadunigram) |
+| GPT-2 and its byte-level descendants | `BpeTokenizer` | `BpeFilesLoader` or [`TokenizerJsonLoader.LoadBpe`](Embeddings-tokenizerjsonloader-loadbpe) |
+| Llama-3, Qwen2 | `BpeTokenizer` with `BpePatterns.Llama3` / `BpePatterns.Qwen2` | [`TokenizerJsonLoader.LoadBpe`](Embeddings-tokenizerjsonloader-loadbpe) |
 | **Llama-2, Mistral v0.1** | **none** | — |
 
 Llama-2 and Mistral v0.1 are trained as **SentencePiece BPE with a `Metaspace`
@@ -134,10 +134,10 @@ async counterpart; a stream you pass in is never disposed for you.
 
 | File | Loader | Produces |
 | --- | --- | --- |
-| `vocab.txt` (BERT) | `VocabTxtLoader.Load` | `WordPieceVocabulary` |
-| `tokenizer.json` (HuggingFace) | `TokenizerJsonLoader.LoadWordPiece` / `.LoadUnigram` / `.LoadBpe` | `WordPieceVocabulary` / `SentencePieceVocabulary` / `BpeVocabulary` |
-| `spiece.model` (SentencePiece) | `SentencePieceModelLoader.Load` | `SentencePieceVocabulary` |
-| `vocab.json` + `merges.txt` (GPT-2) | `BpeFilesLoader.Load` | `BpeVocabulary` |
+| `vocab.txt` (BERT) | [`VocabTxtLoader.Load`](Embeddings-vocabtxtloader-load) | `WordPieceVocabulary` |
+| `tokenizer.json` (HuggingFace) | [`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece) / `.LoadUnigram` / `.LoadBpe` | `WordPieceVocabulary` / `SentencePieceVocabulary` / `BpeVocabulary` |
+| `spiece.model` (SentencePiece) | [`SentencePieceModelLoader.Load`](Embeddings-sentencepiecemodelloader-load) | `SentencePieceVocabulary` |
+| `vocab.json` + `merges.txt` (GPT-2) | [`BpeFilesLoader.Load`](Embeddings-bpefilesloader-load) | `BpeVocabulary` |
 
 ```csharp
 WordPieceVocabulary wpVocab = TokenizerJsonLoader.LoadWordPiece("tokenizer.json");
