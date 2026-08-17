@@ -6,6 +6,7 @@
 ## Namespaces
 
 - [Lodestar.Embeddings.Onnx](Embeddings-onnx)
+- [Lodestar.Embeddings.Pooling](Embeddings-pooling)
 - [Lodestar.Embeddings.Search](Embeddings-search)
 - [Lodestar.Embeddings.Tokenization](Embeddings-tokenization)
 
