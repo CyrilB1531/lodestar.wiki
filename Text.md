@@ -9,6 +9,7 @@
 - [Lodestar.Text.Distances](Text-distances)
 - [Lodestar.Text.Persistence](Text-persistence)
 - [Lodestar.Text.Phonetics](Text-phonetics)
+- [Lodestar.Text.Similarity](Text-similarity)
 - [Lodestar.Text.Stemming](Text-stemming)
 - [Lodestar.Text.Vectorization](Text-vectorizers)
 

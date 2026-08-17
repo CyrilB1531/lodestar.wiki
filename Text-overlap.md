@@ -1,0 +1,42 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
+
+# Overlap
+
+Shared q-grams over the smaller bag: `|A∩B| / min(|A|, |B|)`. Also the Szymkiewicz-Simpson
+coefficient.
+
+<!-- docs-declaration -->
+
+```csharp
+public static class Overlap
+```
+
+**Example** — containment, which is what this measure is for.
+
+```csharp
+using Lodestar.Text.Similarity;
+
+double contained = Overlap.Similarity("apple", "pineapple");  // => 1
+```
+
+**Remarks** — the size gap between the two inputs is divided away rather than charged for, which
+makes `Overlap` the right answer to "does the shorter one appear in the longer" and the wrong
+answer to "do these two agree".
+
+That is also its trap, and it is worth stating plainly: **every bag contained in another scores
+`1`**, however much extra the other holds. A one-character query scores `1` against any text
+containing that character. Reach for [`Cosine`](Text-cosine) when the extra material should still
+cost something, or [`Tversky`](Text-tversky) when the containment should be measured in one
+direction only.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`Cosine`](Text-cosine), [`Tversky`](Text-tversky),
+[the set-similarity index](Text-similarity).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`Overlap.Similarity`](Text-overlap-similarity) | Shared grams over the smaller of the two bags. |

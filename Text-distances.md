@@ -26,9 +26,8 @@ Two conventions run through the whole namespace, and knowing them saves reading 
   answer. The reasoning is in [decision 0002](0002-unicode-comparison-unit).
 
 Comparing two **bags** of words or characters, where position does not matter at all, is a
-different question. It is answered by the `Lodestar.Text.Similarity` namespace — `Jaccard`,
-`SorensenDice`, `Overlap`, `Tversky` and `Cosine` — not by anything here; its members are listed
-under [set similarity in the equivalence table](equivalence).
+different question. It is answered by the [`Lodestar.Text.Similarity`](Text-similarity) namespace —
+`Jaccard`, `SorensenDice`, `Overlap`, `Tversky` and `Cosine` — not by anything here.
 
 ## Which one do I want?
 
