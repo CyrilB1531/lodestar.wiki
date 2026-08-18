@@ -51,6 +51,7 @@
 - [0035-a-null-pre-split-is-removed-with-invert-not-isolated](0035-a-null-pre-split-is-removed-with-invert-not-isolated)
 - [0036-a-member-may-ship-without-an-oracle-if-it-says-so](0036-a-member-may-ship-without-an-oracle-if-it-says-so)
 - [0037-the-guards-run-before-the-commit](0037-the-guards-run-before-the-commit)
+- [0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it](0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
