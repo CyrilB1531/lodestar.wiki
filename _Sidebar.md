@@ -57,6 +57,7 @@
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
 - [migration](migration)
+- [nightly_run](nightly_run)
 - [numpy](numpy)
 - [pandas](pandas)
 - [performance](performance)
