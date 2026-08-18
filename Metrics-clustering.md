@@ -30,6 +30,8 @@ measured against 1.9.0 and frozen in the oracle corpus rather than reasoned abou
 | Type | What it measures |
 | --- | --- |
 | [`AdjustedRand`](Metrics-adjustedrand) | How many pairs of samples the two partitions agree about, minus what chance would give. |
+| [`AdjustedMutualInformation`](Metrics-adjustedmutualinformation) | Shared information between the two labellings, minus what chance would give — the one to use across different cluster counts. |
+| [`FowlkesMallows`](Metrics-fowlkesmallows) | The geometric mean of pair precision and pair recall, uncorrected for chance. |
 | [`Completeness`](Metrics-completeness) | Whether every sample of one class landed in the same cluster. |
 | [`Homogeneity`](Metrics-homogeneity) | Whether each cluster holds samples of a single class. |
 | [`Silhouette`](Metrics-silhouette) | How well each sample sits in its own cluster rather than the nearest other one — no reference partition needed. |
