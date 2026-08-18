@@ -50,6 +50,7 @@
 - [0034-dropout-is-refused-for-want-of-a-user](0034-dropout-is-refused-for-want-of-a-user)
 - [0035-a-null-pre-split-is-removed-with-invert-not-isolated](0035-a-null-pre-split-is-removed-with-invert-not-isolated)
 - [0036-a-member-may-ship-without-an-oracle-if-it-says-so](0036-a-member-may-ship-without-an-oracle-if-it-says-so)
+- [0037-the-guards-run-before-the-commit](0037-the-guards-run-before-the-commit)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
