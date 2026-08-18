@@ -21,8 +21,9 @@ Two families sit here, and it is worth knowing which one you are reading.
 
 ## How the parameters fit together
 
-Everything here except `MaxError` shares one shape, and reading it once saves reading it eleven
-times.
+Everything here except `MaxError` shares one shape, and reading it once saves reading it sixteen
+times. The three deviances read it with one parameter more — a `power` that moves the domain of
+validity as well as the formula — and `TweedieDeviance` has that table.
 
 ```mermaid
 flowchart TD
@@ -85,3 +86,9 @@ flowchart TD
 | [`R2`](Metrics-r2) | How much better than always predicting the mean, as a unitless score. |
 | [`RootMeanSquaredError`](Metrics-rootmeansquarederror) | `MeanSquaredError` back in the target's units. |
 | [`RootMeanSquaredLogError`](Metrics-rootmeansquaredlogerror) | `MeanSquaredLogError` back in log units. |
+| [`TweedieDeviance`](Metrics-tweediedeviance) | The deviance a squared error becomes when the target is not normally distributed. |
+| [`PoissonDeviance`](Metrics-poissondeviance) | `TweedieDeviance` at power 1 — the deviance for a count. |
+| [`GammaDeviance`](Metrics-gammadeviance) | `TweedieDeviance` at power 2 — scale-invariant, for a positive quantity. |
+| [`D2Tweedie`](Metrics-d2tweedie) | What share of a deviance the model explains, against a constant baseline. |
+| [`D2Pinball`](Metrics-d2pinball) | The same for a quantile prediction, against the best constant quantile. |
+| [`D2AbsoluteError`](Metrics-d2absoluteerror) | `D2Pinball` at the median — `R2`'s question with an outlier-proof baseline. |
