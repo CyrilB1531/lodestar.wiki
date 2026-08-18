@@ -21,8 +21,12 @@ abandons the run.
 
 **Returns** — `float[][]`, one vector of `Dimension` per input text, in input order.
 
-**Exceptions** — `ObjectDisposedException` after [`Dispose`](Embeddings-onnxtextembedder-dispose).
-`OperationCanceledException` when cancelled.
+**Exceptions** — `InvalidOperationException` from the overload taking only texts, when the
+embedder was built without a tokenizer: the other two overloads are the way to supply one.
+`OperationCanceledException` when `cancellationToken` is already cancelled, or is cancelled
+between sub-batches. `ObjectDisposedException` after
+[`Dispose`](Embeddings-onnxtextembedder-dispose), for the reason
+[`Embed`](Embeddings-onnxtextembedder-embed) gives.
 
 **Example** — the shortest path from strings to vectors.
 
