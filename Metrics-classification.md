@@ -81,12 +81,26 @@ flowchart TD
     A --> R["Looking rather than reporting:<br/>ConfusionMatrix, then ClassificationReport"]
 ```
 
+## Two of them ask about the confidence, not the answer
+
+[`Accuracy`](Metrics-accuracy) and its relatives ask whether the prediction was right, and
+[`RocAuc`](Metrics-rocauc) asks whether the ranking was. [`LogLoss`](Metrics-logloss)
+and [`BrierScore`](Metrics-brierscore) ask whether the *confidence* was honest, which is
+the question worth asking before a threshold is chosen — a model can be accurate and badly
+calibrated at once, and neither of the first two would say so.
+
+Both are proper scoring rules, so neither can be gamed by shading a probability toward the safer
+answer. They disagree only about how much one overconfident sample should matter: a probability of
+`0` for a class that occurred costs at most `1` on the Brier score and about `36` on the log loss,
+which is where its clip lands.
+
 | Type | What it is |
 | --- | --- |
 | [`Accuracy`](Metrics-accuracy) | The share of samples the model got right. |
 | [`AverageRow`](Metrics-averagerow) | One averaged line of a `ClassificationReport`. |
 | [`Averaging`](Metrics-averaging) | How per-class scores are reduced to one number. |
 | [`BalancedAccuracy`](Metrics-balancedaccuracy) | Accuracy that counts every class equally, however rare. |
+| [`BrierScore`](Metrics-brierscore) | The mean squared error of a probabilistic prediction — a confident mistake costs at most 1. |
 | [`ClassificationReport`](Metrics-classificationreport) | The per-class table, structured and as printable text. |
 | [`ClassRow`](Metrics-classrow) | One class's line of a `ClassificationReport`. |
 | [`CohenKappa`](Metrics-cohenkappa) | Agreement between two raters, with chance agreement subtracted. |
@@ -94,6 +108,7 @@ flowchart TD
 | [`F1`](Metrics-f1) | The harmonic mean of precision and recall. |
 | [`FBeta`](Metrics-fbeta) | The same, with the balance between the two turned by hand. |
 | [`KappaWeighting`](Metrics-kappaweighting) | How far apart two classes count as being, for `CohenKappa`. |
+| [`LogLoss`](Metrics-logloss) | The cross-entropy of a probabilistic prediction — unbounded, and dominated by one confident mistake. |
 | [`MatthewsCorrelation`](Metrics-matthewscorrelation) | The correlation between prediction and truth, in `[-1, 1]`. |
 | [`MultiClassRocOptions`](Metrics-multiclassrocoptions) | The optional settings of multiclass ROC-AUC. |
 | [`MultiClassStrategy`](Metrics-multiclassstrategy) | One class against the rest, or every pair. |
