@@ -52,7 +52,7 @@ model ignores raises the number.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `UndefinedMetricException`, `Precision.Score`, `Recall.Score`,
-[the regression page](regression.md), the [Python equivalence table](equivalence).
+[the regression page](Metrics-regression), the [Python equivalence table](equivalence).
 
 ## Members
 
