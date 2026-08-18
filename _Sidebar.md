@@ -52,6 +52,7 @@
 - [0036-a-member-may-ship-without-an-oracle-if-it-says-so](0036-a-member-may-ship-without-an-oracle-if-it-says-so)
 - [0037-the-guards-run-before-the-commit](0037-the-guards-run-before-the-commit)
 - [0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it](0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it)
+- [0039-mutual-information-returns-zero-on-an-empty-input](0039-mutual-information-returns-zero-on-an-empty-input)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
