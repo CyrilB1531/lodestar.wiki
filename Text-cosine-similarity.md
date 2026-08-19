@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
+
 # Cosine.Similarity
 
 Computes the cosine (Ochiai) similarity of two inputs over their q-gram multisets.

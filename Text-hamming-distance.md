@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
+
 # Hamming.Distance
 
 Counts the positions at which the two differ, then adds the difference in their lengths.
