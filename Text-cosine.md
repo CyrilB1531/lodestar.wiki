@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
+
 # Cosine
 
 Shared q-grams over the geometric mean of the two bag sizes: `|A∩B| / √(|A|·|B|)`. Also the Ochiai
