@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # RootMeanSquaredError.Score
 
 The square root of the mean squared error, taken per output before the outputs are reduced.
