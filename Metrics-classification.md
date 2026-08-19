@@ -99,6 +99,7 @@ which is where its clip lands.
 | [`Accuracy`](Metrics-accuracy) | The share of samples the model got right. |
 | [`Auc`](Metrics-auc) | The area under a curve you already have, by the trapezoidal rule. |
 | [`AverageRow`](Metrics-averagerow) | One averaged line of a `ClassificationReport`. |
+| [`BinStrategy`](Metrics-binstrategy) | Where a calibration curve gets its bin edges. |
 | [`Averaging`](Metrics-averaging) | How per-class scores are reduced to one number. |
 | [`BalancedAccuracy`](Metrics-balancedaccuracy) | Accuracy that counts every class equally, however rare. |
 | [`BrierScore`](Metrics-brierscore) | The mean squared error of a probabilistic prediction — a confident mistake costs at most 1. |
@@ -118,6 +119,7 @@ which is where its clip lands.
 | [`MultiClassStrategy`](Metrics-multiclassstrategy) | One class against the rest, or every pair. |
 | [`Normalization`](Metrics-normalization) | Which sum a confusion matrix's cells are divided by. |
 | [`Precision`](Metrics-precision) | Of everything flagged as a class, how much belonged there. |
+| [`CalibrationCurve`](Metrics-calibrationcurve) | The reliability curve as plot data; its arrays are as long as the bins that held something. |
 | [`PrecisionRecallCurve`](Metrics-precisionrecallcurve) | The precision-recall curve as plot data; its thresholds array is one shorter. |
 | [`Recall`](Metrics-recall) | Of everything that belonged to a class, how much was found. |
 | [`RocAuc`](Metrics-rocauc) | How well the scores rank a positive above a negative. |
