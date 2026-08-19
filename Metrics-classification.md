@@ -113,6 +113,7 @@ which is where its clip lands.
 | [`HammingLoss`](Metrics-hammingloss) | The share of labels predicted wrongly — on a matrix, labels rather than samples. |
 | [`JaccardScore`](Metrics-jaccardscore) | Intersection over union, the strictest of the three ratios precision and recall sit either side of. |
 | [`KappaWeighting`](Metrics-kappaweighting) | How far apart two classes count as being, for `CohenKappa`. |
+| [`LikelihoodRatios`](Metrics-likelihoodratios) | How far a prediction should move a belief — the one pair that does not move with the base rate. |
 | [`LogLoss`](Metrics-logloss) | The cross-entropy of a probabilistic prediction — unbounded, and dominated by one confident mistake. |
 | [`MatthewsCorrelation`](Metrics-matthewscorrelation) | The correlation between prediction and truth, in `[-1, 1]`. |
 | [`MultiClassRocOptions`](Metrics-multiclassrocoptions) | The optional settings of multiclass ROC-AUC. |
