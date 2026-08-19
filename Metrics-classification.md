@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # Classification metrics — `Lodestar.Metrics`
 
 Your model looked at some things and put a label on each one. How well did it do? Every type on this
@@ -114,6 +117,7 @@ which is where its clip lands.
 | [`MatthewsCorrelation`](Metrics-matthewscorrelation) | The correlation between prediction and truth, in `[-1, 1]`. |
 | [`MultiClassRocOptions`](Metrics-multiclassrocoptions) | The optional settings of multiclass ROC-AUC. |
 | [`MultiClassStrategy`](Metrics-multiclassstrategy) | One class against the rest, or every pair. |
+| [`MultilabelConfusionMatrix`](Metrics-multilabelconfusionmatrix) | One 2×2 matrix per label, or per sample — a stack of `ConfusionMatrix`, not a new type. |
 | [`Normalization`](Metrics-normalization) | Which sum a confusion matrix's cells are divided by. |
 | [`Precision`](Metrics-precision) | Of everything flagged as a class, how much belonged there. |
 | [`CalibrationCurve`](Metrics-calibrationcurve) | The reliability curve as plot data; its arrays are as long as the bins that held something. |
