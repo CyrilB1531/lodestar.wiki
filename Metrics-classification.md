@@ -111,6 +111,7 @@ which is where its clip lands.
 | [`F1`](Metrics-f1) | The harmonic mean of precision and recall. |
 | [`FBeta`](Metrics-fbeta) | The same, with the balance between the two turned by hand. |
 | [`HammingLoss`](Metrics-hammingloss) | The share of labels predicted wrongly — on a matrix, labels rather than samples. |
+| [`HingeLoss`](Metrics-hingeloss) | The loss a support vector machine minimises — a decision function, and a margin of one. |
 | [`JaccardScore`](Metrics-jaccardscore) | Intersection over union, the strictest of the three ratios precision and recall sit either side of. |
 | [`KappaWeighting`](Metrics-kappaweighting) | How far apart two classes count as being, for `CohenKappa`. |
 | [`LikelihoodRatios`](Metrics-likelihoodratios) | How far a prediction should move a belief — the one pair that does not move with the base rate. |
