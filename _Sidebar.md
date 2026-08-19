@@ -54,6 +54,7 @@
 - [0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it](0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it)
 - [0039-mutual-information-returns-zero-on-an-empty-input](0039-mutual-information-returns-zero-on-an-empty-input)
 - [0040-a-curve-is-a-sealed-class-per-curve](0040-a-curve-is-a-sealed-class-per-curve)
+- [0041-one-sample-file-per-public-class](0041-one-sample-file-per-public-class)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)
