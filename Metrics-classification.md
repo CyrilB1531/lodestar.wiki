@@ -109,6 +109,8 @@ which is where its clip lands.
 | [`DetCurve`](Metrics-detcurve) | The detection error tradeoff curve as plot data — both axes are errors. |
 | [`F1`](Metrics-f1) | The harmonic mean of precision and recall. |
 | [`FBeta`](Metrics-fbeta) | The same, with the balance between the two turned by hand. |
+| [`HammingLoss`](Metrics-hammingloss) | The share of labels predicted wrongly — on a matrix, labels rather than samples. |
+| [`JaccardScore`](Metrics-jaccardscore) | Intersection over union, the strictest of the three ratios precision and recall sit either side of. |
 | [`KappaWeighting`](Metrics-kappaweighting) | How far apart two classes count as being, for `CohenKappa`. |
 | [`LogLoss`](Metrics-logloss) | The cross-entropy of a probabilistic prediction — unbounded, and dominated by one confident mistake. |
 | [`MatthewsCorrelation`](Metrics-matthewscorrelation) | The correlation between prediction and truth, in `[-1, 1]`. |
@@ -122,3 +124,4 @@ which is where its clip lands.
 | [`RocCurve`](Metrics-roccurve) | The ROC curve as plot data, where `RocAuc` gives only its area. |
 | [`UndefinedMetricException`](Metrics-undefinedmetricexception) | Thrown when a metric is undefined and you asked to be told. |
 | [`ZeroDivision`](Metrics-zerodivision) | What an undefined metric returns instead of throwing. |
+| [`ZeroOneLoss`](Metrics-zerooneloss) | The share of samples predicted wrongly — on a matrix, a row is wrong if any label is. |
