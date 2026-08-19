@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.3.1** — read [its documentation](Embeddings-0.3.1-embeddings).
+
 # ArtifactLoadOptions
 
 The five bounds a vocabulary load is held to.

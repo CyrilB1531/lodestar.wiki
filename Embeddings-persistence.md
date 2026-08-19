@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.3.1** — read [its documentation](Embeddings-0.3.1-embeddings).
+
 # Loading vocabularies — `Lodestar.Embeddings.Persistence`
 
 A tokenizer is only correct if its vocabulary is the model's own. `Lodestar.Embeddings.Persistence`
