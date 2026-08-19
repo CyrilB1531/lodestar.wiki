@@ -53,6 +53,7 @@
 - [0037-the-guards-run-before-the-commit](0037-the-guards-run-before-the-commit)
 - [0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it](0038-the-gate-confronts-an-exception-tag-with-the-page-that-documents-it)
 - [0039-mutual-information-returns-zero-on-an-empty-input](0039-mutual-information-returns-zero-on-an-empty-input)
+- [0040-a-curve-is-a-sealed-class-per-curve](0040-a-curve-is-a-sealed-class-per-curve)
 - [decisions](decisions)
 - [equivalence](equivalence)
 - [matplotlib](matplotlib)

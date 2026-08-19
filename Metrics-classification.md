@@ -97,6 +97,7 @@ which is where its clip lands.
 | Type | What it is |
 | --- | --- |
 | [`Accuracy`](Metrics-accuracy) | The share of samples the model got right. |
+| [`Auc`](Metrics-auc) | The area under a curve you already have, by the trapezoidal rule. |
 | [`AverageRow`](Metrics-averagerow) | One averaged line of a `ClassificationReport`. |
 | [`Averaging`](Metrics-averaging) | How per-class scores are reduced to one number. |
 | [`BalancedAccuracy`](Metrics-balancedaccuracy) | Accuracy that counts every class equally, however rare. |
@@ -105,6 +106,7 @@ which is where its clip lands.
 | [`ClassRow`](Metrics-classrow) | One class's line of a `ClassificationReport`. |
 | [`CohenKappa`](Metrics-cohenkappa) | Agreement between two raters, with chance agreement subtracted. |
 | [`ConfusionMatrix`](Metrics-confusionmatrix) | Predictions counted against truth — the table everything else reads. |
+| [`DetCurve`](Metrics-detcurve) | The detection error tradeoff curve as plot data — both axes are errors. |
 | [`F1`](Metrics-f1) | The harmonic mean of precision and recall. |
 | [`FBeta`](Metrics-fbeta) | The same, with the balance between the two turned by hand. |
 | [`KappaWeighting`](Metrics-kappaweighting) | How far apart two classes count as being, for `CohenKappa`. |
@@ -114,7 +116,9 @@ which is where its clip lands.
 | [`MultiClassStrategy`](Metrics-multiclassstrategy) | One class against the rest, or every pair. |
 | [`Normalization`](Metrics-normalization) | Which sum a confusion matrix's cells are divided by. |
 | [`Precision`](Metrics-precision) | Of everything flagged as a class, how much belonged there. |
+| [`PrecisionRecallCurve`](Metrics-precisionrecallcurve) | The precision-recall curve as plot data; its thresholds array is one shorter. |
 | [`Recall`](Metrics-recall) | Of everything that belonged to a class, how much was found. |
 | [`RocAuc`](Metrics-rocauc) | How well the scores rank a positive above a negative. |
+| [`RocCurve`](Metrics-roccurve) | The ROC curve as plot data, where `RocAuc` gives only its area. |
 | [`UndefinedMetricException`](Metrics-undefinedmetricexception) | Thrown when a metric is undefined and you asked to be told. |
 | [`ZeroDivision`](Metrics-zerodivision) | What an undefined metric returns instead of throwing. |
