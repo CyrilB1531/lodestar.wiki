@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # HingeLoss.MultiClass
 
 The multiclass hinge loss — `sklearn.metrics.hinge_loss` over one decision per class.

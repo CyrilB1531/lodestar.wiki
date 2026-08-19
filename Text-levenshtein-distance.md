@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
-
 # Levenshtein.Distance
 
 Counts the fewest insertions, deletions and substitutions that turn one string into the other.
