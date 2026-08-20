@@ -55,6 +55,7 @@
 - [0039-mutual-information-returns-zero-on-an-empty-input](0039-mutual-information-returns-zero-on-an-empty-input)
 - [0040-a-curve-is-a-sealed-class-per-curve](0040-a-curve-is-a-sealed-class-per-curve)
 - [0041-one-sample-file-per-public-class](0041-one-sample-file-per-public-class)
+- [0042-phonetic-encoders-refuse-a-null-word](0042-phonetic-encoders-refuse-a-null-word)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
