@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # LikelihoodRatios.Compute
 
 Both class likelihood ratios — `sklearn.metrics.class_likelihood_ratios`.
