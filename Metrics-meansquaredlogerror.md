@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # MeanSquaredLogError
 
 Squared error on `log(1 + y)`: the metric for counts and quantities where being out by a factor

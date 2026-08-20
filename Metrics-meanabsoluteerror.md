@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # MeanAbsoluteError
 
 The average size of a miss, in the units you measured in — the default when nothing else is called

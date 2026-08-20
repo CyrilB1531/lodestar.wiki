@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # AveragePrecision
 
 The precision-recall curve summarised as one number — but as a **sum over its steps**, not as the
