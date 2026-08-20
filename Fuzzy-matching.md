@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Fuzzy is **0.3.1** — read [its documentation](Fuzzy-0.3.1-migrating-from-rapidfuzz).
+
 # Fuzzy matching — `Lodestar.Fuzzy`
 
 Two strings that are nearly the same, and the question of how nearly.
