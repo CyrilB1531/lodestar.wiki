@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Fuzzy is **0.3.1** — read [its documentation](Fuzzy-0.3.1-migrating-from-rapidfuzz).
-
 # ExtractResult
 
 One candidate's choice, score and index.
