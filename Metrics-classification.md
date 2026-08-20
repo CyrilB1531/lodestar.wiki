@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # Classification metrics — `Lodestar.Metrics`
 
 Your model looked at some things and put a label on each one. How well did it do? Every type on this
