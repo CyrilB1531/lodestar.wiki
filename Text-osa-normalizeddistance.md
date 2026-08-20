@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
-
 # Osa.NormalizedDistance
 
 Scales the distance into `[0, 1]` by dividing it by the length of the longer input.

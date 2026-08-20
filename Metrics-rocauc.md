@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # RocAuc
 
 The metric for a model that outputs a score rather than a decision: how often it ranks a positive

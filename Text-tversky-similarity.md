@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
-
 # Tversky.Similarity
 
 Computes the Tversky index of two inputs: shared q-grams against each side's surplus, weighted
