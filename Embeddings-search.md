@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.3.1** — read [its documentation](Embeddings-0.3.1-embeddings).
+
 # Vector search — `Lodestar.Embeddings.Search`
 
 Embedding a corpus is the expensive half and it happens once. What comes after is cheap and

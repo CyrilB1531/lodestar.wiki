@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
+
 # ExplainedVariance
 
 `R2`'s forgiving cousin: it measures whether the prediction tracks the truth's ups and downs, and
