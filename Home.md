@@ -5,7 +5,7 @@ you installed.
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
-| `Lodestar.Text` | 0.3.2 | [Text](Text) |
-| `Lodestar.Embeddings` | 0.3.1 | [Embeddings](Embeddings) |
-| `Lodestar.Fuzzy` | 0.3.1 | [Fuzzy](Fuzzy) |
-| `Lodestar.Metrics` | 0.2.0 | [Metrics](Metrics) |
+| `Lodestar.Text` | unreleased | [Text](Text) |
+| `Lodestar.Embeddings` | unreleased | [Embeddings](Embeddings) |
+| `Lodestar.Fuzzy` | unreleased | [Fuzzy](Fuzzy) |
+| `Lodestar.Metrics` | unreleased | [Metrics](Metrics) |
