@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.3.1** — read [its documentation](Embeddings-0.3.1-embeddings).
-
 # BpeFilesLoader
 
 Reads the `vocab.json` + `merges.txt` pair GPT-2 ships, the layout that predates `tokenizer.json`.

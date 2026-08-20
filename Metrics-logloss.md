@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # LogLoss
 
 The cross-entropy of a probabilistic prediction: how surprised the model should be by what actually
