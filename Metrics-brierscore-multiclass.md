@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.2.0** — read [its documentation](Metrics-0.2.0-accuracy).
-
 # BrierScore.MultiClass
 
 The Brier score over a probability matrix — `sklearn.metrics.brier_score_loss` with 2-D probabilities.

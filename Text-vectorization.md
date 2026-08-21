@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.3.2** — read [its documentation](Text-0.3.2-quickstart).
-
 # From string to vector — bag of words, TF-IDF, hashing
 
 `Lodestar.Text.Vectorization` reproduces `sklearn.feature_extraction.text`: it turns
