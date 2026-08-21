@@ -7,5 +7,5 @@ you installed.
 | --- | --- | --- |
 | `Lodestar.Text` | 0.4.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 0.4.0 | [Embeddings](Embeddings) |
-| `Lodestar.Fuzzy` | 0.3.1 | [Fuzzy](Fuzzy) |
+| `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |

@@ -11,6 +11,7 @@
   - [0.4.0](Embeddings-0.4.0-embeddings)
 - [Fuzzy](Fuzzy)
   - [0.3.1](Fuzzy-0.3.1-migrating-from-rapidfuzz)
+  - [0.4.0](Fuzzy-0.4.0-migrating-from-rapidfuzz)
 - [Metrics](Metrics)
   - [0.2.0](Metrics-0.2.0-accuracy)
   - [0.3.0](Metrics-0.3.0-metrics)
