@@ -57,6 +57,7 @@ a later decision uses instead.
 | [`0045`](0045-a-console-call-carries-its-reason-on-the-line) | A `Console` call carries its reason on the line, not in an exemption list | accepted | 2026-08-21 | adds a seventh guard to [`0037`](0037-the-guards-run-before-the-commit)'s hook, under the rule it set |
 | [`0046`](0046-check-adr-immutable-runs-in-ci-only) | `check_adr_immutable.py` runs in CI only, not the pre-commit hook | accepted | 2026-08-20 | — |
 | [`0047`](0047-one-gate-per-kernel-not-one-per-alphabet) | One bit-parallel gate per kernel, not one per alphabet | accepted | 2026-08-21 | amends [`0043`](0043-the-equality-table-is-sized-to-the-pattern) |
+| [`0048`](0048-the-gate-depends-on-the-kernel-and-the-alphabet) | The bit-parallel gate depends on the kernel *and* the alphabet | accepted | 2026-08-21 | amends [`0047`](0047-one-gate-per-kernel-not-one-per-alphabet) |
 
 ## What `accepted` means here
 

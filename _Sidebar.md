@@ -61,6 +61,7 @@
 - [0045-a-console-call-carries-its-reason-on-the-line](0045-a-console-call-carries-its-reason-on-the-line)
 - [0046-check-adr-immutable-runs-in-ci-only](0046-check-adr-immutable-runs-in-ci-only)
 - [0047-one-gate-per-kernel-not-one-per-alphabet](0047-one-gate-per-kernel-not-one-per-alphabet)
+- [0048-the-gate-depends-on-the-kernel-and-the-alphabet](0048-the-gate-depends-on-the-kernel-and-the-alphabet)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
