@@ -66,6 +66,7 @@
 - [0046-check-adr-immutable-runs-in-ci-only](0046-check-adr-immutable-runs-in-ci-only)
 - [0047-one-gate-per-kernel-not-one-per-alphabet](0047-one-gate-per-kernel-not-one-per-alphabet)
 - [0048-the-gate-depends-on-the-kernel-and-the-alphabet](0048-the-gate-depends-on-the-kernel-and-the-alphabet)
+- [0049-two-gates-per-kernel-tested-where-the-width-is-known](0049-two-gates-per-kernel-tested-where-the-width-is-known)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
