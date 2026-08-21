@@ -59,6 +59,7 @@
 - [0043-the-equality-table-is-sized-to-the-pattern](0043-the-equality-table-is-sized-to-the-pattern)
 - [0044-compression-belongs-to-the-caller](0044-compression-belongs-to-the-caller)
 - [0045-a-console-call-carries-its-reason-on-the-line](0045-a-console-call-carries-its-reason-on-the-line)
+- [0046-check-adr-immutable-runs-in-ci-only](0046-check-adr-immutable-runs-in-ci-only)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
