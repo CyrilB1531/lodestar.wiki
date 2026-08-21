@@ -67,6 +67,7 @@
 - [0047-one-gate-per-kernel-not-one-per-alphabet](0047-one-gate-per-kernel-not-one-per-alphabet)
 - [0048-the-gate-depends-on-the-kernel-and-the-alphabet](0048-the-gate-depends-on-the-kernel-and-the-alphabet)
 - [0049-two-gates-per-kernel-tested-where-the-width-is-known](0049-two-gates-per-kernel-tested-where-the-width-is-known)
+- [0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model](0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
