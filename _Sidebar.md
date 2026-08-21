@@ -8,10 +8,12 @@
   - [0.4.0](Text-0.4.0-quickstart)
 - [Embeddings](Embeddings)
   - [0.3.1](Embeddings-0.3.1-embeddings)
+  - [0.4.0](Embeddings-0.4.0-embeddings)
 - [Fuzzy](Fuzzy)
   - [0.3.1](Fuzzy-0.3.1-migrating-from-rapidfuzz)
 - [Metrics](Metrics)
   - [0.2.0](Metrics-0.2.0-accuracy)
+  - [0.3.0](Metrics-0.3.0-metrics)
 
 ### Project
 
