@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
-
 # SparseNorm
 
 Which norm [`CsrMatrix.NormalizeRows`](Text-csrmatrix-normalizerows) divides each row by.
