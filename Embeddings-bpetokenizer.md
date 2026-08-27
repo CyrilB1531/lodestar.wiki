@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
-
 # BpeTokenizer
 
 Byte-level and classic BPE — GPT-2, Llama-3, Qwen2 — and the only tokenizer here that decodes.

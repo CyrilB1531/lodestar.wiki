@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
-
 # BpeVocabulary
 
 A BPE model: the vocabulary, the ranked merges, and the flags that decide how they are applied.
