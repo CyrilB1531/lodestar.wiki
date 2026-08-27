@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # MultiClassStrategy
 
 ROC-AUC is defined for two classes. This says how a problem with more gets reduced to problems
