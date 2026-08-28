@@ -68,6 +68,7 @@
 - [0048-the-gate-depends-on-the-kernel-and-the-alphabet](0048-the-gate-depends-on-the-kernel-and-the-alphabet)
 - [0049-two-gates-per-kernel-tested-where-the-width-is-known](0049-two-gates-per-kernel-tested-where-the-width-is-known)
 - [0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model](0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model)
+- [0051-the-save-paths-cost-is-the-buffer-not-the-encoding](0051-the-save-paths-cost-is-the-buffer-not-the-encoding)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
