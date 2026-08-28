@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
-
 # Tokenization — `Lodestar.Embeddings`
 
 A transformer does not read text; it reads token ids. This namespace turns one into the other,
