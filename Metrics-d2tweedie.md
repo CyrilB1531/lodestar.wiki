@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # D2Tweedie
 
 [`R2`](Metrics-r2)'s question asked of a deviance: what fraction of it the model explains, against the

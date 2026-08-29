@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
-
 # JaroWinkler.Similarity
 
 Computes `Jaro.Similarity` and then raises it in proportion to how many of the first four
