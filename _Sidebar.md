@@ -70,6 +70,7 @@
 - [0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model](0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model)
 - [0051-the-save-paths-cost-is-the-buffer-not-the-encoding](0051-the-save-paths-cost-is-the-buffer-not-the-encoding)
 - [0052-pre-sizing-the-artifact-file-buys-nothing-on-a-delayed-allocation-filesystem](0052-pre-sizing-the-artifact-file-buys-nothing-on-a-delayed-allocation-filesystem)
+- [0053-the-payload-buffer-is-not-pooled-because-residency-outlives-the-load](0053-the-payload-buffer-is-not-pooled-because-residency-outlives-the-load)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
