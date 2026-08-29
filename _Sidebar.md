@@ -71,6 +71,7 @@
 - [0051-the-save-paths-cost-is-the-buffer-not-the-encoding](0051-the-save-paths-cost-is-the-buffer-not-the-encoding)
 - [0052-pre-sizing-the-artifact-file-buys-nothing-on-a-delayed-allocation-filesystem](0052-pre-sizing-the-artifact-file-buys-nothing-on-a-delayed-allocation-filesystem)
 - [0053-the-payload-buffer-is-not-pooled-because-residency-outlives-the-load](0053-the-payload-buffer-is-not-pooled-because-residency-outlives-the-load)
+- [0054-the-payload-buffer-is-pooled-after-all-because-the-collection-is-the-cost](0054-the-payload-buffer-is-pooled-after-all-because-the-collection-is-the-cost)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
