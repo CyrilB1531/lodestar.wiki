@@ -60,12 +60,24 @@ Each tokenizer here implements one fixed pipeline, and a `tokenizer.json` descri
 A refusal is the correct outcome: the alternative is embeddings that do not match the model and
 carry nothing to say so.
 
+## Exchanging a float block with numpy
+
+[`NpyFile`](Embeddings-npyfile) is the odd one out here: it reads and writes numpy's `.npy`,
+which carries a float matrix and nothing else — no ids, no settings, no schema. It is **not** a
+second artifact format, and [`EmbeddingIndex.Save`](Embeddings-embeddingindex-save) is unchanged.
+It exists so vectors can come from numpy and go back to it.
+
+It is bounded like everything else on this page, and it refuses the same class of thing the
+loaders do — most pointedly `descr: '|O'`, numpy's object dtype, whose payload is a pickle.
+
 ## Types
 
 | Type | What it is |
 | --- | --- |
 | [`ArtifactLoadOptions`](Embeddings-artifactloadoptions) | The five bounds every load here is held to. |
 | [`BpeFilesLoader`](Embeddings-bpefilesloader) | The `vocab.json` + `merges.txt` pair GPT-2 ships. |
+| [`NpyBlock`](Embeddings-npyblock) | A float block read from a `.npy`, with its shape. |
+| [`NpyFile`](Embeddings-npyfile) | numpy's `.npy`, for exchanging a float matrix. |
 | [`SentencePieceModelLoader`](Embeddings-sentencepiecemodelloader) | The trained `spiece.model`. |
 | [`TokenizerJsonLoader`](Embeddings-tokenizerjsonloader) | A HuggingFace `tokenizer.json`, whichever model it declares. |
 | [`VocabTxtLoader`](Embeddings-vocabtxtloader) | A BERT-style `vocab.txt`. |
