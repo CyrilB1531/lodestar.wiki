@@ -69,6 +69,7 @@ re-normalized. Two things about that file are worth knowing before relying on it
 
 | Type | What it is |
 | --- | --- |
+| [`BlockNormalization`](Embeddings-blocknormalization) | What a bulk ingest does about normalization. |
 | [`EmbeddingIndex`](Embeddings-embeddingindex) | The exhaustive cosine index: add, search, save, load. |
 | [`SearchResult`](Embeddings-searchresult) | One hit — a position and a score. |
 | [`VectorMath`](Embeddings-vectormath) | The two SIMD primitives the index is built on. |

@@ -57,6 +57,8 @@ be the wrong trade.
 | Member | What it does |
 | --- | --- |
 | [`EmbeddingIndex.Add`](Embeddings-embeddingindex-add) | Adds one vector, optionally with an id. |
+| [`EmbeddingIndex.FromBlock`](Embeddings-embeddingindex-fromblock) | Builds an index from a contiguous block of vectors, in one copy. |
+| [`EmbeddingIndex.FromOwnedBlock`](Embeddings-embeddingindex-fromownedblock) | Builds an index that takes the block, without copying it. |
 | [`EmbeddingIndex.GetId`](Embeddings-embeddingindex-getid) | The id stored at a position, or `null`. |
 | [`EmbeddingIndex.Load`](Embeddings-embeddingindex-load) | Reads a saved index back. |
 | [`EmbeddingIndex.LoadAsync`](Embeddings-embeddingindex-loadasync) | Reads a saved index back, asynchronously. |
