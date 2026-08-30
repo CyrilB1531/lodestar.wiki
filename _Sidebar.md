@@ -76,6 +76,7 @@
 - [0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep](0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep)
 - [0057-the-npy-read-serves-a-stream-and-a-buffer-differently](0057-the-npy-read-serves-a-stream-and-a-buffer-differently)
 - [0058-the-npy-ingest-is-memcpy-bound-and-the-allocation-is-not-the-cost](0058-the-npy-ingest-is-memcpy-bound-and-the-allocation-is-not-the-cost)
+- [0059-phase-0-verifications-two-confirmed-voids-do-not-survive-nuget](0059-phase-0-verifications-two-confirmed-voids-do-not-survive-nuget)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
