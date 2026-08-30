@@ -78,6 +78,7 @@
 - [0058-the-npy-ingest-is-memcpy-bound-and-the-allocation-is-not-the-cost](0058-the-npy-ingest-is-memcpy-bound-and-the-allocation-is-not-the-cost)
 - [0059-phase-0-verifications-two-confirmed-voids-do-not-survive-nuget](0059-phase-0-verifications-two-confirmed-voids-do-not-survive-nuget)
 - [0060-tensorprimitives-beats-our-kernel-and-the-knn-is-still-not-redundant](0060-tensorprimitives-beats-our-kernel-and-the-knn-is-still-not-redundant)
+- [0061-the-ingest-gap-was-a-collection-landing-wherever-the-collector-ran](0061-the-ingest-gap-was-a-collection-landing-wherever-the-collector-ran)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
