@@ -74,6 +74,7 @@
 - [0054-the-payload-buffer-is-pooled-after-all-because-the-collection-is-the-cost](0054-the-payload-buffer-is-pooled-after-all-because-the-collection-is-the-cost)
 - [0055-the-artifact-gets-a-binary-sidecar-once-a-block-can-be-ingested-whole](0055-the-artifact-gets-a-binary-sidecar-once-a-block-can-be-ingested-whole)
 - [0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep](0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep)
+- [0057-the-npy-read-serves-a-stream-and-a-buffer-differently](0057-the-npy-read-serves-a-stream-and-a-buffer-differently)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
