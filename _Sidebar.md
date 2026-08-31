@@ -85,6 +85,7 @@
 - [0065-the-oracle-generators-floor-is-the-ci-interpreter](0065-the-oracle-generators-floor-is-the-ci-interpreter)
 - [0066-the-nightlys-publish-holds-the-elevated-token-and-runs-no-branch-code](0066-the-nightlys-publish-holds-the-elevated-token-and-runs-no-branch-code)
 - [0067-workflows-is-not-a-permission-scope-so-the-nightly-stands-down-instead](0067-workflows-is-not-a-permission-scope-so-the-nightly-stands-down-instead)
+- [0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel](0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
