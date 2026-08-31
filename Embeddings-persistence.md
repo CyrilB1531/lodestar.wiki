@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
+
 # Loading vocabularies — `Lodestar.Embeddings.Persistence`
 
 A tokenizer is only correct if its vocabulary is the model's own. `Lodestar.Embeddings.Persistence`
@@ -51,8 +54,12 @@ is that the defaults differ because what they bound differs.
 Each tokenizer here implements one fixed pipeline, and a `tokenizer.json` describing another is
 **refused by name** rather than loaded into an approximation of itself. Stock BERT is refused by
 [`LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece) — its route is
-`VocabTxtLoader` — and Llama-2 and Mistral v0.1 are refused by
-[`LoadBpe`](Embeddings-tokenizerjsonloader-loadbpe) for declaring `byte_fallback`.
+`VocabTxtLoader` — and a `byte_fallback` model is refused by
+[`LoadUnigram`](Embeddings-tokenizerjsonloader-loadunigram), whose Unigram pipeline does not
+reproduce it. `LoadBpe` reproduces `byte_fallback` instead — Llama-2 and Mistral v0.1 both
+load — and refuses only a vocabulary that declares the flag without carrying the byte alphabet it
+promises; [decision 0063](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too)
+has why.
 
 A refusal is the correct outcome: the alternative is embeddings that do not match the model and
 carry nothing to say so.
