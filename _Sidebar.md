@@ -83,6 +83,7 @@
 - [0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too)
 - [0064-check-repeated-literals-runs-in-ci-only-not-the-pre-commit-hook](0064-check-repeated-literals-runs-in-ci-only-not-the-pre-commit-hook)
 - [0065-the-oracle-generators-floor-is-the-ci-interpreter](0065-the-oracle-generators-floor-is-the-ci-interpreter)
+- [0066-the-nightlys-publish-holds-the-elevated-token-and-runs-no-branch-code](0066-the-nightlys-publish-holds-the-elevated-token-and-runs-no-branch-code)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
