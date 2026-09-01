@@ -89,6 +89,7 @@
 - [0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel](0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel)
 - [0069-the-package-layout-as-built-and-what-enforces-it](0069-the-package-layout-as-built-and-what-enforces-it)
 - [0070-k-greater-than-n-returns-an-infinite-interval](0070-k-greater-than-n-returns-an-infinite-interval)
+- [0071-csrmatrix-moves-to-an-abstractions-package](0071-csrmatrix-moves-to-an-abstractions-package)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
