@@ -93,6 +93,7 @@
 - [0070-k-greater-than-n-returns-an-infinite-interval](0070-k-greater-than-n-returns-an-infinite-interval)
 - [0071-csrmatrix-moves-to-an-abstractions-package](0071-csrmatrix-moves-to-an-abstractions-package)
 - [0072-omega-is-an-input-not-a-seed](0072-omega-is-an-input-not-a-seed)
+- [0073-the-oracle-gate-compares-numbers-not-bytes](0073-the-oracle-gate-compares-numbers-not-bytes)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
