@@ -2,6 +2,7 @@
 
 - [Home](Home)
 
+- [Abstractions](Abstractions)
 - [Text](Text)
   - [0.3.1](Text-0.3.1-quickstart)
   - [0.3.2](Text-0.3.2-quickstart)
