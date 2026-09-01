@@ -9,3 +9,4 @@ you installed.
 | `Lodestar.Embeddings` | 0.4.0 | [Embeddings](Embeddings) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
+| `Lodestar.Conformal` | unreleased | [Conformal](Conformal) |

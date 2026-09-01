@@ -15,6 +15,7 @@
 - [Metrics](Metrics)
   - [0.2.0](Metrics-0.2.0-accuracy)
   - [0.3.0](Metrics-0.3.0-metrics)
+- [Conformal](Conformal)
 
 ### Project
 
@@ -87,6 +88,7 @@
 - [0067-workflows-is-not-a-permission-scope-so-the-nightly-stands-down-instead](0067-workflows-is-not-a-permission-scope-so-the-nightly-stands-down-instead)
 - [0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel](0068-the-tokenizer-gap-is-the-loader-not-the-encode-kernel)
 - [0069-the-package-layout-as-built-and-what-enforces-it](0069-the-package-layout-as-built-and-what-enforces-it)
+- [0070-k-greater-than-n-returns-an-infinite-interval](0070-k-greater-than-n-returns-an-infinite-interval)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
