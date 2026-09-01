@@ -16,6 +16,7 @@
   - [0.2.0](Metrics-0.2.0-accuracy)
   - [0.3.0](Metrics-0.3.0-metrics)
 - [Conformal](Conformal)
+  - [0.1.0](Conformal-0.1.0-conformal)
 
 ### Project
 
