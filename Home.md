@@ -5,6 +5,7 @@ you installed.
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
+| `Lodestar.Abstractions` | 0.1.1 | no pages yet |
 | `Lodestar.Text` | 0.4.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 0.4.0 | [Embeddings](Embeddings) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
