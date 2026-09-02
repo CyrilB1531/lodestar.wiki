@@ -95,6 +95,7 @@
 - [0072-omega-is-an-input-not-a-seed](0072-omega-is-an-input-not-a-seed)
 - [0073-the-oracle-gate-compares-numbers-not-bytes](0073-the-oracle-gate-compares-numbers-not-bytes)
 - [0074-the-phase-2-gaps-restated-on-what-the-packages-export](0074-the-phase-2-gaps-restated-on-what-the-packages-export)
+- [0075-double-metaphone-takes-doublemetaphone-as-its-oracle](0075-double-metaphone-takes-doublemetaphone-as-its-oracle)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
