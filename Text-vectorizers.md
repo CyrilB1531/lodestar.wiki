@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
-
 # Vectorization — `Lodestar.Text`
 
 You have a corpus of documents and you need numbers. `Lodestar.Text.Vectorization`
@@ -61,12 +58,19 @@ the second exists so the three vectorizers can be swapped for one another.
 
 ## The matrix they return
 
-Every one of them returns a [`CsrMatrix`](Text-csrmatrix): compressed
+Every one of them returns a [`CsrMatrix`](Abstractions-csrmatrix): compressed
 sparse row, the same layout `scipy.sparse.csr_matrix` uses. A corpus of ten thousand
 documents over fifty thousand terms is almost entirely zeros, and storing those zeros
 is what this layout exists to avoid.
 
-Read [`ToDense`](Text-csrmatrix-todense) only when you mean it: it
+**The type ships in `Lodestar.Abstractions`, not here.** More than one package needs a
+sparse matrix and they do not need each other, so it moved out in `Lodestar.Text` 0.5.0
+— consuming code adds `using Lodestar.Abstractions;`, and
+[decision 0071](0071-csrmatrix-moves-to-an-abstractions-package) says
+why. Its own [reference page](Abstractions-sparse) documents the matrix and both of
+its products.
+
+Read [`ToDense`](Abstractions-csrmatrix-todense) only when you mean it: it
 allocates `RowCount × ColumnCount` doubles, which is exactly the array the sparse
 layout was avoiding.
 
@@ -93,10 +97,8 @@ Two defaults surprise people, and both are scikit-learn's:
 | [`AnalyzerKind`](Text-analyzerkind) | Whether features are words or character n-grams. |
 | [`CountVectorizer`](Text-countvectorizer) | Term counts, over a vocabulary learned from the corpus. |
 | [`CountVectorizerOptions`](Text-countvectorizeroptions) | Everything that decides what counts as a term. |
-| [`CsrMatrix`](Text-csrmatrix) | The compressed-sparse-row matrix every vectorizer returns. |
 | [`HashingVectorizer`](Text-hashingvectorizer) | Counts into a fixed number of columns, learning nothing. |
 | [`HashingVectorizerOptions`](Text-hashingvectorizeroptions) | The column count, and what the hashing does with signs. |
-| [`SparseNorm`](Text-sparsenorm) | Which norm `CsrMatrix.NormalizeRows` divides each row by. |
 | [`StopWords`](Text-stopwords) | The six built-in stop-word lists. |
 | [`TfidfOptions`](Text-tfidfoptions) | The four switches that decide how the weighting is computed. |
 | [`TfidfTransformer`](Text-tfidftransformer) | Counts in, TF-IDF weights out. |
