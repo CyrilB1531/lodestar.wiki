@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
+
 # SpecialTokenTemplate
 
 Which tokens wrap a sequence, and what pads it — per model family.

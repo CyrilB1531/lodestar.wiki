@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # TopKAccuracy.Score
 
 How often the true class is among the `k` highest-scoring — `sklearn.metrics.top_k_accuracy_score`.

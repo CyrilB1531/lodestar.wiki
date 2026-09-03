@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.1.0** — read [its documentation](Decomposition-0.1.0-decomposition).
+
 # Nmf
 
 A fitted non-negative matrix factorization of a sparse matrix: `X ≈ W H`, with every entry of both
