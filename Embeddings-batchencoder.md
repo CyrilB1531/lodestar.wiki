@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
+
 # BatchEncoder
 
 Strings in, a padded rectangular batch with an attention mask out — what a model actually wants.
@@ -63,5 +66,3 @@ day.
 | --- | --- |
 | [`BatchEncoder.Encode`](Embeddings-batchencoder-encode) | One string to ids, template applied. |
 | [`BatchEncoder.EncodeBatch`](Embeddings-batchencoder-encodebatch) | Many strings to one padded rectangle. |
-| [`BatchEncoder.EncodeAll`](Embeddings-batchencoder-encodeall) | Every text as its own row of ids, unpadded. |
-| [`BatchEncoder.Pad`](Embeddings-batchencoder-pad) | A window of encoded rows, laid out as one rectangle. |

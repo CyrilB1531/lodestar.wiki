@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
+
 # TfidfVectorizer.Transform
 
 Weight a corpus against the vocabulary and frequencies already learned.
@@ -5,14 +8,13 @@ Weight a corpus against the vocabulary and frequencies already learned.
 <!-- docs-declaration -->
 
 ```csharp
-
 public CsrMatrix Transform(IEnumerable<string> documents)
 ```
 
 **Parameters** — `documents` is the corpus to weight. Terms absent from the learned vocabulary are
 dropped.
 
-**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), as wide as the fit, weighted and normalized.
+**Returns** — [`CsrMatrix`](Text-csrmatrix), as wide as the fit, weighted and normalized.
 
 **Exceptions** — `InvalidOperationException` when nothing has been fitted yet.
 `ArgumentNullException` when `documents` is null.
@@ -20,7 +22,6 @@ dropped.
 **Example** — the fit's width, whatever this corpus holds.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var tv = new TfidfVectorizer();
@@ -41,4 +42,4 @@ quietly rank last rather than erroring.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`TfidfVectorizer.Fit`](Text-tfidfvectorizer-fit),
-[`CsrMatrix.NormalizeRows`](Abstractions-csrmatrix-normalizerows).
+[`CsrMatrix.NormalizeRows`](Text-csrmatrix-normalizerows).

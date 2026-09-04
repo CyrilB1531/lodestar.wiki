@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
+
 # HashingVectorizer.Load
 
 Read the options back.
@@ -21,7 +24,6 @@ is not a saved vectorizer, or exceeds a bound in `options`.
 **Example** — restored, and hashing identically to the original.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var original = new HashingVectorizer(new HashingVectorizerOptions { NumFeatures = 16 });

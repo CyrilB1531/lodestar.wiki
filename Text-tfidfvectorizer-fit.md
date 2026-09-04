@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
+
 # TfidfVectorizer.Fit
 
 Learn the vocabulary and the document frequencies from a corpus.
@@ -19,7 +22,6 @@ rows against.
 **Example** — fit on training documents, weight a later one with those frequencies.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var tv = new TfidfVectorizer();
