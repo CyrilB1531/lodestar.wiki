@@ -97,6 +97,8 @@
 - [0074-the-phase-2-gaps-restated-on-what-the-packages-export](0074-the-phase-2-gaps-restated-on-what-the-packages-export)
 - [0075-double-metaphone-takes-doublemetaphone-as-its-oracle](0075-double-metaphone-takes-doublemetaphone-as-its-oracle)
 - [0076-a-core-package-carries-no-external-dependency](0076-a-core-package-carries-no-external-dependency)
+- [0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)
+- [0078-keybert-is-declared-nodeps-not-compiled-into-the-lock](0078-keybert-is-declared-nodeps-not-compiled-into-the-lock)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
