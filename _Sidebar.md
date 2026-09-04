@@ -100,6 +100,7 @@
 - [0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)
 - [0078-keybert-is-declared-nodeps-not-compiled-into-the-lock](0078-keybert-is-declared-nodeps-not-compiled-into-the-lock)
 - [0079-tied-textrank-scores-canonicalize-by-phrase-not-blas](0079-tied-textrank-scores-canonicalize-by-phrase-not-blas)
+- [0080-match-rating-approach-comparison-uses-character-length-not-byte-length](0080-match-rating-approach-comparison-uses-character-length-not-byte-length)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
