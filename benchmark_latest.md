@@ -13,7 +13,7 @@ known reading", never "faster than the section above it".
 
 ### Lodestar.Text.Benchmarks.BatchEmbeddingBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-04, measured at commit `a7a9382eb7cd998f2b635d32314a57766e27d971`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -28,29 +28,74 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method             | CorpusSize | Mean         | Error       | StdDev     | Ratio | Gen0     | Gen1    | Allocated  | Alloc Ratio |
-|------------------- |----------- |-------------:|------------:|-----------:|------:|---------:|--------:|-----------:|------------:|
-| **UnitLoop**           | **1**          |     **6.073 μs** |   **0.1638 μs** |  **0.0090 μs** |  **1.00** |   **0.1678** |       **-** |    **2.76 KB** |        **1.00** |
-| EmbedBatch         | 1          |     6.066 μs |   0.6321 μs |  0.0346 μs |  1.00 |   0.1907 |       - |    3.16 KB |        1.14 |
-| EmbedBatchBucketed | 1          |     5.982 μs |   1.2462 μs |  0.0683 μs |  0.99 |   0.1907 |       - |    3.16 KB |        1.14 |
-|                    |            |              |             |            |       |          |         |            |             |
-| **UnitLoop**           | **8**          |   **105.869 μs** |   **4.1229 μs** |  **0.2260 μs** |  **1.00** |   **8.1787** |  **0.2441** |  **134.29 KB** |        **1.00** |
-| EmbedBatch         | 8          |    68.888 μs |   7.6642 μs |  0.4201 μs |  0.65 |   7.6904 |  0.3662 |  127.31 KB |        0.95 |
-| EmbedBatchBucketed | 8          |    70.382 μs |   1.3135 μs |  0.0720 μs |  0.66 |   7.6904 |  0.3662 |  127.31 KB |        0.95 |
-|                    |            |              |             |            |       |          |         |            |             |
-| **UnitLoop**           | **32**         |   **394.404 μs** |  **50.8867 μs** |  **2.7893 μs** |  **1.00** |  **28.3203** |  **0.9766** |  **468.71 KB** |        **1.00** |
-| EmbedBatch         | 32         |   242.950 μs |  72.8996 μs |  3.9959 μs |  0.62 |  26.8555 |  1.7090 |  441.32 KB |        0.94 |
-| EmbedBatchBucketed | 32         |   245.062 μs |  16.2220 μs |  0.8892 μs |  0.62 |  25.8789 |  1.4648 |   427.8 KB |        0.91 |
-|                    |            |              |             |            |       |          |         |            |             |
-| **UnitLoop**           | **128**        | **1,545.505 μs** | **179.1741 μs** |  **9.8211 μs** |  **1.00** | **113.2813** |  **5.8594** | **1874.78 KB** |        **1.00** |
-| EmbedBatch         | 128        |   933.119 μs | 128.3203 μs |  7.0337 μs |  0.60 | 107.4219 | 15.6250 | 1764.42 KB |        0.94 |
-| EmbedBatchBucketed | 128        |   954.511 μs | 259.8836 μs | 14.2451 μs |  0.62 | 103.5156 | 15.6250 |  1696.9 KB |        0.91 |
+| Method             | CorpusSize | Mean         | Error       | StdDev     | Ratio | RatioSD | Gen0    | Gen1   | Allocated  | Alloc Ratio |
+|------------------- |----------- |-------------:|------------:|-----------:|------:|--------:|--------:|-------:|-----------:|------------:|
+| **UnitLoop**           | **1**          |     **5.900 μs** |   **1.1794 μs** |  **0.0646 μs** |  **1.00** |    **0.01** |  **0.1526** |      **-** |     **2.6 KB** |        **1.00** |
+| EmbedBatch         | 1          |     6.090 μs |   0.8694 μs |  0.0477 μs |  1.03 |    0.01 |  0.1831 |      - |       3 KB |        1.15 |
+| EmbedBatchBucketed | 1          |     6.360 μs |   2.8839 μs |  0.1581 μs |  1.08 |    0.03 |  0.1831 |      - |       3 KB |        1.15 |
+|                    |            |              |             |            |       |         |         |        |            |             |
+| **UnitLoop**           | **8**          |    **92.845 μs** |   **0.6689 μs** |  **0.0367 μs** |  **1.00** |    **0.00** |  **5.7373** | **0.1221** |   **94.76 KB** |        **1.00** |
+| EmbedBatch         | 8          |    56.393 μs |   8.8313 μs |  0.4841 μs |  0.61 |    0.00 |  5.3711 | 0.2441 |   87.78 KB |        0.93 |
+| EmbedBatchBucketed | 8          |    54.282 μs |   9.7518 μs |  0.5345 μs |  0.58 |    0.00 |  5.3711 | 0.2441 |   87.78 KB |        0.93 |
+|                    |            |              |             |            |       |         |         |        |            |             |
+| **UnitLoop**           | **32**         |   **346.652 μs** |  **74.3435 μs** |  **4.0750 μs** |  **1.00** |    **0.01** | **20.0195** | **0.4883** |  **334.02 KB** |        **1.00** |
+| EmbedBatch         | 32         |   198.902 μs |  38.6985 μs |  2.1212 μs |  0.57 |    0.01 | 18.5547 | 1.2207 |  306.63 KB |        0.92 |
+| EmbedBatchBucketed | 32         |   181.785 μs |  12.3097 μs |  0.6747 μs |  0.52 |    0.01 | 17.8223 | 0.9766 |  293.12 KB |        0.88 |
+|                    |            |              |             |            |       |         |         |        |            |             |
+| **UnitLoop**           | **128**        | **1,378.246 μs** | **210.3567 μs** | **11.5304 μs** |  **1.00** |    **0.01** | **80.0781** | **3.9063** | **1336.03 KB** |        **1.00** |
+| EmbedBatch         | 128        |   787.776 μs |  28.1197 μs |  1.5413 μs |  0.57 |    0.00 | 74.2188 | 9.7656 | 1225.67 KB |        0.92 |
+| EmbedBatchBucketed | 128        |   720.931 μs |  53.1760 μs |  2.9148 μs |  0.52 |    0.00 | 70.3125 | 9.7656 | 1158.15 KB |        0.87 |
+
+<!-- markdownlint-enable MD060 -->
+
+### Lodestar.Text.Benchmarks.BkTreeBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method             | Radius | Shape     | Mean      | Error     | StdDev   | Ratio | RatioSD | Allocated  | Alloc Ratio |
+|------------------- |------- |---------- |----------:|----------:|---------:|------:|--------:|-----------:|------------:|
+| **LengthFilteredScan** | **1**      | **clustered** | **131.38 ms** |  **1.351 ms** | **0.074 ms** |  **1.00** |    **0.00** |   **27.25 KB** |        **1.00** |
+| TreeWithinDistance | 1      | clustered |  65.92 ms | 10.207 ms | 0.560 ms |  0.50 |    0.00 |  103.68 KB |        3.80 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **1**      | **uniform**   | **138.20 ms** | **54.221 ms** | **2.972 ms** |  **1.00** |    **0.03** |   **23.86 KB** |        **1.00** |
+| TreeWithinDistance | 1      | uniform   |  61.04 ms |  9.567 ms | 0.524 ms |  0.44 |    0.01 |  116.47 KB |        4.88 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **2**      | **clustered** | **199.15 ms** |  **1.807 ms** | **0.099 ms** |  **1.00** |    **0.00** |  **103.44 KB** |        **1.00** |
+| TreeWithinDistance | 2      | clustered | 240.23 ms |  4.624 ms | 0.253 ms |  1.21 |    0.00 |     259 KB |        2.50 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **2**      | **uniform**   | **204.82 ms** | **17.028 ms** | **0.933 ms** |  **1.00** |    **0.01** |   **54.65 KB** |        **1.00** |
+| TreeWithinDistance | 2      | uniform   | 210.37 ms | 14.949 ms | 0.819 ms |  1.03 |    0.01 |   192.8 KB |        3.53 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **3**      | **clustered** | **250.41 ms** |  **4.893 ms** | **0.268 ms** |  **1.00** |    **0.00** |   **949.9 KB** |        **1.00** |
+| TreeWithinDistance | 3      | clustered | 339.76 ms | 47.366 ms | 2.596 ms |  1.36 |    0.01 | 1366.63 KB |        1.44 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **3**      | **uniform**   | **256.46 ms** |  **3.980 ms** | **0.218 ms** |  **1.00** |    **0.00** |  **741.56 KB** |        **1.00** |
+| TreeWithinDistance | 3      | uniform   | 310.25 ms | 18.977 ms | 1.040 ms |  1.21 |    0.00 | 1152.95 KB |        1.55 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **4**      | **clustered** | **293.65 ms** | **18.694 ms** | **1.025 ms** |  **1.00** |    **0.00** | **5113.56 KB** |        **1.00** |
+| TreeWithinDistance | 4      | clustered | 391.61 ms | 20.324 ms | 1.114 ms |  1.33 |    0.01 |  7216.2 KB |        1.41 |
+|                    |        |           |           |           |          |       |         |            |             |
+| **LengthFilteredScan** | **4**      | **uniform**   | **299.08 ms** | **13.015 ms** | **0.713 ms** |  **1.00** |    **0.00** | **5514.13 KB** |        **1.00** |
+| TreeWithinDistance | 4      | uniform   | 395.35 ms | 39.597 ms | 2.170 ms |  1.32 |    0.01 |  7964.5 KB |        1.44 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BlockedTableBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -104,7 +149,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BpeBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-04, measured at commit `a7a9382eb7cd998f2b635d32314a57766e27d971`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -119,16 +164,16 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method  | Mean     | Error    | StdDev  | Ratio | Gen0       | Allocated | Alloc Ratio |
-|-------- |---------:|---------:|--------:|------:|-----------:|----------:|------------:|
-| Unigram | 559.8 ms | 58.77 ms | 3.22 ms |  1.00 | 32000.0000 | 519.51 MB |        1.00 |
-| Bpe     | 540.9 ms | 29.06 ms | 1.59 ms |  0.97 |  7000.0000 | 112.18 MB |        0.22 |
+| Method  | Mean     | Error    | StdDev  | Ratio | Gen0      | Allocated | Alloc Ratio |
+|-------- |---------:|---------:|--------:|------:|----------:|----------:|------------:|
+| Unigram | 313.9 ms |  3.86 ms | 0.21 ms |  1.00 | 1500.0000 |  30.32 MB |        1.00 |
+| Bpe     | 538.1 ms | 67.98 ms | 3.73 ms |  1.71 | 7000.0000 | 112.18 MB |        3.70 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BpeScalingBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-04, measured at commit `a7a9382eb7cd998f2b635d32314a57766e27d971`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -143,18 +188,18 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                    | Length | Mean     | Error    | StdDev  | Gen0   | Allocated |
-|-------------------------- |------- |---------:|---------:|--------:|-------:|----------:|
-| **BpeOnOnePathologicalToken** | **512**    | **104.4 μs** | **14.51 μs** | **0.80 μs** | **1.2207** |  **20.38 KB** |
-| **BpeOnOnePathologicalToken** | **1024**   | **219.7 μs** | **47.85 μs** | **2.62 μs** | **2.4414** |  **39.93 KB** |
-| **BpeOnOnePathologicalToken** | **2048**   | **476.6 μs** | **45.43 μs** | **2.49 μs** | **4.3945** |  **78.98 KB** |
-| **BpeOnOnePathologicalToken** | **4096**   | **988.3 μs** | **67.01 μs** | **3.67 μs** | **7.8125** | **157.03 KB** |
+| Method                    | Length | Mean     | Error    | StdDev  | Gen0   | Gen1   | Allocated |
+|-------------------------- |------- |---------:|---------:|--------:|-------:|-------:|----------:|
+| **BpeOnOnePathologicalToken** | **512**    | **102.8 μs** |  **2.89 μs** | **0.16 μs** | **1.2207** |      **-** |  **20.38 KB** |
+| **BpeOnOnePathologicalToken** | **1024**   | **227.0 μs** | **31.31 μs** | **1.72 μs** | **2.4414** |      **-** |  **39.93 KB** |
+| **BpeOnOnePathologicalToken** | **2048**   | **479.3 μs** | **10.41 μs** | **0.57 μs** | **4.3945** |      **-** |  **78.98 KB** |
+| **BpeOnOnePathologicalToken** | **4096**   | **974.4 μs** | **13.15 μs** | **0.72 μs** | **8.7891** | **0.9766** | **157.03 KB** |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BucketRouteDiagnostics-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -178,9 +223,34 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.DecompositionBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method                                    | Mean      | Error     | StdDev   | Ratio | RatioSD |
+|------------------------------------------ |----------:|----------:|---------:|------:|--------:|
+| TruncatedSvd_Rank20                       |  28.62 ms |  3.346 ms | 0.183 ms |  1.00 |    0.01 |
+| Nmf_Rank20                                | 205.10 ms | 41.921 ms | 2.298 ms |  7.17 |    0.08 |
+| MlNet_ProjectToPrincipalComponents_Rank20 |  24.07 ms |  1.707 ms | 0.094 ms |  0.84 |    0.01 |
+
+<!-- markdownlint-enable MD060 -->
+
 ### Lodestar.Text.Benchmarks.FuzzBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -205,9 +275,42 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.FuzzIncumbentBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method     | Operation     | Mean         | Error        | StdDev    | Ratio | Gen0   | Allocated | Alloc Ratio |
+|----------- |-------------- |-------------:|-------------:|----------:|------:|-------:|----------:|------------:|
+| **Lodestar**   | **Ratio**         |     **97.71 ns** |     **0.394 ns** |  **0.022 ns** |  **1.00** |      **-** |         **-** |          **NA** |
+| FuzzySharp | Ratio         |    212.02 ns |     3.875 ns |  0.212 ns |  2.17 | 0.0048 |      80 B |          NA |
+|            |               |              |              |           |       |        |           |             |
+| **Lodestar**   | **PartialRatio**  | **11,360.93 ns** |    **77.125 ns** |  **4.227 ns** |  **1.00** |      **-** |         **-** |          **NA** |
+| FuzzySharp | PartialRatio  |  9,703.38 ns | 1,051.427 ns | 57.632 ns |  0.85 |      - |     160 B |          NA |
+|            |               |              |              |           |       |        |           |             |
+| **Lodestar**   | **TokenSetRatio** |  **1,166.29 ns** |   **116.269 ns** |  **6.373 ns** |  **1.00** | **0.0858** |    **1448 B** |        **1.00** |
+| FuzzySharp | TokenSetRatio |  2,097.68 ns |    71.263 ns |  3.906 ns |  1.80 | 0.1144 |    1944 B |        1.34 |
+|            |               |              |              |           |       |        |           |             |
+| **Lodestar**   | **WRatio**        |  **2,339.20 ns** |    **71.058 ns** |  **3.895 ns** |  **1.00** | **0.1640** |    **2760 B** |        **1.00** |
+| FuzzySharp | WRatio        |  4,834.59 ns |   302.575 ns | 16.585 ns |  2.07 | 0.1831 |    3128 B |        1.13 |
+
+<!-- markdownlint-enable MD060 -->
+
 ### Lodestar.Text.Benchmarks.IndelBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -268,7 +371,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LcsGateBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -344,7 +447,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LevenshteinBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -377,7 +480,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LevenshteinCodePointBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -432,9 +535,45 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.LevenshteinIncumbentBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method               | Length | Mean          | Error         | StdDev     | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|--------------------- |------- |--------------:|--------------:|-----------:|------:|--------:|-------:|----------:|------------:|
+| **Lodestar**             | **8**      |      **24.48 ns** |      **0.221 ns** |   **0.012 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 8      |      74.96 ns |      4.393 ns |   0.241 ns |  3.06 |    0.01 | 0.0033 |      56 B |          NA |
+| Quickenshtein        | 8      |      81.10 ns |      1.211 ns |   0.066 ns |  3.31 |    0.00 |      - |         - |          NA |
+| F23_StringSimilarity | 8      |     182.92 ns |      4.110 ns |   0.225 ns |  7.47 |    0.01 | 0.0076 |     128 B |          NA |
+|                      |        |               |               |            |       |         |        |           |             |
+| **Lodestar**             | **64**     |     **275.71 ns** |     **10.843 ns** |   **0.594 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 64     |   6,189.96 ns |  3,491.096 ns | 191.359 ns | 22.45 |    0.60 | 0.0153 |     280 B |          NA |
+| Quickenshtein        | 64     |   1,420.40 ns |     16.402 ns |   0.899 ns |  5.15 |    0.01 |      - |         - |          NA |
+| F23_StringSimilarity | 64     |  11,190.47 ns |    776.624 ns |  42.569 ns | 40.59 |    0.15 | 0.0305 |     576 B |          NA |
+|                      |        |               |               |            |       |         |        |           |             |
+| **Lodestar**             | **512**    |  **14,273.45 ns** |    **260.295 ns** |  **14.268 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 512    | 427,384.33 ns | 10,695.151 ns | 586.237 ns | 29.94 |    0.04 |      - |    2072 B |          NA |
+| Quickenshtein        | 512    |  37,311.35 ns |    811.268 ns |  44.468 ns |  2.61 |    0.00 |      - |         - |          NA |
+| F23_StringSimilarity | 512    | 713,556.64 ns | 11,443.960 ns | 627.282 ns | 49.99 |    0.06 |      - |    4161 B |          NA |
+
+<!-- markdownlint-enable MD060 -->
+
 ### Lodestar.Text.Benchmarks.MetricsBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -484,9 +623,42 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.MetricsIncumbentBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method   | Samples | Request       | Mean         | Error        | StdDev      | Ratio  | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
+|--------- |-------- |-------------- |-------------:|-------------:|------------:|-------:|--------:|---------:|---------:|---------:|-----------:|------------:|
+| **Lodestar** | **100000**  | **Bundle**        |   **8,109.6 μs** |     **84.32 μs** |     **4.62 μs** |   **1.00** |    **0.00** |        **-** |        **-** |        **-** |     **1016 B** |        **1.00** |
+| MlNet    | 100000  | Bundle        |  33,839.7 μs |  1,491.17 μs |    81.74 μs |   4.17 |    0.01 | 600.0000 | 600.0000 | 600.0000 |  5089210 B |    5,009.06 |
+|          |         |               |              |              |             |        |         |          |          |          |            |             |
+| **Lodestar** | **100000**  | **AccuracyAlone** |     **258.0 μs** |     **20.41 μs** |     **1.12 μs** |   **1.00** |    **0.01** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 100000  | AccuracyAlone |  34,525.5 μs |    172.87 μs |     9.48 μs | 133.83 |    0.50 | 666.6667 | 666.6667 | 666.6667 |  5089833 B |          NA |
+|          |         |               |              |              |             |        |         |          |          |          |            |             |
+| **Lodestar** | **1000000** | **Bundle**        | **103,325.5 μs** | **50,635.55 μs** | **2,775.51 μs** |   **1.00** |    **0.03** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 1000000 | Bundle        | 220,544.2 μs |  5,120.47 μs |   280.67 μs |   2.14 |    0.05 |        - |        - |        - | 23232104 B |          NA |
+|          |         |               |              |              |             |        |         |          |          |          |            |             |
+| **Lodestar** | **1000000** | **AccuracyAlone** |   **2,603.8 μs** |     **67.39 μs** |     **3.69 μs** |   **1.00** |    **0.00** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 1000000 | AccuracyAlone | 219,803.4 μs |  3,646.07 μs |   199.85 μs |  84.42 |    0.12 |        - |        - |        - | 23231816 B |          NA |
+
+<!-- markdownlint-enable MD060 -->
+
 ### Lodestar.Text.Benchmarks.MyersGateBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -562,7 +734,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.PersistenceBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-04, measured at commit `a7a9382eb7cd998f2b635d32314a57766e27d971`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -579,20 +751,20 @@ WarmupCount=3
 
 | Method                 | Mean      | Error     | StdDev    | Gen0     | Gen1     | Gen2     | Allocated |
 |----------------------- |----------:|----------:|----------:|---------:|---------:|---------:|----------:|
-| VocabTxt               |  4.339 ms | 3.8238 ms | 0.2096 ms | 117.1875 | 109.3750 |  39.0625 |   3.62 MB |
-| TokenizerJsonWordPiece | 11.501 ms | 3.4523 ms | 0.1892 ms | 187.5000 | 171.8750 |  46.8750 |   5.72 MB |
-| TokenizerJsonUnigram   | 12.653 ms | 0.3594 ms | 0.0197 ms |  93.7500 |  78.1250 |  31.2500 |   4.64 MB |
-| SpieceModel            |  3.843 ms | 5.9329 ms | 0.3252 ms | 109.3750 | 101.5625 |  31.2500 |   3.36 MB |
-| TfidfSave              |  1.768 ms | 0.3530 ms | 0.0193 ms |  23.4375 |  19.5313 |  19.5313 |   2.09 MB |
-| TfidfLoad              |  4.393 ms | 0.8975 ms | 0.0492 ms |  85.9375 |  78.1250 |  23.4375 |   2.86 MB |
-| EmbeddingIndexSave     |  4.361 ms | 0.5129 ms | 0.0281 ms | 273.4375 | 273.4375 | 273.4375 |  19.87 MB |
-| EmbeddingIndexLoad     |  5.724 ms | 0.8131 ms | 0.0446 ms | 203.1250 | 171.8750 | 140.6250 |  15.72 MB |
+| VocabTxt               |  4.378 ms | 2.1995 ms | 0.1206 ms | 117.1875 | 109.3750 |  39.0625 |   3.62 MB |
+| TokenizerJsonWordPiece | 11.069 ms | 2.3548 ms | 0.1291 ms | 187.5000 | 171.8750 |  46.8750 |   5.72 MB |
+| TokenizerJsonUnigram   | 12.423 ms | 0.9545 ms | 0.0523 ms |  93.7500 |  78.1250 |  31.2500 |   4.64 MB |
+| SpieceModel            |  3.783 ms | 3.0369 ms | 0.1665 ms | 109.3750 | 101.5625 |  31.2500 |   3.36 MB |
+| TfidfSave              |  1.871 ms | 0.3543 ms | 0.0194 ms |  29.2969 |  23.4375 |  23.4375 |   2.09 MB |
+| TfidfLoad              |  4.371 ms | 0.6614 ms | 0.0363 ms |  85.9375 |  78.1250 |  23.4375 |   2.86 MB |
+| EmbeddingIndexSave     |  4.092 ms | 0.6556 ms | 0.0359 ms | 273.4375 | 273.4375 | 273.4375 |  19.87 MB |
+| EmbeddingIndexLoad     |  5.658 ms | 0.8578 ms | 0.0470 ms | 203.1250 | 171.8750 | 140.6250 |  15.72 MB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.StopWordBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -621,9 +793,36 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.TokenizerIncumbentBenchmarks-report-github
+
+_As of 2026-09-04, measured at commit `a7a9382eb7cd998f2b635d32314a57766e27d971`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method       | Model         | Mean      | Error     | StdDev   | Ratio | RatioSD | Gen0      | Gen1     | Allocated | Alloc Ratio |
+|------------- |-------------- |----------:|----------:|---------:|------:|--------:|----------:|---------:|----------:|------------:|
+| **Lodestar**     | **WordPiece**     |  **65.56 ms** | **26.671 ms** | **1.462 ms** |  **1.00** |    **0.03** | **4250.0000** | **125.0000** |  **68.25 MB** |        **1.00** |
+| MlTokenizers | WordPiece     |  56.29 ms | 27.372 ms | 1.500 ms |  0.86 |    0.03 |  200.0000 |        - |   3.55 MB |        0.05 |
+|              |               |           |           |          |       |         |           |          |           |             |
+| **Lodestar**     | **SentencePiece** | **348.51 ms** | **18.455 ms** | **1.012 ms** |  **1.00** |    **0.00** | **1000.0000** |        **-** |  **30.33 MB** |        **1.00** |
+| MlTokenizers | SentencePiece |  50.98 ms |  1.597 ms | 0.088 ms |  0.15 |    0.00 |  100.0000 |        - |   3.09 MB |        0.10 |
+
+<!-- markdownlint-enable MD060 -->
+
 ### Lodestar.Text.Benchmarks.VectorMathBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -653,7 +852,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.VectorizerBenchmarks-report-github
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
@@ -682,9 +881,36 @@ WarmupCount=3
 
 <!-- markdownlint-enable MD060 -->
 
+### Lodestar.Text.Benchmarks.VectorizerIncumbentBenchmarks-report-github
+
+_As of 2026-09-03, measured at commit `3aab1281a849e2b8790dd705f6e031dc5a79eb73`._
+
+```text
+BenchmarkDotNet v0.14.0, Ubuntu 24.04.4 LTS (Noble Numbat)
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.400
+  [Host]   : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.11 (10.0.1126.37416), X64 RyuJIT AVX2
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3
+```
+
+<!-- markdownlint-disable MD060 -->
+
+| Method   | Documents | Mean       | Error       | StdDev     | Ratio | RatioSD | Gen0       | Gen1       | Gen2       | Allocated | Alloc Ratio |
+|--------- |---------- |-----------:|------------:|-----------:|------:|--------:|-----------:|-----------:|-----------:|----------:|------------:|
+| **Lodestar** | **200**       |   **7.037 ms** |   **0.4192 ms** |  **0.0230 ms** |  **1.00** |    **0.00** |   **296.8750** |   **218.7500** |   **140.6250** |   **5.13 MB** |        **1.00** |
+| MlNet    | 200       |  63.299 ms | 289.2402 ms | 15.8542 ms |  8.99 |    1.95 |  7500.0000 |  7500.0000 |  7500.0000 |  28.27 MB |        5.52 |
+|          |           |            |             |            |       |         |            |            |            |           |             |
+| **Lodestar** | **1000**      |  **29.487 ms** |   **5.9944 ms** |  **0.3286 ms** |  **1.00** |    **0.01** |  **2687.5000** |  **2468.7500** |  **1500.0000** |  **24.92 MB** |        **1.00** |
+| MlNet    | 1000      | 373.533 ms |  58.7671 ms |  3.2212 ms | 12.67 |    0.16 | 78000.0000 | 78000.0000 | 78000.0000 |  324.7 MB |       13.03 |
+
+<!-- markdownlint-enable MD060 -->
+
 ### compare-indel
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 Python: rapidfuzz 3.14.5 (py 3.12.14)
@@ -710,7 +936,7 @@ Note: Indel is len(a)+len(b)-2*LCS on both sides, so this compares the subsequen
 
 ### compare-levenshtein
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 Python: rapidfuzz 3.14.5 (py 3.12.14)
@@ -736,7 +962,7 @@ Note: Python times the realistic per-call loop; rapidfuzz's C core uses the bit-
 
 ### compare-metrics
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 Python: {'scikit-learn': '1.9.0', 'numpy': '2.5.1'} (py 3.12.14)
@@ -832,7 +1058,7 @@ BELOW GATE on processor time:
 
 ### compare-persistence
 
-_As of 2026-08-31, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
+_As of 2026-09-03, measured at commit `8935765306fce8e251a4916c0ee301a911724174`._
 
 ```text
 Python: {'tokenizers': '0.23.1', 'sentencepiece': '0.2.2', 'scikit-learn': '1.9.0', 'numpy': '2.5.1'} (py 3.12.14)
