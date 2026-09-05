@@ -2,8 +2,7 @@
 
 **Verdict: use** ML.NET (or SharpLearning for a sklearn-like API), **except text
 vectorization**, which is the gap filled natively by `Lodestar.Text` (exact
-`CountVectorizer`/`TfidfVectorizer` semantics), and the two `sklearn.decomposition`
-estimators that work on a sparse matrix.
+`CountVectorizer`/`TfidfVectorizer` semantics).
 
 | sklearn need | Recommended .NET |
 | --- | --- |
@@ -11,7 +10,6 @@ estimators that work on a sparse matrix.
 | sklearn-like API (trees, ensembles) | **SharpLearning** |
 | `CountVectorizer` / `TfidfVectorizer` **to the character** | **`Lodestar.Text`** |
 | `classification_report`, `roc_auc_score`, the averaging modes | **`Lodestar.Metrics`** |
-| `TruncatedSVD`, `NMF(solver="mu")` on a sparse matrix | **`Lodestar.Decomposition`** |
 
 ```bash
 dotnet add package Microsoft.ML

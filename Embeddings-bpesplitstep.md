@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
+
 # BpeSplitStep
 
 A Split step ahead of ByteLevel, as a Llama-3 or Qwen2 file declares one.
