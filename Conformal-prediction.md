@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
-
 # Split conformal prediction — `Lodestar.Conformal`
 
 A model gives you one number, or one class. This page turns it into an **interval**, or a **set**,

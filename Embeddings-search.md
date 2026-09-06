@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.4.0** — read [its documentation](Embeddings-0.4.0-embeddings).
-
 # Vector search — `Lodestar.Embeddings.Search`
 
 Embedding a corpus is the expensive half and it happens once. What comes after is cheap and
@@ -71,6 +68,7 @@ re-normalized. Two things about that file are worth knowing before relying on it
 | --- | --- |
 | [`BlockNormalization`](Embeddings-blocknormalization) | What a bulk ingest does about normalization. |
 | [`EmbeddingIndex`](Embeddings-embeddingindex) | The exhaustive cosine index: add, search, save, load. |
+| [`Mmr`](Embeddings-mmr) | Maximal Marginal Relevance: greedy, diversity-aware selection over vectors. |
 | [`SearchResult`](Embeddings-searchresult) | One hit — a position and a score. |
 | [`VectorMath`](Embeddings-vectormath) | The two SIMD primitives the index is built on. |
 
