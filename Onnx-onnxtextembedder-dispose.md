@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Onnx is **0.1.0** — read [its documentation](Onnx-0.1.0-onnx).
+
 # OnnxTextEmbedder.Dispose
 
 Release the native model session.
