@@ -1,0 +1,65 @@
+> **Lodestar.Text 0.5.0.** This page is frozen at that release. Read [the current documentation](Text) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+# CountVectorizer
+
+Term counts over a vocabulary learned from the corpus — the equivalent of
+`sklearn.feature_extraction.text.CountVectorizer`.
+
+Fitting learns which terms exist and fixes their column order; transforming counts them. Column 7
+means the same term in every row, and [`GetFeatureNames`](Text-0.5.0-countvectorizer-getfeaturenames) can
+say which.
+
+<!-- docs-declaration -->
+
+```csharp
+public sealed class CountVectorizer
+```
+
+**Constructor** — `CountVectorizer(CountVectorizerOptions? options = null)`. The default options
+are scikit-learn's defaults, so `new CountVectorizer()` is `CountVectorizer()`.
+
+**Example** — three documents, and the vocabulary they produce.
+
+```csharp
+using Lodestar.Abstractions;
+using Lodestar.Text.Vectorization;
+
+string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
+
+var cv = new CountVectorizer();
+CsrMatrix counts = cv.FitTransform(docs);
+
+int features = counts.ColumnCount;  // => 5
+```
+
+**Remarks** — the vocabulary is **sorted**, as scikit-learn's is, so the column order depends only
+on the terms and not on the order the documents arrived in. Two fits over the same corpus give the
+same matrix, and a corpus shuffled before fitting gives the same matrix too.
+
+What decides the counts is [`CountVectorizerOptions`](Text-0.5.0-countvectorizeroptions) rather than
+anything here — the token pattern that drops single-letter words, the stop words, the n-gram
+range. This class only applies them.
+
+To weight rare terms above common ones, [`TfidfVectorizer`](Text-0.5.0-tfidfvectorizer) is this followed
+by [`TfidfTransformer`](Text-0.5.0-tfidftransformer). To skip the vocabulary entirely,
+[`HashingVectorizer`](Text-0.5.0-hashingvectorizer) trades naming for not having to hold one.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`CountVectorizerOptions`](Text-0.5.0-countvectorizeroptions), [`CsrMatrix`](Abstractions-csrmatrix),
+[`TfidfVectorizer`](Text-0.5.0-tfidfvectorizer), the
+[vectorization guide](Text-0.5.0-vectorization).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`CountVectorizer.Fit`](Text-0.5.0-countvectorizer-fit) | Learn the vocabulary, and return the same instance. |
+| [`CountVectorizer.FitTransform`](Text-0.5.0-countvectorizer-fittransform) | Learn it and count the same corpus in one pass. |
+| [`CountVectorizer.GetFeatureNames`](Text-0.5.0-countvectorizer-getfeaturenames) | The term each column stands for, in column order. |
+| [`CountVectorizer.Load`](Text-0.5.0-countvectorizer-load) | Read a fitted vectorizer back. |
+| [`CountVectorizer.LoadAsync`](Text-0.5.0-countvectorizer-loadasync) | The same, without blocking. |
+| [`CountVectorizer.Save`](Text-0.5.0-countvectorizer-save) | Write a fitted vectorizer out. |
+| [`CountVectorizer.SaveAsync`](Text-0.5.0-countvectorizer-saveasync) | The same, without blocking. |
+| [`CountVectorizer.Transform`](Text-0.5.0-countvectorizer-transform) | Count a corpus against the vocabulary already learned. |
