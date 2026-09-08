@@ -7,7 +7,7 @@ you installed.
 | --- | --- | --- |
 | `Lodestar.Abstractions` | 0.1.1 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 0.5.0 | [Text](Text) |
-| `Lodestar.Embeddings` | 0.4.0 | [Embeddings](Embeddings) |
+| `Lodestar.Embeddings` | 0.6.0 | [Embeddings](Embeddings) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
 | `Lodestar.Conformal` | 0.1.0 | [Conformal](Conformal) |
