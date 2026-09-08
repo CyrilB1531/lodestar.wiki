@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
+
 # SplitConformal.Quantile
 
 The calibrated quantile: the score a new point must not exceed to fall inside the prediction.

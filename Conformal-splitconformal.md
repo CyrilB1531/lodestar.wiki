@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
+
 # SplitConformal
 
 An interval instead of a point, a set instead of a class — and a coverage guarantee attached to
