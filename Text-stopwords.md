@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
-
 # StopWords
 
 The six built-in stop-word lists, one per language with a Snowball stemmer.
@@ -19,6 +16,7 @@ one allocates nothing and the same instance comes back every time.
 **Example** — the English list, passed where a vectorizer expects one.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 int english = StopWords.English.Count;  // => 318

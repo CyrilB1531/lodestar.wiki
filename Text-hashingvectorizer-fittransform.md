@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.4.0** — read [its documentation](Text-0.4.0-quickstart).
-
 # HashingVectorizer.FitTransform
 
 The same as [`Transform`](Text-hashingvectorizer-transform) — there is nothing to fit.
@@ -8,12 +5,13 @@ The same as [`Transform`](Text-hashingvectorizer-transform) — there is nothing
 <!-- docs-declaration -->
 
 ```csharp
+
 public CsrMatrix FitTransform(IEnumerable<string> documents)
 ```
 
 **Parameters** — `documents` is the corpus to vectorize.
 
-**Returns** — [`CsrMatrix`](Text-csrmatrix), identical to what
+**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), identical to what
 [`Transform`](Text-hashingvectorizer-transform) returns for the same input.
 
 **Exceptions** — `ArgumentNullException` when `documents` is null.
@@ -21,6 +19,7 @@ public CsrMatrix FitTransform(IEnumerable<string> documents)
 **Example** — the two calls agree, which is the whole content of this member.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats"];
