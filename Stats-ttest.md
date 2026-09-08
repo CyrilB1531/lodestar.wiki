@@ -1,0 +1,17 @@
+# TTest
+
+Student's and Welch's *t*-tests: independent, paired and one-sample.
+
+Arrays in, a statistic and a p-value out; every entry point is static.
+[`Independent`](Stats-ttest-independent) defaults to [`Variance.Welch`](Stats-variance), where
+`scipy.stats.ttest_ind` defaults to Student's `equal_var=True` — pooling is only correct when
+the two populations really share a variance, so the safer default costs a word at the call site
+rather than a wrong answer.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`TTest.Independent`](Stats-ttest-independent) | Compares the means of two independent samples. |
+| [`TTest.Paired`](Stats-ttest-paired) | The paired *t*-test: a one-sample test on the differences. |
+| [`TTest.OneSample`](Stats-ttest-onesample) | Compares a sample's mean against a stated population mean. |
