@@ -103,6 +103,7 @@
 - [0080-match-rating-approach-comparison-uses-character-length-not-byte-length](0080-match-rating-approach-comparison-uses-character-length-not-byte-length)
 - [0081-the-stats-numerical-layer-stays-internal](0081-the-stats-numerical-layer-stays-internal)
 - [0082-scipy-joins-the-allowed-permissive-references](0082-scipy-joins-the-allowed-permissive-references)
+- [0083-the-pair-template-is-read-and-discarded](0083-the-pair-template-is-read-and-discarded)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
