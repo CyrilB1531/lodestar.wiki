@@ -107,6 +107,7 @@
 - [0082-scipy-joins-the-allowed-permissive-references](0082-scipy-joins-the-allowed-permissive-references)
 - [0083-the-pair-template-is-read-and-discarded](0083-the-pair-template-is-read-and-discarded)
 - [0084-the-llama-2-tokenizer-is-vendored-under-a-bespoke-licence](0084-the-llama-2-tokenizer-is-vendored-under-a-bespoke-licence)
+- [0085-a-normalized-added-tokens-pattern-carries-the-normalizers-escape](0085-a-normalized-added-tokens-pattern-carries-the-normalizers-escape)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
