@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.1.1** — read [its documentation](Decomposition-0.1.1-decomposition).
+
 # TruncatedSvdOptions
 
 What [`TruncatedSvd.Fit`](Decomposition-truncatedsvd-fit) is allowed to vary. Every property has an

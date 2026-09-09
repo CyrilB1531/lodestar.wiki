@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # DamerauLevenshtein.Distance
 
 Counts the fewest insertions, deletions, substitutions and swaps of neighbouring characters that

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.1.1** — read [its documentation](Decomposition-0.1.1-decomposition).
+
 # NmfInitialization
 
 Where a non-negative matrix factorization starts from, and — because multiplicative updates are

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # Jaro.Similarity
 
 Scores two strings on how many characters they share within a sliding window, and how many of

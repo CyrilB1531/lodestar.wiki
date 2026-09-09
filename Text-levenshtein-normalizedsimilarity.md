@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # Levenshtein.NormalizedSimilarity
 
 `1 - NormalizedDistance`: `1` when the two are identical, `0` when nothing survives.
