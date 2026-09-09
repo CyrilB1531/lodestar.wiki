@@ -22,6 +22,7 @@ are scikit-learn's defaults, so `new CountVectorizer()` is `CountVectorizer()`.
 **Example** — three documents, and the vocabulary they produce.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
@@ -46,7 +47,7 @@ by [`TfidfTransformer`](Text-tfidftransformer). To skip the vocabulary entirely,
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`CountVectorizerOptions`](Text-countvectorizeroptions), [`CsrMatrix`](Text-csrmatrix),
+**See also** — [`CountVectorizerOptions`](Text-countvectorizeroptions), [`CsrMatrix`](Abstractions-csrmatrix),
 [`TfidfVectorizer`](Text-tfidfvectorizer), the
 [vectorization guide](Text-vectorization).
 

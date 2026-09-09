@@ -120,5 +120,5 @@ than encoded into something the model will misread.
 ## See also
 
 - [Semantic search with embeddings](Embeddings-embeddings) — the guide, end to end.
-- [ONNX inference](Embeddings-onnx) — what consumes the ids this namespace produces.
+- [ONNX inference](Onnx-inference) — `Lodestar.Onnx`, what consumes the ids this namespace produces.
 - [Python → C# equivalence](equivalence) — every `tokenizers` call and its counterpart.

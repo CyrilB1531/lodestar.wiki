@@ -7,7 +7,7 @@
 three terms cannot match a query that uses the fourth. A stemmer cuts each word down to a shared
 key so they collide on purpose.
 
-`Lodestar.Text.Stemming` holds seven stemmers, one static class each, all with the same single
+`Lodestar.Text.Stemming` holds sixteen stemmers, one static class each, all with the same single
 method: a `string` in, a `string` out.
 
 ## Which stemmer?
@@ -15,14 +15,14 @@ method: a `string` in, a `string` out.
 ```mermaid
 flowchart TD
     A["What language is the text?"] --> B["English"]
-    A --> C["French, German, Italian,<br/>Spanish, Portuguese"]
+    A --> C["Arabic, Danish, Dutch, Finnish, French,<br/>German, Hungarian, Italian, Norwegian,<br/>Portuguese, Romanian, Russian, Spanish, Swedish"]
     B --> D{"Matching an existing<br/>Porter index?"}
     D -->|"no — this is a new index"| E["EnglishSnowballStemmer"]
     D -->|"yes"| F["PorterStemmer"]
     C --> G["the Snowball stemmer<br/>for that language"]
 ```
 
-Language picks the stemmer, and for six of the seven that is the whole decision. A stemmer is
+Language picks the stemmer, and for fifteen of the sixteen that is the whole decision. A stemmer is
 built from one language's suffix rules and has nothing sensible to say about another's:
 [`GermanSnowballStemmer.Stem`](Text-germansnowballstemmer-stem) applied to French returns
 *something*, and that something is noise.
@@ -76,29 +76,40 @@ The consequence for a search index is that both sides must be stemmed by the sam
 documents when they are indexed, the query when it arrives. Stem one and not the other and the
 keys never meet.
 
-## What all seven share
+## What all fifteen share
 
 - **Input is lowercased first.** The algorithms are defined on lowercase, so `Running` and
   `running` give the same stem, and the result is always lowercase.
 - **A null word is refused**, with `ArgumentNullException`. An empty string is not: it comes back
   empty.
-- **Each is a static class with no state**, so all seven are safe to call from any number of
+- **Each is a static class with no state**, so all fifteen are safe to call from any number of
   threads at once.
-- **Each is checked word for word against nltk**, and the corpora are in
+- **Each is checked word for word against a Python reference**, and the corpora are in
   [`tests/oracles`](equivalence). Where a stem looks wrong, it is wrong in the same way
-  the reference is.
+  the reference is. That reference is nltk for thirteen of the fourteen and `snowballstemmer` for
+  Hungarian — [decision 0091](0091-hungarian-takes-snowballstemmer-as-its-oracle)
+  has why.
 
 ## Types
 
 | Type | What it is |
 | --- | --- |
+| [`ArabicSnowballStemmer`](Text-arabicsnowballstemmer) | Arabic Snowball — the one right-to-left script, and the one with no R1 or R2. |
+| [`DanishSnowballStemmer`](Text-danishsnowballstemmer) | Danish Snowball. |
+| [`DutchSnowballStemmer`](Text-dutchsnowballstemmer) | Dutch Snowball. |
 | [`EnglishSnowballStemmer`](Text-englishsnowballstemmer) | English Porter2 — the one to use for new English text. |
+| [`FinnishSnowballStemmer`](Text-finnishsnowballstemmer) | Finnish Snowball — the longest of them, and the only one with vowel harmony. |
 | [`FrenchSnowballStemmer`](Text-frenchsnowballstemmer) | French Snowball. |
 | [`GermanSnowballStemmer`](Text-germansnowballstemmer) | German Snowball. |
+| [`HungarianSnowballStemmer`](Text-hungariansnowballstemmer) | Hungarian Snowball. |
 | [`ItalianSnowballStemmer`](Text-italiansnowballstemmer) | Italian Snowball. |
+| [`NorwegianSnowballStemmer`](Text-norwegiansnowballstemmer) | Norwegian Snowball (Bokmål). |
 | [`PorterStemmer`](Text-porterstemmer) | English Porter (1980), for compatibility with an existing index. |
 | [`PortugueseSnowballStemmer`](Text-portuguesesnowballstemmer) | Portuguese Snowball. |
+| [`RomanianSnowballStemmer`](Text-romaniansnowballstemmer) | Romanian Snowball — the one Romance language of the later nine. |
+| [`RussianSnowballStemmer`](Text-russiansnowballstemmer) | Russian Snowball — the one Cyrillic alphabet. |
 | [`SpanishSnowballStemmer`](Text-spanishsnowballstemmer) | Spanish Snowball. |
+| [`SwedishSnowballStemmer`](Text-swedishsnowballstemmer) | Swedish Snowball. |
 
 ## See also
 

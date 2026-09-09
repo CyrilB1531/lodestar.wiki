@@ -8,12 +8,13 @@ Learn the document frequencies and weight the same matrix.
 <!-- docs-declaration -->
 
 ```csharp
+
 public CsrMatrix FitTransform(CsrMatrix counts)
 ```
 
 **Parameters** — `counts` is the count matrix, both learned from and weighted.
 
-**Returns** — [`CsrMatrix`](Text-csrmatrix), the same shape as `counts`, weighted and normalized by
+**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), the same shape as `counts`, weighted and normalized by
 [`TfidfOptions.Norm`](Text-tfidfoptions).
 
 **Exceptions** — `ArgumentNullException` when `counts` is null.
@@ -21,6 +22,7 @@ public CsrMatrix FitTransform(CsrMatrix counts)
 **Example** — the common case, where the counts and the corpus to weight are the same.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
@@ -37,7 +39,7 @@ columns. A count of zero stays absent, because a term the document does not hold
 however rare it is.
 
 The returned matrix is a **new** one; `counts` is left as it was, unlike
-[`CsrMatrix.NormalizeRows`](Text-csrmatrix-normalizerows), which works in place.
+[`CsrMatrix.NormalizeRows`](Abstractions-csrmatrix-normalizerows), which works in place.
 
 **Applies to** — net10.0, netstandard2.0.
 
