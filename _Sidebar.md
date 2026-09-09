@@ -109,6 +109,8 @@
 - [0084-the-llama-2-tokenizer-is-vendored-under-a-bespoke-licence](0084-the-llama-2-tokenizer-is-vendored-under-a-bespoke-licence)
 - [0085-a-normalized-added-tokens-pattern-carries-the-normalizers-escape](0085-a-normalized-added-tokens-pattern-carries-the-normalizers-escape)
 - [0086-russian-follows-nltks-table-and-the-descriptions-alphabet](0086-russian-follows-nltks-table-and-the-descriptions-alphabet)
+- [0087-danish-follows-nltk-on-the-apostrophe](0087-danish-follows-nltk-on-the-apostrophe)
+- [0088-cpd-does-not-read-the-stemmers](0088-cpd-does-not-read-the-stemmers)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
