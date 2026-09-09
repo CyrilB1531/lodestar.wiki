@@ -8,13 +8,12 @@ Hash a corpus into the fixed columns.
 <!-- docs-declaration -->
 
 ```csharp
-
 public CsrMatrix Transform(IEnumerable<string> documents)
 ```
 
 **Parameters** — `documents` is the corpus to vectorize. Nothing is learned from it.
 
-**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), one row per document and exactly `NumFeatures` columns,
+**Returns** — [`CsrMatrix`](Text-csrmatrix), one row per document and exactly `NumFeatures` columns,
 normalized by [`HashingVectorizerOptions.Norm`](Text-hashingvectorizeroptions).
 
 **Exceptions** — `ArgumentNullException` when `documents` is null.
@@ -22,7 +21,6 @@ normalized by [`HashingVectorizerOptions.Norm`](Text-hashingvectorizeroptions).
 **Example** — the width is the option, not the corpus.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var hv = new HashingVectorizer(new HashingVectorizerOptions { NumFeatures = 16 });
@@ -41,7 +39,7 @@ is the property the count vectorizers cannot offer without saving and shipping a
 A row can hold **negative** values when `AlternateSign` is on, which is the default. That is not a
 defect: it is what makes two colliding terms tend to cancel rather than sum, and it means a
 `CsrMatrix` from here is the one place in this namespace where
-[`RowL1Norm`](Abstractions-csrmatrix-rowl1norm)'s absolute values matter.
+[`RowL1Norm`](Text-csrmatrix-rowl1norm)'s absolute values matter.
 
 **Applies to** — net10.0, netstandard2.0.
 

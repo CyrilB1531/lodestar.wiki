@@ -49,7 +49,7 @@ and building it here avoids a copy at the boundary.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`BatchEncoder.EncodeBatch`](Embeddings-batchencoder-encodebatch),
-[`OnnxTextEmbedder.EmbedBatch`](Onnx-onnxtextembedder-embedbatch).
+[`OnnxTextEmbedder.EmbedBatch`](Embeddings-onnxtextembedder-embedbatch).
 
 ## Members
 

@@ -40,4 +40,4 @@ nothing.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`CountVectorizer`](Text-countvectorizer), [`CsrMatrix`](Abstractions-csrmatrix).
+**See also** — [`CountVectorizer`](Text-countvectorizer), [`CsrMatrix`](Text-csrmatrix).

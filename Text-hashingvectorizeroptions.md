@@ -21,7 +21,6 @@ hashing changes only what happens *after* a document is cut into terms.
 **Example** — a deliberately tiny feature space, so collisions are certain.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var hv = new HashingVectorizer(new HashingVectorizerOptions { NumFeatures = 16 });
@@ -47,5 +46,5 @@ counting those would mean the pass over the corpus that this vectorizer exists t
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`HashingVectorizer`](Text-hashingvectorizer),
-[`CountVectorizerOptions`](Text-countvectorizeroptions), [`SparseNorm`](Abstractions-sparsenorm), the
+[`CountVectorizerOptions`](Text-countvectorizeroptions), [`SparseNorm`](Text-sparsenorm), the
 [Python equivalence table](equivalence).

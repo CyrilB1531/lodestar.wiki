@@ -23,7 +23,6 @@ default to scikit-learn's defaults.
 **Example** — the same corpus as [`CountVectorizer`](Text-countvectorizer), weighted.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
