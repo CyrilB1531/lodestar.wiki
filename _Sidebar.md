@@ -116,6 +116,7 @@
 - [0091-hungarian-takes-snowballstemmer-as-its-oracle](0091-hungarian-takes-snowballstemmer-as-its-oracle)
 - [0092-romanian-keeps-the-cedilla-alphabet-the-description-writes](0092-romanian-keeps-the-cedilla-alphabet-the-description-writes)
 - [0093-an-exact-tie-between-centres-is-not-part-of-k-means-parity](0093-an-exact-tie-between-centres-is-not-part-of-k-means-parity)
+- [0094-arabic-takes-snowballstemmer-and-stands-outside-the-worker-base](0094-arabic-takes-snowballstemmer-and-stands-outside-the-worker-base)
 - [Cluster-kmeans-fit](Cluster-kmeans-fit)
 - [Cluster-kmeans-predict](Cluster-kmeans-predict)
 - [Cluster-kmeans](Cluster-kmeans)
