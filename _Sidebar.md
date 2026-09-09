@@ -113,6 +113,7 @@
 - [0088-cpd-does-not-read-the-stemmers](0088-cpd-does-not-read-the-stemmers)
 - [0089-the-interop-tier-may-take-a-dependency-a-core-package-refused](0089-the-interop-tier-may-take-a-dependency-a-core-package-refused)
 - [0090-finnish-falls-back-to-the-genitive-where-nltk-does](0090-finnish-falls-back-to-the-genitive-where-nltk-does)
+- [0091-hungarian-takes-snowballstemmer-as-its-oracle](0091-hungarian-takes-snowballstemmer-as-its-oracle)
 - [Decomposition-0.1.0-decomposition](Decomposition-0.1.0-decomposition)
 - [Decomposition-0.1.0-factorization](Decomposition-0.1.0-factorization)
 - [Decomposition-0.1.0-nmf-fit](Decomposition-0.1.0-nmf-fit)
