@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # TfidfVectorizer
 
 [`CountVectorizer`](Text-countvectorizer) and [`TfidfTransformer`](Text-tfidftransformer) in one pass
@@ -23,6 +20,7 @@ default to scikit-learn's defaults.
 **Example** — the same corpus as [`CountVectorizer`](Text-countvectorizer), weighted.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];

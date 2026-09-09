@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # TfidfTransformer.Transform
 
 Weight a count matrix using document frequencies already learned.
@@ -8,13 +5,14 @@ Weight a count matrix using document frequencies already learned.
 <!-- docs-declaration -->
 
 ```csharp
+
 public CsrMatrix Transform(CsrMatrix counts)
 ```
 
 **Parameters** — `counts` is the matrix to weight. It must have the same number of columns as the
 matrix that was fitted.
 
-**Returns** — [`CsrMatrix`](Text-csrmatrix), weighted and normalized, the same shape as `counts`.
+**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), weighted and normalized, the same shape as `counts`.
 
 **Exceptions** — `InvalidOperationException` when nothing has been fitted yet **and**
 [`TfidfOptions.UseIdf`](Text-tfidfoptions) is true. With `UseIdf = false` there is no document
@@ -25,6 +23,7 @@ with the fit.
 **Example** — training frequencies applied to a later document.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var cv = new CountVectorizer();

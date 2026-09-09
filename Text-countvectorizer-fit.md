@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # CountVectorizer.Fit
 
 Learn the vocabulary from a corpus, and return the same instance for chaining.
@@ -23,6 +20,7 @@ empty rows against.
 **Example** — fit on one corpus, transform another.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] training = ["the cat eats", "the dog eats"];

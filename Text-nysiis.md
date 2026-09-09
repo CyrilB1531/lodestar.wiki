@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # Nysiis
 
 NYSIIS — the New York State Identification and Intelligence System encoding, built for names.

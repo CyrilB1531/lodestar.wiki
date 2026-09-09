@@ -1,12 +1,9 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # TfidfTransformer
 
 Counts in, TF-IDF weights out — the equivalent of
 `sklearn.feature_extraction.text.TfidfTransformer`.
 
-Takes a [`CsrMatrix`](Text-csrmatrix) of counts from anywhere and reweights it, so a term appearing
+Takes a [`CsrMatrix`](Abstractions-csrmatrix) of counts from anywhere and reweights it, so a term appearing
 in every document counts for little and one appearing in a few counts for a lot.
 
 <!-- docs-declaration -->
@@ -24,6 +21,7 @@ fitting.
 **Example** — counts from a [`CountVectorizer`](Text-countvectorizer), weighted afterwards.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
@@ -44,7 +42,7 @@ Where the counts *do* come from text, [`TfidfVectorizer`](Text-tfidfvectorizer) 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`TfidfOptions`](Text-tfidfoptions), [`TfidfVectorizer`](Text-tfidfvectorizer),
-[`CsrMatrix`](Text-csrmatrix), the [Python equivalence table](equivalence).
+[`CsrMatrix`](Abstractions-csrmatrix), the [Python equivalence table](equivalence).
 
 ## Members
 

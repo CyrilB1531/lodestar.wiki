@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # TfidfTransformer.Fit
 
 Learn the document frequencies from a count matrix.
@@ -8,6 +5,7 @@ Learn the document frequencies from a count matrix.
 <!-- docs-declaration -->
 
 ```csharp
+
 public TfidfTransformer Fit(CsrMatrix counts)
 ```
 
@@ -21,6 +19,7 @@ term.
 **Example** — fit on the training counts, weight a later matrix with them.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var cv = new CountVectorizer();

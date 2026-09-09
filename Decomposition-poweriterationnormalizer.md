@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Decomposition is **0.1.1** — read [its documentation](Decomposition-0.1.1-decomposition).
-
 # PowerIterationNormalizer
 
 What a power iteration does to its block between the two products, and therefore part of the

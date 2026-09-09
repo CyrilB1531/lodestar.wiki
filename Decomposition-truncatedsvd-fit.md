@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Decomposition is **0.1.1** — read [its documentation](Decomposition-0.1.1-decomposition).
-
 # TruncatedSvd.Fit
 
 Factorizes a sparse matrix at a given rank, by randomized SVD, without centring it.
