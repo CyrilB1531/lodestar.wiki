@@ -123,6 +123,8 @@
 - [0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes](0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes)
 - [0099-survival-has-no-incumbent-and-scikit-survival-is-refused-on-its-licence](0099-survival-has-no-incumbent-and-scikit-survival-is-refused-on-its-licence)
 - [0100-vectordata-is-its-own-satellite-and-its-text-edge-waits-on-a-release](0100-vectordata-is-its-own-satellite-and-its-text-edge-waits-on-a-release)
+- [0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)
+- [0102-the-gpu-gate-is-measured-on-a-named-machine](0102-the-gpu-gate-is-measured-on-a-named-machine)
 - [Cluster-kmeans-fit](Cluster-kmeans-fit)
 - [Cluster-kmeans-predict](Cluster-kmeans-predict)
 - [Cluster-kmeans](Cluster-kmeans)
