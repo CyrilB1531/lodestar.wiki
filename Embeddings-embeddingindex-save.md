@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.6.0** — read [its documentation](Embeddings-0.6.0-embeddings).
+
 # EmbeddingIndex.Save
 
 Writes the index — configuration, ids and the vector block — out as UTF-8 JSON.

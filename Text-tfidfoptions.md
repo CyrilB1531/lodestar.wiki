@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # TfidfOptions
 
 The four switches that decide how a count becomes a weight.
@@ -19,7 +22,6 @@ twenty times counts as a little more than one appearing ten, rather than twice a
 **Example** — the defaults, and the row they produce.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
@@ -42,5 +44,5 @@ off.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`TfidfTransformer`](Text-tfidftransformer),
-[`TfidfVectorizer`](Text-tfidfvectorizer), [`SparseNorm`](Abstractions-sparsenorm), the
+[`TfidfVectorizer`](Text-tfidfvectorizer), [`SparseNorm`](Text-sparsenorm), the
 [Python equivalence table](equivalence).

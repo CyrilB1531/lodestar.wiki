@@ -5,17 +5,9 @@ you installed.
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
-| `Lodestar.Abstractions` | unreleased | [Abstractions](Abstractions) |
-| `Lodestar.Text` | unreleased | [Text](Text) |
-| `Lodestar.Embeddings` | unreleased | [Embeddings](Embeddings) |
-| `Lodestar.Onnx` | unreleased | [Onnx](Onnx) |
-| `Lodestar.Extensions.AI` | unreleased | [ExtensionsAI](ExtensionsAI) |
-| `Lodestar.Extensions.MathNet` | unreleased | [ExtensionsMathNet](ExtensionsMathNet) |
-| `Lodestar.Fuzzy` | unreleased | [Fuzzy](Fuzzy) |
-| `Lodestar.Metrics` | unreleased | [Metrics](Metrics) |
-| `Lodestar.Preprocessing` | unreleased | [Preprocessing](Preprocessing) |
-| `Lodestar.Cluster` | unreleased | [Cluster](Cluster) |
-| `Lodestar.Conformal` | unreleased | [Conformal](Conformal) |
-| `Lodestar.Decomposition` | unreleased | [Decomposition](Decomposition) |
-| `Lodestar.Stats` | unreleased | [Stats](Stats) |
-| `Lodestar.Stats.Regression` | unreleased | [Stats-Regression](Stats-Regression) |
+| `Lodestar.Abstractions` | 0.1.1 | [Abstractions](Abstractions) |
+| `Lodestar.Text` | 0.5.0 | [Text](Text) |
+| `Lodestar.Embeddings` | 0.6.0 | [Embeddings](Embeddings) |
+| `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
+| `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
+| `Lodestar.Conformal` | 0.1.0 | [Conformal](Conformal) |

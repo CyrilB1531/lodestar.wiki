@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # TfidfVectorizerOptions
 
 The counting half and the weighting half, as one object.
@@ -16,7 +19,6 @@ weight. Both default to their own defaults, so `new TfidfVectorizerOptions()` is
 **Example** — stop words removed before the weighting, which is the usual reason to reach for this.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var options = new TfidfVectorizerOptions

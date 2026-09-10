@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
+
 # CountVectorizer.FitTransform
 
 Learn the vocabulary and count the same corpus, in one pass.
@@ -5,13 +8,12 @@ Learn the vocabulary and count the same corpus, in one pass.
 <!-- docs-declaration -->
 
 ```csharp
-
 public CsrMatrix FitTransform(IEnumerable<string> documents)
 ```
 
 **Parameters** — `documents` is the corpus, both learned from and counted.
 
-**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), one row per document and one column per learned term.
+**Returns** — [`CsrMatrix`](Text-csrmatrix), one row per document and one column per learned term.
 
 **Exceptions** — `ArgumentNullException` when `documents` is null. A corpus that leaves no terms does **not**
 throw: it yields a model of zero columns, which every later transform will produce empty
@@ -20,7 +22,6 @@ rows against.
 **Example** — the whole corpus at once.
 
 ```csharp
-using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 string[] docs = ["the cat eats", "the dog eats", "the cat and the dog"];
@@ -42,4 +43,4 @@ The fit is kept, so the vectorizer can go on to transform further corpora afterw
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`CountVectorizer.Fit`](Text-countvectorizer-fit),
-[`CountVectorizer.Transform`](Text-countvectorizer-transform), [`CsrMatrix`](Abstractions-csrmatrix).
+[`CountVectorizer.Transform`](Text-countvectorizer-transform), [`CsrMatrix`](Text-csrmatrix).

@@ -20,12 +20,19 @@ double multiplier = Distributions.StudentQuantile(0.975, 12.0); // => 2.17881282
 
 // And the overall F test of a model with two regressors and twenty residual df.
 double overall = Distributions.FisherSf(4.0, 2.0, 20.0);        // => 0.0345716…
+
+// And a log-rank test's p-value, on one degree of freedom.
+double logRank = Distributions.ChiSquaredSf(3.84, 1.0);          // => 0.0500…
 ```
 
-**Remarks** — these are the four members `Lodestar.Stats.Regression` needs, and no more. The
+**Remarks** — these are the members a second package has asked for, and no more: four for
+`Lodestar.Stats.Regression` under
+[`decisions/0095`](0095-the-stats-numerical-layer-publishes-four-members-and-no-more),
+and the chi-squared tail for a log-rank test under
+[`decisions/0097`](0097-the-chi-squared-tail-joins-the-published-four). The
 machinery underneath — log-gamma, the incomplete beta and gamma, the normal tail — stays internal;
 [`decisions/0081`](0081-the-stats-numerical-layer-stays-internal) says why,
-and the [index page](Stats-tails) says what publishing these four cost.
+and the [index page](Stats-tails) says what publishing them cost.
 
 **Applies to** — net10.0, netstandard2.0.
 
@@ -36,6 +43,7 @@ the [distributions index](Stats-tails).
 
 | Member | What it does |
 | --- | --- |
+| [`Distributions.ChiSquaredSf`](Stats-distributions-chisquaredsf) | The upper tail of the chi-squared distribution. |
 | [`Distributions.FisherSf`](Stats-distributions-fishersf) | The upper tail of the *F* distribution. |
 | [`Distributions.StudentQuantile`](Stats-distributions-studentquantile) | The value a Student's *t* falls below with a given probability. |
 | [`Distributions.StudentSf`](Stats-distributions-studentsf) | The upper tail of Student's *t*. |
