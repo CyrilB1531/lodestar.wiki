@@ -27,6 +27,7 @@
   - [0.2.0](Metrics-0.2.0-accuracy)
   - [0.3.0](Metrics-0.3.0-metrics)
 - [Preprocessing](Preprocessing)
+  - [0.1.0](Preprocessing-0.1.0-scaling)
 - [Cluster](Cluster)
   - [0.1.0](Cluster-0.1.0-kmeans)
 - [Conformal](Conformal)
@@ -44,6 +45,7 @@
 - [Survival](Survival)
   - [0.1.0](Survival-0.1.0-survival-analysis)
 - [Gpu](Gpu)
+  - [0.1.0](Gpu-0.1.0-gpu-kernels)
 
 ### Project
 
