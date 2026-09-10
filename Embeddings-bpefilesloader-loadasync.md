@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.6.0** — read [its documentation](Embeddings-0.6.0-embeddings).
-
 # BpeFilesLoader.LoadAsync
 
 Reads a `vocab.json` and `merges.txt` pair, asynchronously.

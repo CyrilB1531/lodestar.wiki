@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # HashingVectorizer
 
 Counts into a fixed number of columns, learning nothing — the equivalent of
@@ -23,6 +20,7 @@ are scikit-learn's.
 **Example** — no fitting, and a width chosen rather than discovered.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var hv = new HashingVectorizer(new HashingVectorizerOptions { NumFeatures = 16 });
@@ -46,7 +44,7 @@ possibly two unrelated terms at once, and there is no way back.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`HashingVectorizerOptions`](Text-hashingvectorizeroptions),
-[`CountVectorizer`](Text-countvectorizer), [`CsrMatrix`](Text-csrmatrix), the
+[`CountVectorizer`](Text-countvectorizer), [`CsrMatrix`](Abstractions-csrmatrix), the
 [vectorization guide](Text-vectorization).
 
 ## Members

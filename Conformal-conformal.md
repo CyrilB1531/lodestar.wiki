@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
-
 # Prediction with a guarantee — `Lodestar.Conformal`
 
 Your model predicts `11.4`. How wrong is that? Most answers to this question are either a

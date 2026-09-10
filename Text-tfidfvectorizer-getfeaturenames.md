@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # TfidfVectorizer.GetFeatureNames
 
 The term each column stands for, in column order.
@@ -19,6 +16,7 @@ term weighted by column `i`.
 **Example** — the names, and the weight beside them.
 
 ```csharp
+using Lodestar.Abstractions;
 using Lodestar.Text.Vectorization;
 
 var tv = new TfidfVectorizer();

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.5.0** — read [its documentation](Text-0.5.0-quickstart).
-
 # EnglishSnowballStemmer
 
 English stemming by the Snowball algorithm — Porter2, the revision of Porter's original.
