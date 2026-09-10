@@ -14,10 +14,10 @@ you installed.
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
 | `Lodestar.Preprocessing` | unreleased | [Preprocessing](Preprocessing) |
-| `Lodestar.Cluster` | unreleased | [Cluster](Cluster) |
+| `Lodestar.Cluster` | 0.1.0 | [Cluster](Cluster) |
 | `Lodestar.Conformal` | 0.1.0 | [Conformal](Conformal) |
 | `Lodestar.Decomposition` | 0.2.0 | [Decomposition](Decomposition) |
 | `Lodestar.Stats` | 0.4.0 | [Stats](Stats) |
-| `Lodestar.Stats.Regression` | unreleased | [Stats-Regression](Stats-Regression) |
-| `Lodestar.Survival` | unreleased | [Survival](Survival) |
+| `Lodestar.Stats.Regression` | 0.1.0 | [Stats-Regression](Stats-Regression) |
+| `Lodestar.Survival` | 0.1.0 | [Survival](Survival) |
 | `Lodestar.Gpu` | unreleased | [Gpu](Gpu) |

@@ -28,6 +28,7 @@
   - [0.3.0](Metrics-0.3.0-metrics)
 - [Preprocessing](Preprocessing)
 - [Cluster](Cluster)
+  - [0.1.0](Cluster-0.1.0-kmeans)
 - [Conformal](Conformal)
   - [0.1.0](Conformal-0.1.0-conformal)
 - [Decomposition](Decomposition)
@@ -41,6 +42,7 @@
   - [0.4.0](Stats-0.4.0-hypothesis-testing)
 - [Stats-Regression](Stats-Regression)
 - [Survival](Survival)
+  - [0.1.0](Survival-0.1.0-survival-analysis)
 - [Gpu](Gpu)
 
 ### Project
