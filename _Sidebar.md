@@ -122,6 +122,7 @@
 - [0097-the-chi-squared-tail-joins-the-published-four](0097-the-chi-squared-tail-joins-the-published-four)
 - [0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes](0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes)
 - [0099-survival-has-no-incumbent-and-scikit-survival-is-refused-on-its-licence](0099-survival-has-no-incumbent-and-scikit-survival-is-refused-on-its-licence)
+- [0100-vectordata-is-its-own-satellite-and-its-text-edge-waits-on-a-release](0100-vectordata-is-its-own-satellite-and-its-text-edge-waits-on-a-release)
 - [Cluster-kmeans-fit](Cluster-kmeans-fit)
 - [Cluster-kmeans-predict](Cluster-kmeans-predict)
 - [Cluster-kmeans](Cluster-kmeans)
