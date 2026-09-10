@@ -2505,3 +2505,329 @@ the table.
 The reasoning behind the opt-in default, the absent `-1` sentinel and the absent
 threshold is in
 [`../decisions/0018-multiclass-roc-auc-parallelism-is-opt-in.md`](0018-multiclass-roc-auc-parallelism-is-opt-in).
+
+## BK-tree vs a length-filtered scan (issue #526)
+
+Machine: 4-core Intel Xeon Processor @ 2.10GHz (BenchmarkDotNet's own header; the physical CPU
+model behind this virtualized host is not otherwise identified), Ubuntu 24.04.4 LTS, .NET SDK
+10.0.111, .NET 10.0.11 runtime — a hosted session container, not a dedicated benchmark machine, so
+**this row is indicative, not authoritative**, the same caveat every other "dev machine" row in
+this document carries; [decision 0051](0051-the-save-paths-cost-is-the-buffer-not-the-encoding)
+records a case where a container read a full 3× slower than the dedicated machine on the same
+code, so treat the ratios below as directional rather than exact. Window: one `BenchmarkDotNet`
+run, default job, 2026-09-02, no other load on the container during the run; total run time 6 min
+16 s across the 16 benchmarks (8 pairs).
+
+```bash
+python3 bench/corpus/generate_dictionary.py
+dotnet run -c Release --project bench/Lodestar.Text.Benchmarks -- --filter '*BkTree*'
+```
+
+`BkTreeBenchmarks.LengthFilteredScan` is the baseline: a linear scan that skips any word whose
+length already rules it out, then calls
+[`Levenshtein.Distance`](Text-levenshtein-distance) on what survives.
+**Both arms
+materialise and sort the same shape of result** — a `List<BkTreeMatch>` ordered by distance
+ascending, `Count` returned — so neither pays a cost the other is exempt from; a first version of
+this benchmark let the scan stop at a counter while only the tree built and sorted its answer,
+which would have charged the tree for work the comparison never asked the scan to do. 20 000
+words per shape, 200 queries drawn from the corpus itself. **Building the tree — `AddRange` over
+the whole corpus — runs in `[GlobalSetup]`, which BenchmarkDotNet excludes from every measured
+iteration below; only the query loop is timed.** That exclusion is the one asymmetry in the tree's
+favour anywhere in this table: the scan pays no equivalent setup cost because it has no structure
+to build, so a reader weighing the `k = 1` win against the cost of adopting a tree should price the
+build in separately, not read it as already included.
+
+| Method | Radius | Shape | Mean | Ratio | RatioSD | Allocated | Alloc Ratio |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| `LengthFilteredScan` | 1 | clustered | 153.01 ms | 1.00 | 0.02 | 27.25 KB | 1.00 |
+| `TreeWithinDistance` | 1 | clustered | 90.91 ms | 0.59 | 0.02 | 103.75 KB | 3.81 |
+| `LengthFilteredScan` | 1 | uniform | 161.09 ms | 1.00 | 0.02 | 23.86 KB | 1.00 |
+| `TreeWithinDistance` | 1 | uniform | 84.03 ms | 0.52 | 0.02 | 116.56 KB | 4.88 |
+| `LengthFilteredScan` | 2 | clustered | 223.35 ms | 1.00 | 0.01 | 103.44 KB | 1.00 |
+| `TreeWithinDistance` | 2 | clustered | 352.15 ms | 1.58 | 0.02 | 260.13 KB | 2.51 |
+| `LengthFilteredScan` | 2 | uniform | 234.14 ms | 1.00 | 0.03 | 54.65 KB | 1.00 |
+| `TreeWithinDistance` | 2 | uniform | 315.79 ms | 1.35 | 0.06 | 193.09 KB | 3.53 |
+| `LengthFilteredScan` | 3 | clustered | 279.42 ms | 1.00 | 0.02 | 949.90 KB | 1.00 |
+| `TreeWithinDistance` | 3 | clustered | 489.30 ms | 1.75 | 0.04 | 1366.63 KB | 1.44 |
+| `LengthFilteredScan` | 3 | uniform | 286.40 ms | 1.00 | 0.02 | 741.56 KB | 1.00 |
+| `TreeWithinDistance` | 3 | uniform | 476.27 ms | 1.66 | 0.07 | 1153.80 KB | 1.56 |
+| `LengthFilteredScan` | 4 | clustered | 327.14 ms | 1.00 | 0.03 | 5113.56 KB | 1.00 |
+| `TreeWithinDistance` | 4 | clustered | 569.75 ms | 1.74 | 0.06 | 7216.20 KB | 1.41 |
+| `LengthFilteredScan` | 4 | uniform | 326.21 ms | 1.00 | 0.01 | 5514.13 KB | 1.00 |
+| `TreeWithinDistance` | 4 | uniform | 584.62 ms | 1.79 | 0.07 | 7964.50 KB | 1.44 |
+
+`RatioSD` is BenchmarkDotNet's own standard deviation of the ratio across iterations, at 0.01–0.07
+here — small next to the 0.52–1.79 spread the ratio itself covers, which is what makes a shared,
+non-dedicated container (see the machine note above) a tolerable source for a directional table.
+
+Ratio is `Mean(TreeWithinDistance) / Mean(LengthFilteredScan)`, BenchmarkDotNet's own baseline
+column. Below `1` the tree is faster; above `1` it is slower than never having built it. Only the
+`k = 1` rows are below `1`; every `k = 2`, `3` and `4` row is above, and the gap widens with
+radius rather than closing — 0.52/0.59 (uniform/clustered) at `k = 1`, against 1.79/1.74 at
+`k = 4`. This is the second run of this benchmark: a first, asymmetric version (baseline: a
+counter increment; tree: `WithinDistance`'s sorted result) measured 0.54/0.61 at `k = 1` and
+1.80/1.70 at `k = 4` — inside 1–8 points of the symmetric numbers above at every cell. Making both
+arms materialise and sort the same result barely moved the ratio, which rules out "the tree is
+charged for sorting and the scan is not" as the explanation for the gap.
+
+**This disagrees with a plan simulation that counted only distance computations**, expecting the
+ratio to keep improving toward roughly 0.93–0.96 at `k = 3`–`4` rather than crossing above `1` at
+`k = 2`. An ad hoc instrumented run in the same window — wrapping the tree's metric delegate in a
+call counter, over the same corpus and query set, `[GlobalSetup]`'s own build excluded — confirms
+the simulation was right about that narrower question: raw distance-computation counts (tree over
+scan) came back at 0.33 / 0.34 (`k = 1`), 0.79 / 0.86 (`k = 2`), 0.92 / 0.95 (`k = 3`) and 0.96 /
+0.93 (`k = 4`, uniform / clustered) — inside a few points of the plan's 0.32/0.29, 0.78/0.67,
+0.93/0.79, 0.96/0.85. That counter left out everything but the metric calls themselves: no
+traversal bookkeeping, no result materialisation, no sort, on either arm — the narrowest possible
+measure of "how much work does the pruning save", and the only one of the three the plan's
+simulation could have produced. What it could not see is per-node traversal cost: every tree node
+`WithinDistance` visits pays a `Dictionary<int, Node>` lookup keyed by exact distance, a
+`Stack<Node>` push, and one call through the `Func<string, string, int>` metric delegate the tree
+stores — an indirection the scan does not pay, since it calls
+[`Levenshtein.Distance`](Text-levenshtein-distance) directly, a static
+method the JIT can inline — on top of the same list growth the symmetric benchmark now
+charges both arms for; `Sorted`'s final step copies the sorted hit list into a fresh
+`BkTreeMatch[]`, one more allocation and pass the scan's `List<BkTreeMatch>.Sort` does not have an
+equivalent of. The scan's corresponding unit of work per rejected candidate is one array read and
+one integer subtraction. That fixed cost per node is cheap next to a 20 000-word scan at `k = 1`,
+where the tree visits a third as many nodes as the scan has candidates — and it dominates by
+`k = 2`, where the tree is already visiting most of the corpus one node at a time instead of one
+array element at a time. A raw comparison count is a proxy for work; wall-clock time is the work a
+caller actually pays for, and only the table above is that.
+
+The `Allocated` column carries the same story once both arms allocate: `LengthFilteredScan`'s
+result list only grows as large as the radius admits, so it tracks the corpus's own growth in
+hits from `k = 1` (23–27 KB) to `k = 4` (5.1–5.5 MB); `TreeWithinDistance` starts at **3.81× to
+4.88×** that at `k = 1`, because a `Stack<Node>` and the tree's internal traversal cost more than a
+20-word hit list, and that ratio *shrinks* to **1.41× to 1.44×** by `k = 4` alone as the shared
+result list comes to dominate both sides' allocation. [`docs/guides/dictionary-lookup.md`](Text-dictionary-lookup) carries
+the reader-facing version of this table and its conclusion: the tree is worth using at `k = 1`,
+and a length-filtered scan is the better answer past it.
+
+## Lodestar.Stats.Regression against Accord.Statistics (issue #566)
+
+Full method, what the pair does and does not compare, and why `MathNet.Numerics` is not a candidate
+here:
+[`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#19-lodestarstatsregression-against-accordstatistics-issue-566).
+This section carries only the numbers, per this repository's own rule for where a fact belongs
+(`CLAUDE.md`'s "Where a fact belongs" table).
+
+Machine: AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores
+(BenchmarkDotNet's own header), Ubuntu 26.04.1 LTS, .NET SDK 10.0.112, .NET 10.0.12 runtime — a
+developer workstation shared with other checkouts of this repository, so **this row is indicative,
+not authoritative**. Window: one `BenchmarkDotNet` run, `ShortRun` job (`IterationCount=3`,
+`WarmupCount=3`, `LaunchCount=1`), 2026-09-10; run time 28.65 s across the 4 benchmarks
+(2 pairs × 2 sample sizes). Four regressors throughout, on a seeded design.
+
+| Method | SampleSize | Mean | Ratio | Allocated |
+| --- | ---: | ---: | ---: | ---: |
+| `Lodestar_Ols` | 100 | 49.75 μs | 1.00 | 68.84 KB |
+| `Accord_Ols` | 100 | 136.55 μs | 2.74 | 43 KB |
+| `Lodestar_Ols` | 10,000 | 3,700.63 μs | 1.00 | 6,490.19 KB |
+| `Accord_Ols` | 10,000 | 2,779.11 μs | 0.75 | 3,523.47 KB |
+
+**The two rows are not doing the same work, and that is the finding rather than a caveat.**
+`Accord.Statistics` exports no variance inflation factor anywhere in its 4 796 members — decision
+0096's reading established that — so `MultipleLinearRegressionAnalysis.Learn` performs one solve.
+[`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit)
+performs **five** at four regressors: the model, plus one auxiliary regression per regressor for
+the VIFs, each with its own Householder QR over the full design.
+
+Read that way the numbers are consistent. At 100 rows the fixed per-call overhead dominates and
+this package is 2.7× faster despite doing five times the factorisation. At 10,000 rows the
+`O(mn²)` work dominates instead, and doing it five times costs 1.33× Accord's single solve. The
+allocation follows the same shape — 1.8× Accord's at both sizes — because each auxiliary
+regression materialises a standardised copy of the design and its own `Q`.
+
+**So the honest summary is a shape rather than a winner**: below roughly a thousand rows this
+package is faster and returns strictly more; above it, the extra diagnostic is what you are paying
+for. A caller who does not want VIFs has no way to say so today, and that is the obvious next
+measurement rather than a defect — the table is one call by design.
+
+## Lodestar.Stats against Accord.Statistics (issue #442)
+
+Full method, correctness cross-check, and how `Accord`'s 2017-era API names were resolved against
+the restored package:
+[`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#18-lodestarstats-against-accordstatistics-issue-442).
+This section carries only the numbers, per this repository's own rule for where a fact belongs
+(`CLAUDE.md`'s "Where a fact belongs" table).
+
+Machine: Intel Xeon Processor 2.80GHz, 1 CPU, 4 logical and 4 physical cores (BenchmarkDotNet's own
+header), Ubuntu 24.04.4 LTS, .NET SDK 10.0.111, .NET 10.0.11 runtime — a hosted session container,
+not a dedicated benchmark machine, so **this row is indicative, not authoritative**, the same
+caveat every other container row in this document carries;
+[decision 0051](0051-the-save-paths-cost-is-the-buffer-not-the-encoding) records a
+case where a container read a full 3× slower than the dedicated machine on the same code, so treat
+the ratios below as directional rather than exact. Window: one `BenchmarkDotNet` run, `ShortRun`
+job — fewer iterations than the default, exact parameters in `bench/README.md` — 2026-09-05, no
+other load on the container during the run; total run time 1 min 51 s across the 12 benchmarks
+(6 pairs × 2 sample sizes). The short job matters for reading the table: three iterations is enough
+to see which side is faster by an order of magnitude, as every row below is, and not enough to
+trust the last digit of a ratio.
+
+| Method | SampleSize | Mean | Allocated |
+| --- | ---: | ---: | ---: |
+| `LodestarWelchT` | 100 | 1.322 μs | — |
+| `AccordWelchT` | 100 | 40.10 μs | 392 B |
+| `LodestarMannWhitney` | 100 | 11.52 μs | 8,944 B |
+| `AccordMannWhitney` | 100 | 58.71 μs | 23,336 B |
+| `LodestarChiSquare` | 100 | 380.0 ns | 200 B |
+| `AccordChiSquare` | 100 | 293.6 ns | 168 B |
+| `LodestarWelchT` | 10,000 | 52.21 μs | — |
+| `AccordWelchT` | 10,000 | 166.6 μs | 392 B |
+| `LodestarMannWhitney` | 10,000 | 5.078 ms | 880,312 B |
+| `AccordMannWhitney` | 10,000 | 14.67 ms | 2,241,217 B |
+| `LodestarChiSquare` | 10,000 | 379.7 ns | 200 B |
+| `AccordChiSquare` | 10,000 | 295.4 ns | 168 B |
+
+`Lodestar.Stats` is faster on
+[`TTest.Independent`](Stats-ttest-independent) (30× at 100 samples, narrowing
+to 3.2× at 10,000, as `Accord`'s fixed per-call overhead is amortised over more work) and on
+[`MannWhitney.Test`](Stats-mannwhitney-test) (5.1× at 100, 2.9× at 10,000,
+allocating 61-62% less at both sizes — both sides take the guarded asymptotic path at 10,000, past
+`MannWhitney`'s own `20_000`-product exact-method bound). `Accord` is faster on
+[`ChiSquare.Contingency`](Stats-chisquare-contingency) (roughly 380 ns against 294 ns, flat with
+sample size since a 2×2 table has four cells regardless of how many observations produced it) — the
+one family where this package's richer result (`Chi2ContingencyResult` carries the expected-value
+table; `Accord`'s `ChiSquareTest` does not expose one) costs more than it buys at this shape.
+
+**Correctness, not just speed.** All three families were checked against `scipy` on frozen
+`tests/oracles/stats_*.json` corpus cases through both implementations; no case disagreed beyond
+floating-point noise (the last one or two digits of a `double`, inside the `1e-9` tolerance
+`docs/equivalence.md` already uses). `bench/README.md` has the three cases and the exact figures.
+
+## Lodestar.Gpu — four kernels against their CPU paths (issue #444)
+
+Measured 2026-09-10, on the one machine [decision 0102](0102-the-gpu-gate-is-measured-on-a-named-machine)
+says a GPU figure has to be published beside:
+
+| | |
+| --- | --- |
+| GPU | **NVIDIA GeForce RTX 5070 Ti**, 15 877 MB, CUDA SM_120 |
+| CPU | AMD Ryzen 7 8700G, 8 physical / 16 logical cores, AVX-512 |
+| OS / runtime | Ubuntu 26.04.1 LTS, .NET SDK 10.0.401, .NET 10.0.12 |
+| ILGPU | 1.5.3, CUDA backend |
+| BenchmarkDotNet job | `--job short` — 3 iterations, 3 warmups, 1 launch |
+
+**Read this before the numbers.** Three caveats travel with every table below.
+
+1. **The baseline is single-threaded.** Decision 0102 asks a kernel to be priced against *this
+   repository's own path*, and none of those paths is parallel. A `Parallel.For` over eight cores
+   would close a large part of every gain here, most of all Myers'. These are honest against the
+   gate as written; they are not a claim about a parallel CPU implementation.
+2. **`--job short` is three iterations.** The `GpuResident` rows sit at 0.7–7 % standard error,
+   which carries a verdict. Some `GpuFromHost` rows do not — one shows a confidence interval wider
+   than its own mean — and those are read as orders of magnitude, not as figures.
+3. **The first run of these benchmarks measured the wrong device**, and the numbers below are the
+   second. `Context.GetPreferredDevice(preferCPU: false)` returned an OpenCL runtime that executes
+   on the processor — ILGPU enumerated `cpu-skylake-avx512-AMD Ryzen 7 8700G` as an OpenCL device
+   beside the CUDA card — and a check on the accelerator *type* called it a GPU. `GpuContext` now
+   orders the devices itself and asks OpenCL for the device type, and the device's name is a
+   column in every table so the mistake cannot repeat silently.
+
+### Tiled cosine + top-k, against [`EmbeddingIndex.Search`](Embeddings-embeddingindex-search)
+
+384 dimensions, top-10, seeded corpus. `GpuResident` is the gate row: query transfer and result
+read-back are inside the measurement, the corpus is not.
+
+| Documents | Queries | `SimdBaseline` | `GpuResident` | gain | `GpuFromHost` |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 000 | 1 | 759.4 µs | 219.2 µs | 3.5× | 11.9 ms |
+| 100 000 | 1 | 9.32 ms | 1.41 ms | **6.6×** | 86.2 ms |
+| 10 000 | 256 | 197.5 ms | 18.4 ms | **10.8×** | 29.9 ms |
+| 100 000 | 256 | 2 356.9 ms | 178.2 ms | **13.2×** | 278.6 ms |
+
+**Clears the 5–10× gate at three sizes of four**, and misses at the smallest corpus with a single
+query — which is where the crossing point belongs and why the sizes bracket it.
+
+**`GpuFromHost` is the argument for residency, and it is brutal.** At 100 000 documents and one
+query it is **9.25× slower than the CPU path**: 147 MB of corpus uploaded to answer one question.
+At 256 queries the same upload amortises and the row returns to 8.5× faster than the CPU. Below
+roughly a hundred queries per corpus, a GPU package that uploads per call is a pessimisation.
+
+Allocation is the secondary win: 434 KB against the SIMD path's 200 MB at the largest size, a
+ratio of 0.002, because the kernel returns *k* hits rather than a score per document.
+
+### Sparse-dense product, against [`CsrMatrix.Multiply`](Abstractions-csrmatrix-multiply)
+
+20 000 terms at 0.2 % density, double precision on both sides.
+
+| Documents | Width | `CpuBaseline` | `GpuResident` | gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 000 | 64 | 7.92 ms | 4.54 ms | 1.74× |
+| 5 000 | 256 | 38.4 ms | 11.1 ms | 3.45× |
+| 50 000 | 64 | 71.5 ms | 8.25 ms | **8.66×** |
+| 50 000 | 256 | 377.5 ms | 20.0 ms | **18.9×** |
+
+`bench/README.md` predicted this kernel might miss the gate on FP64, since a consumer card runs
+double precision at a fraction of single. **That was wrong, and the reason is worth keeping**:
+sparse-dense is bound by memory bandwidth, not by the double-precision units, so the reduced FP64
+rate never becomes the constraint. It clears the gate at both realistic vectorizer sizes.
+
+The cost it does carry is allocation — **5× the CPU path** at the small sizes, from the staged
+upload and the downloaded result.
+
+### Myers bit-parallel edit distance, against [`Levenshtein.Distance`](Text-levenshtein-distance)
+
+24-character pattern, 26-letter alphabet, seeded corpus.
+
+| Texts | Text length | `CpuBaseline` | `GpuResident` | gain | `GpuFromHost` |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 000 | 32 | 1 600.7 µs | 57.4 µs | **27.9×** | 2 943 µs |
+| 10 000 | 256 | 7 585.8 µs | 121.6 µs | **62.4×** | 21 277 µs |
+| 200 000 | 32 | 32.07 ms | 220.2 µs | **145.7×** | 55.5 ms |
+| 200 000 | 256 | 153.4 ms | 1.19 ms | **129.4×** | 450.0 ms |
+
+**This was written expecting a failure and is the largest gain of the four.** The reasoning behind
+the prediction — that Myers is bit-parallel on both sides, so the CPU already spends tens of
+nanoseconds per short pair — was true and did not settle it: the baseline is *one thread* and the
+kernel is tens of thousands, over pairs with no dependency between them. Caveat 1 above bites
+hardest here.
+
+`GpuFromHost` is **1.7× to 2.9× slower than the CPU path** at every size, because renaming the
+batch is a pass over every character, on the host, in the language the baseline is written in.
+That prediction held.
+
+### MinHash signatures, against [`MinHash.Signature`](Text-minhash-signature)
+
+24 tokens per document over a vocabulary of 5 000, seeded corpus, the same coefficients on both
+sides. Three rows because the two sides divide the work differently: the CPU path hashes and
+minimises in one pass, while the kernel takes hashes the host already computed.
+
+| Documents | Permutations | `CpuBaseline` | `GpuResident` | gain | `GpuWithHashing` | gain |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 000 | 64 | 63.2 ms | 0.95 ms | 66× | 49.6 ms | **1.27×** |
+| 5 000 | 128 | 79.8 ms | 1.94 ms | 41× | 50.8 ms | **1.57×** |
+| 50 000 | 64 | 637.1 ms | 15.1 ms | 42× | 503.2 ms | **1.27×** |
+| 50 000 | 128 | 779.6 ms | 23.2 ms | 34× | 537.4 ms | **1.45×** |
+
+**`GpuWithHashing` is the row that matters, and it is the one that misses the gate.** The
+minimisation is 34× to 66× faster on the accelerator; a caller starting from tokens sees 1.27× to
+1.57×, because hashing is most of the work and it stays on the host. This kernel clears decision
+0102's gate on the part it took and misses it on the part a caller experiences.
+
+Located rather than disappointing: the next move is to hash on the accelerator, which is a separate
+kernel because parity requires the first four bytes of SHA-1 little-endian and a device
+implementation agreeing bit for bit is its own piece of work. Until then the kernel earns its place
+for a caller who **already holds hashes** — sketching one corpus under several permutation sets, for
+instance, where hashing is paid once and minimisation many times.
+
+### What residency buys across two operations
+
+Two sparse-dense products; `RoundTripped` is the baseline because the question is what an
+intermediate costs when it crosses the bus, not whether the accelerator wins.
+
+| Rows | Width | `RoundTripped` | `Chained` | gain | `CpuBaseline` |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 000 | 32 | 1 234.7 µs | 552.6 µs | 2.23× | 1 795.9 µs |
+| 2 000 | 128 | 5 372.1 µs | 1 830.1 µs | 2.94× | 8 325.9 µs |
+| 20 000 | 32 | 1 990.5 µs | 1 602.4 µs | 1.24× | 6 324.3 µs |
+| 20 000 | 128 | 6 288.9 µs | 3 490.4 µs | 1.80× | 25 519.8 µs |
+
+`bench/README.md` predicted the gap would be roughly flat in `Rows`. **It is not — it shrinks**,
+2.23× to 1.24× at width 32, and the arithmetic never predicted otherwise: a fixed transfer against
+work that grows with `Rows` is a falling *share* of the total. The prediction in `Width` holds.
+
+The reading for a caller inverts the usual intuition: **residency is worth most where the work is
+smallest.** A large job amortises a round trip on its own; a small one does not.

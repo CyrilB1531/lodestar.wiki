@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.6.0** — read [its documentation](Embeddings-0.6.0-embeddings).
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
 # EncodedBatch
 
@@ -49,7 +49,7 @@ and building it here avoids a copy at the boundary.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`BatchEncoder.EncodeBatch`](Embeddings-batchencoder-encodebatch),
-[`OnnxTextEmbedder.EmbedBatch`](Embeddings-onnxtextembedder-embedbatch).
+[`OnnxTextEmbedder.EmbedBatch`](Onnx-onnxtextembedder-embedbatch).
 
 ## Members
 

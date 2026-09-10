@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.6.0** — read [its documentation](Embeddings-0.6.0-embeddings).
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
 # Tokenization — `Lodestar.Embeddings`
 
@@ -120,5 +120,5 @@ than encoded into something the model will misread.
 ## See also
 
 - [Semantic search with embeddings](Embeddings-embeddings) — the guide, end to end.
-- [ONNX inference](Embeddings-onnx) — what consumes the ids this namespace produces.
+- [ONNX inference](Onnx-inference) — `Lodestar.Onnx`, what consumes the ids this namespace produces.
 - [Python → C# equivalence](equivalence) — every `tokenizers` call and its counterpart.
