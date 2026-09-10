@@ -23,13 +23,18 @@ double overall = Distributions.FisherSf(4.0, 2.0, 20.0);        // => 0.0345716�
 
 // And a log-rank test's p-value, on one degree of freedom.
 double logRank = Distributions.ChiSquaredSf(3.84, 1.0);          // => 0.0500…
+
+// The large-sample multiplier, where a Student one has no degrees of freedom to take.
+double large = Distributions.NormalQuantile(0.975);              // => 1.959963…
 ```
 
 **Remarks** — these are the members a second package has asked for, and no more: four for
 `Lodestar.Stats.Regression` under
 [`decisions/0095`](0095-the-stats-numerical-layer-publishes-four-members-and-no-more),
-and the chi-squared tail for a log-rank test under
-[`decisions/0097`](0097-the-chi-squared-tail-joins-the-published-four). The
+the chi-squared tail for a log-rank test under
+[`decisions/0097`](0097-the-chi-squared-tail-joins-the-published-four), and the
+normal quantile for that curve's confidence bounds under
+[`decisions/0098`](0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes). The
 machinery underneath — log-gamma, the incomplete beta and gamma, the normal tail — stays internal;
 [`decisions/0081`](0081-the-stats-numerical-layer-stays-internal) says why,
 and the [index page](Stats-tails) says what publishing them cost.
@@ -45,5 +50,6 @@ the [distributions index](Stats-tails).
 | --- | --- |
 | [`Distributions.ChiSquaredSf`](Stats-distributions-chisquaredsf) | The upper tail of the chi-squared distribution. |
 | [`Distributions.FisherSf`](Stats-distributions-fishersf) | The upper tail of the *F* distribution. |
+| [`Distributions.NormalQuantile`](Stats-distributions-normalquantile) | The value a standard normal falls below with a given probability. |
 | [`Distributions.StudentQuantile`](Stats-distributions-studentquantile) | The value a Student's *t* falls below with a given probability. |
 | [`Distributions.StudentSf`](Stats-distributions-studentsf) | The upper tail of Student's *t*. |
