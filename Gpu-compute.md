@@ -23,10 +23,12 @@ Two facts run through the whole namespace, and knowing them saves reading every 
 | [`TiledCosineTopK`](Gpu-tiledcosinetopk) | Sweeps a resident matrix with a batch of queries: cosine, then top-k. |
 | [`TiledSparseDenseProduct`](Gpu-tiledsparsedenseproduct) | A resident CSR matrix times a dense block, tiled through shared memory. |
 | [`BitParallelEditDistance`](Gpu-bitparalleleditdistance) | Myers' edit distance from one pattern to a batch of strings. |
+| [`TiledMinHashSignatures`](Gpu-tiledminhashsignatures) | MinHash signatures for a batch, one thread per permutation. |
 | [`DeviceEmbeddingMatrix`](Gpu-deviceembeddingmatrix) | A row-major embedding matrix held across many queries. |
 | [`DeviceSparseMatrix`](Gpu-devicesparsematrix) | A CSR matrix held across many products. |
 | [`DeviceDenseBlock`](Gpu-devicedenseblock) | A dense block held **between** two operations, which is what makes a chain. |
 | [`DeviceTextBlock`](Gpu-devicetextblock) | A batch of strings renamed to a dense alphabet and held on the device. |
+| [`DeviceTokenHashes`](Gpu-devicetokenhashes) | One document's token hashes per row, held flat. |
 | [`GpuSearchResult`](Gpu-gpusearchresult) | One hit from a device sweep: a row index and its score. |
 
 ## Which device runs, and how to be sure
