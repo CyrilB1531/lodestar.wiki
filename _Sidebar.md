@@ -152,6 +152,8 @@
 - [0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)
 - [0102-the-gpu-gate-is-measured-on-a-named-machine](0102-the-gpu-gate-is-measured-on-a-named-machine)
 - [0103-lodestar-gpu-ships-netstandard2-1-beside-net10](0103-lodestar-gpu-ships-netstandard2-1-beside-net10)
+- [0104-generalized-linear-models-are-written-natively](0104-generalized-linear-models-are-written-natively)
+- [0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap](0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
