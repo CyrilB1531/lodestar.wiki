@@ -155,6 +155,7 @@
 - [0104-generalized-linear-models-are-written-natively](0104-generalized-linear-models-are-written-natively)
 - [0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap](0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap)
 - [0106-the-frontmatter-is-inserted-once-and-the-body-does-not-move](0106-the-frontmatter-is-inserted-once-and-the-body-does-not-move)
+- [0107-xunit-v3-arrives-whole-and-takes-the-coverage-format-with-it](0107-xunit-v3-arrives-whole-and-takes-the-coverage-format-with-it)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
