@@ -158,6 +158,7 @@
 - [0107-xunit-v3-arrives-whole-and-takes-the-coverage-format-with-it](0107-xunit-v3-arrives-whole-and-takes-the-coverage-format-with-it)
 - [0108-minhash-ships-both-permutation-families](0108-minhash-ships-both-permutation-families)
 - [0109-the-cancellation-token-was-never-an-overload](0109-the-cancellation-token-was-never-an-overload)
+- [0110-the-surveyor-is-a-file-based-app-and-names-its-counting-basis](0110-the-surveyor-is-a-file-based-app-and-names-its-counting-basis)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
