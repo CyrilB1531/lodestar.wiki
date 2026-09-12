@@ -166,6 +166,7 @@
 - [0115-the-robust-covariances-come-first-and-the-tail-was-already-published](0115-the-robust-covariances-come-first-and-the-tail-was-already-published)
 - [0116-the-pca-gap-is-the-explained-variance-not-the-projection](0116-the-pca-gap-is-the-explained-variance-not-the-projection)
 - [0117-nan-policy-is-offered-where-scipy-offers-it](0117-nan-policy-is-offered-where-scipy-offers-it)
+- [0118-a-residual-estimate-is-refused-rather-than-floored](0118-a-residual-estimate-is-refused-rather-than-floored)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
