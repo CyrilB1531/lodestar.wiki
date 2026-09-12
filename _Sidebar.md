@@ -164,6 +164,7 @@
 - [0113-a-record-whose-member-compares-by-reference-writes-its-own-equality](0113-a-record-whose-member-compares-by-reference-writes-its-own-equality)
 - [0114-the-serial-correlation-diagnostics-stay-in-lodestar-stats](0114-the-serial-correlation-diagnostics-stay-in-lodestar-stats)
 - [0115-the-robust-covariances-come-first-and-the-tail-was-already-published](0115-the-robust-covariances-come-first-and-the-tail-was-already-published)
+- [0116-the-pca-gap-is-the-explained-variance-not-the-projection](0116-the-pca-gap-is-the-explained-variance-not-the-projection)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
