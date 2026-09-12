@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
+
 # TTestResult
 
 A t-test's result: the statistic, the p-value and the degrees of freedom.

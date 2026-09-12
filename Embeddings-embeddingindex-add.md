@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
+
 # EmbeddingIndex.Add
 
 Adds one vector to the index, optionally with an id to recall it by.

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Overlap.Similarity
 
 Computes the overlap coefficient of two inputs: shared q-grams over the smaller of the two bags.
