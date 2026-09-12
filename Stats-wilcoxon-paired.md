@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
-
 # Wilcoxon.Paired
 
 Compares two paired samples by the ranks of their differences.

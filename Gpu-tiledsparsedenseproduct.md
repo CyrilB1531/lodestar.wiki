@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
-
 # TiledSparseDenseProduct
 
 The product of a resident CSR matrix with a dense block, tiled through shared memory.
