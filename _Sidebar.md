@@ -160,6 +160,7 @@
 - [0109-the-cancellation-token-was-never-an-overload](0109-the-cancellation-token-was-never-an-overload)
 - [0110-the-surveyor-is-a-file-based-app-and-names-its-counting-basis](0110-the-surveyor-is-a-file-based-app-and-names-its-counting-basis)
 - [0111-the-generalized-linear-model-does-not-earn-its-own-package](0111-the-generalized-linear-model-does-not-earn-its-own-package)
+- [0112-an-analyzer-rule-below-warning-is-raised-where-it-has-escaped](0112-an-analyzer-rule-below-warning-is-raised-where-it-has-escaped)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
