@@ -162,6 +162,7 @@
 - [0111-the-generalized-linear-model-does-not-earn-its-own-package](0111-the-generalized-linear-model-does-not-earn-its-own-package)
 - [0112-an-analyzer-rule-below-warning-is-raised-where-it-has-escaped](0112-an-analyzer-rule-below-warning-is-raised-where-it-has-escaped)
 - [0113-a-record-whose-member-compares-by-reference-writes-its-own-equality](0113-a-record-whose-member-compares-by-reference-writes-its-own-equality)
+- [0114-the-serial-correlation-diagnostics-stay-in-lodestar-stats](0114-the-serial-correlation-diagnostics-stay-in-lodestar-stats)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
