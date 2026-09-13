@@ -2,7 +2,8 @@
 
 ## Namespaces
 
-- [Lodestar.Stats.Regression](Stats-Regression-ols)
+- [Lodestar.Stats.Regression — ols](Stats-Regression-ols)
+- [Lodestar.Stats.Regression — glm](Stats-Regression-glm)
 
 ## Guides
 

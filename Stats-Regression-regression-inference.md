@@ -9,7 +9,8 @@ return the estimate and stop. What follows is the other half.
 
 ## The whole surface
 
-One call, one object:
+One call, one object —
+[`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit):
 
 ```csharp
 using Lodestar.Stats.Regression;
