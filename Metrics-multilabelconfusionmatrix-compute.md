@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # MultilabelConfusionMatrix.Compute
 
 One 2×2 matrix per label or per sample — `sklearn.metrics.multilabel_confusion_matrix`.

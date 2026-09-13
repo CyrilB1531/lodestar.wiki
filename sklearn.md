@@ -12,6 +12,8 @@ estimators that work on a sparse matrix.
 | `CountVectorizer` / `TfidfVectorizer` **to the character** | **`Lodestar.Text`** |
 | `classification_report`, `roc_auc_score`, the averaging modes | **`Lodestar.Metrics`** |
 | `TruncatedSVD`, `NMF(solver="mu")` on a sparse matrix | **`Lodestar.Decomposition`** |
+| `PCA` on a dense matrix | **ML.NET** `ProjectToPrincipalComponents` on any target, or [NumFlat](https://www.nuget.org/packages/NumFlat) `PrincipalComponentAnalysis` on `net8.0`+. Not `Lodestar.Decomposition`: centring densifies a `CsrMatrix`, so PCA is refused for sparse input by name ([`decisions/0116`](0116-the-pca-gap-is-the-explained-variance-not-the-projection)) |
+| `PCA().explained_variance_ratio_` | `Lodestar.Decomposition` [`PrincipalComponentVariance.Compute`](Decomposition-principalcomponentvariance-compute) on any target — ML.NET's fourteen public PCA members carry no eigenvalue, and NumFlat's `EigenValues` ships `net8.0` only ([`decisions/0119`](0119-the-explained-variance-lives-in-lodestar-decomposition)) |
 | `StandardScaler` on arrays rather than on an `IDataView` | **`Lodestar.Preprocessing`** |
 
 ```bash

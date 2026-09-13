@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # ExplainedVariance.Score
 
 One number for the whole prediction: the share of the truth's variance the residuals do not carry.

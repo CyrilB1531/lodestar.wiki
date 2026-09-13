@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
-
 # Survival estimators — `Lodestar.Survival`
 
 A duration and whether it ended in the event. That pair, one per subject, is what every

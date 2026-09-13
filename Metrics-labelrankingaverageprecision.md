@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # LabelRankingAveragePrecision
 
 The average-precision idea applied to one sample's labels. For each relevant label, ask what

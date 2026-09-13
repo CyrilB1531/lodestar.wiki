@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Cluster is **0.1.0** — read [its documentation](Cluster-0.1.0-kmeans).
-
 # KMeansOptions
 
 Where [`KMeans.Fit`](Cluster-kmeans-fit) starts, and when it stops.
@@ -46,3 +43,10 @@ the shift test and iterates until the labels settle.
 
 **See also** — [`KMeans.Fit`](Cluster-kmeans-fit), [`KMeans`](Cluster-kmeans),
 [`decisions/0072`](0072-omega-is-an-input-not-a-seed).
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`KMeansOptions.Equals`](Cluster-kmeansoptions-equals) | Value equality, the centres element by element. |
+| [`KMeansOptions.GetHashCode`](Cluster-kmeansoptions-gethashcode) | A hash consistent with it. |

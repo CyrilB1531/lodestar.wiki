@@ -5,12 +5,14 @@ What an ordinary least-squares fit should estimate, and at what confidence.
 <!-- docs-declaration -->
 
 ```csharp
-public sealed class OlsOptions
+public sealed record OlsOptions
 ```
 
 **Properties** — `WithIntercept` fits a constant term, as `statsmodels.api.add_constant` would;
 `true` by default. `ConfidenceLevel` is the level of the reported intervals; 0.95 by default, and
-it must lie strictly inside (0, 1).
+it must lie strictly inside (0, 1). [`CovarianceType`](Stats-Regression-covariancetype) chooses how the
+covariance of the estimates is estimated; `Nonrobust` by default, and anything else also moves the
+coefficient tests from Student's t to the normal.
 
 **Example** — a wider level widens both ends without moving the estimate.
 
@@ -38,4 +40,4 @@ bar.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit),
-[`OlsSummary`](Stats-Regression-olssummary).
+[`OlsSummary`](Stats-Regression-olssummary), [`CovarianceType`](Stats-Regression-covariancetype).

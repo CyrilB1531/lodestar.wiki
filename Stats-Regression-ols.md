@@ -35,6 +35,7 @@ reading and what it decided.
 | [`OrdinaryLeastSquares`](Stats-Regression-ordinaryleastsquares) | Fits the model and builds the table. |
 | [`OlsSummary`](Stats-Regression-olssummary) | The fitted model, its errors, its p-values and its diagnostics. |
 | [`OlsOptions`](Stats-Regression-olsoptions) | Whether to fit an intercept, and at what confidence. |
+| [`CovarianceType`](Stats-Regression-covariancetype) | How the covariance of the estimates is estimated. |
 
 ## See also
 
