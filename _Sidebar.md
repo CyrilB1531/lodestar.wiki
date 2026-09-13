@@ -168,6 +168,7 @@
 - [0117-nan-policy-is-offered-where-scipy-offers-it](0117-nan-policy-is-offered-where-scipy-offers-it)
 - [0118-a-residual-estimate-is-refused-rather-than-floored](0118-a-residual-estimate-is-refused-rather-than-floored)
 - [0119-the-explained-variance-lives-in-lodestar-decomposition](0119-the-explained-variance-lives-in-lodestar-decomposition)
+- [0120-a-stream-with-no-declared-length-is-pooled-too](0120-a-stream-with-no-declared-length-is-pooled-too)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
