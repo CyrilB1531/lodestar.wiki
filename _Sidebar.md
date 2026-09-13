@@ -167,6 +167,7 @@
 - [0116-the-pca-gap-is-the-explained-variance-not-the-projection](0116-the-pca-gap-is-the-explained-variance-not-the-projection)
 - [0117-nan-policy-is-offered-where-scipy-offers-it](0117-nan-policy-is-offered-where-scipy-offers-it)
 - [0118-a-residual-estimate-is-refused-rather-than-floored](0118-a-residual-estimate-is-refused-rather-than-floored)
+- [0119-the-explained-variance-lives-in-lodestar-decomposition](0119-the-explained-variance-lives-in-lodestar-decomposition)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
