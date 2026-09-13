@@ -169,6 +169,7 @@
 - [0118-a-residual-estimate-is-refused-rather-than-floored](0118-a-residual-estimate-is-refused-rather-than-floored)
 - [0119-the-explained-variance-lives-in-lodestar-decomposition](0119-the-explained-variance-lives-in-lodestar-decomposition)
 - [0120-a-stream-with-no-declared-length-is-pooled-too](0120-a-stream-with-no-declared-length-is-pooled-too)
+- [0121-the-quantiles-invert-by-newton-and-the-large-df-residual-is-the-tails](0121-the-quantiles-invert-by-newton-and-the-large-df-residual-is-the-tails)
 - [benchmark_latest](benchmark_latest)
 - [decisions](decisions)
 - [equivalence](equivalence)
