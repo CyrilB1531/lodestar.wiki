@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
+
 # BitParallelEditDistance.Distance
 
 The edit distance from one pattern to every string in a resident batch.

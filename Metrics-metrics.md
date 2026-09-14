@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Which metric? — evaluating a model with `Lodestar.Metrics`
 
 `Lodestar.Metrics` reproduces `sklearn.metrics`: 44 types and 58 documented members
