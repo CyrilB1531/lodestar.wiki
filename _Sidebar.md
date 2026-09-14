@@ -173,6 +173,7 @@
 - [0122-erfc-is-an-interpolant-sampled-from-the-incomplete-gamma](0122-erfc-is-an-interpolant-sampled-from-the-incomplete-gamma)
 - [0123-the-vectordata-store-holds-the-records-and-derives-both-indexes](0123-the-vectordata-store-holds-the-records-and-derives-both-indexes)
 - [0124-the-cox-model-stays-in-lodestar-survival-and-refuses-what-it-cannot-estimate](0124-the-cox-model-stays-in-lodestar-survival-and-refuses-what-it-cannot-estimate)
+- [0125-the-factorization-types-keep-ireadonlylist-and-consumers-read-a-local](0125-the-factorization-types-keep-ireadonlylist-and-consumers-read-a-local)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
