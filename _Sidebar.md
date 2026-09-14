@@ -179,6 +179,7 @@
 - [0128-the-poisson-log-factorial-stays-in-lodestar-stats-regression](0128-the-poisson-log-factorial-stays-in-lodestar-stats-regression)
 - [0129-four-numerics-libraries-read-and-three-absences-withdrawn](0129-four-numerics-libraries-read-and-three-absences-withdrawn)
 - [0130-mixed-models-have-no-incumbent-and-wait-for-a-caller](0130-mixed-models-have-no-incumbent-and-wait-for-a-caller)
+- [0131-lodestar-cluster-writes-what-netstandard2-0-lacks](0131-lodestar-cluster-writes-what-netstandard2-0-lacks)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
