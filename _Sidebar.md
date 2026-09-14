@@ -175,6 +175,7 @@
 - [0124-the-cox-model-stays-in-lodestar-survival-and-refuses-what-it-cannot-estimate](0124-the-cox-model-stays-in-lodestar-survival-and-refuses-what-it-cannot-estimate)
 - [0125-the-factorization-types-keep-ireadonlylist-and-consumers-read-a-local](0125-the-factorization-types-keep-ireadonlylist-and-consumers-read-a-local)
 - [0126-the-nightly-reports-a-ratio-that-steps-past-its-noise-or-drifts-over-ten-days](0126-the-nightly-reports-a-ratio-that-steps-past-its-noise-or-drifts-over-ten-days)
+- [0127-bpe-is-held-to-the-incumbent-computing-the-same-ids](0127-bpe-is-held-to-the-incumbent-computing-the-same-ids)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
