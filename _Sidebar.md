@@ -177,6 +177,7 @@
 - [0126-the-nightly-reports-a-ratio-that-steps-past-its-noise-or-drifts-over-ten-days](0126-the-nightly-reports-a-ratio-that-steps-past-its-noise-or-drifts-over-ten-days)
 - [0127-bpe-is-held-to-the-incumbent-computing-the-same-ids](0127-bpe-is-held-to-the-incumbent-computing-the-same-ids)
 - [0128-the-poisson-log-factorial-stays-in-lodestar-stats-regression](0128-the-poisson-log-factorial-stays-in-lodestar-stats-regression)
+- [0129-four-numerics-libraries-read-and-three-absences-withdrawn](0129-four-numerics-libraries-read-and-three-absences-withdrawn)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
