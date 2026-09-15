@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
-
 # Mmr
 
 Maximal Marginal Relevance: greedy selection that trades relevance to a query against redundancy
