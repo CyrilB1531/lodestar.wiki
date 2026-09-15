@@ -182,6 +182,7 @@
 - [0131-lodestar-cluster-writes-what-netstandard2-0-lacks](0131-lodestar-cluster-writes-what-netstandard2-0-lacks)
 - [0132-preprocessing-writes-splitters-scalers-and-encoders-and-not-smote](0132-preprocessing-writes-splitters-scalers-and-encoders-and-not-smote)
 - [0133-stats-timeseries-is-a-package-and-takes-the-serial-correlation-lot](0133-stats-timeseries-is-a-package-and-takes-the-serial-correlation-lot)
+- [0134-arima-and-state-space-are-not-written-and-var-is-the-one-that-could-be](0134-arima-and-state-space-are-not-written-and-var-is-the-one-that-could-be)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
