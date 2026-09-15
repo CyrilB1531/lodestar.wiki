@@ -1,32 +1,17 @@
 # statsmodels → .NET
 
-**Verdict: mixed, and read rather than assumed.** The foundation (linear
-regression, distributions, basic tests) exists, and **the OLS summary table is
-now native**. Past it the answer differs by subject, which is what the readings
-in [`decisions/0104`](0104-generalized-linear-models-are-written-natively)
-and [`decisions/0105`](0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap)
-settled: **forecasting is already first-party** and is delegated; **the GLM table is
-now native too**, the **time-series diagnostics** — serial correlation, stationarity and
-seasonal decomposition — are native in `Lodestar.Stats.TimeSeries`; **mixed models** have no .NET package at all and wait for a caller.
-[`decisions/0129`](0129-four-numerics-libraries-read-and-three-absences-withdrawn)
-read Meta.Numerics and the commercial Numerics.NET on top, and each carries part of what this page
-used to call absent.
+**Verdict: decide.** The foundation (linear regression, distributions, basic
+tests) exists, and **the OLS summary table is now native** — see the row below.
+The rest of **rich econometrics** (detailed GLMs, ARIMA/SARIMAX, mixed models)
+still has **no** good .NET equivalent, and remains a candidate for native code
+*if your usage justifies it*.
 
 | statsmodels need | .NET |
 | --- | --- |
 | Linear regression, least squares | **Math.NET Numerics** (`Fit`, `MultipleRegression`) — the estimate only |
 | `OLS(...).fit()` with its summary table | **native**: [`Lodestar.Stats.Regression`](Stats-Regression-ols) |
-| `OLS(...).fit(cov_type="HC0".."HC3")` | **native**: [`CovarianceType`](Stats-Regression-covariancetype). The distribution moves with it as it does in statsmodels — *z* for the coefficients, F for the overall test; [`decisions/0115`](0115-the-robust-covariances-come-first-and-the-tail-was-already-published), [#686](https://github.com/CyrilB1531/lodestar/issues/686) |
-| `WLS(...).fit()`, with `cov_type="HC0".."HC3"` | **native**: [`WeightedLeastSquares`](Stats-Regression-wls), the same `OlsSummary` table. Math.NET's `WeightedRegression.Weighted` returns the coefficients only; [#768](https://github.com/CyrilB1531/lodestar/issues/768) |
-| `GLS`, cluster-robust covariances | ⚠️ **gap** — decision 0115 puts GLS after the GLM families ([#771](https://github.com/CyrilB1531/lodestar/issues/771)); cluster-robust is unscoped |
-| Distributions, basic hypothesis tests | **Math.NET** (`Distributions`) for the distributions; it ships no test. The tests are **native** in [`Lodestar.Stats`](Stats-stats), at scipy parity, and **Meta.Numerics** 4.2.0 (MS-PL, `netstandard2.0`) carries eight of its ten families, not yet measured against it ([#756](https://github.com/CyrilB1531/lodestar/issues/756)). ⛔ *not* Accord.NET — last package October 2017, last commit November 2020; [README](migration#unmaintained-and-why-that-is-stated-with-dates) |
-| GLMs with the inference table (logit, Poisson, …) | **native**: [`Lodestar.Stats.Regression`](Stats-Regression-glm), binomial and Poisson. ML.NET fits them too, but reports coefficient statistics for *binary logistic only*; [`decisions/0104`](0104-generalized-linear-models-are-written-natively), [#616](https://github.com/CyrilB1531/lodestar/issues/616) |
-| Forecasting, seasonality and anomaly detection | **Microsoft.ML.TimeSeries** 5.0.0 (`ForecastBySsa`, `DetectSeasonality`) — first-party and MIT; [`decisions/0105`](0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap) |
-| `acf`, `pacf`, `acorr_ljungbox` | **native**: [`Lodestar.Stats.TimeSeries`](Stats-TimeSeries-correlation), with the confidence bands; [#617](https://github.com/CyrilB1531/lodestar/issues/617). Meta.Numerics carries the autocovariance and Ljung-Box and no partial autocorrelation; Numerics.NET, commercial, carries all three |
-| `adfuller`, `kpss` | **native**: [`Stationarity`](Stats-TimeSeries-stationarity-tests) in `Lodestar.Stats.TimeSeries`, every `regression` and `autolag`, MacKinnon's p-value, and KPSS's clamped p-value as a property rather than a warning; [#671](https://github.com/CyrilB1531/lodestar/issues/671) |
-| `seasonal_decompose` | **native**: [`SeasonalDecomposition`](Stats-TimeSeries-seasonality), additive and multiplicative, `period` required. `STL` is not here; `stlnet` ships it under MIT |
-| ARIMA / SARIMAX estimation, VAR, state-space | ⚠️ **gap** — a later lot, not the first ([#617](https://github.com/CyrilB1531/lodestar/issues/617)) |
-| `MixedLM`: mixed and hierarchical models | ⚠️ **gap, and not written until a caller needs it** — no .NET package fits one, free or commercial, across nine read. Accord's `TwoWayAnovaModel.Mixed` and NMath's `OneWayRanova`/`TwoWayRanova` are classical ANOVA with a random or repeated factor; Infer.NET can express a hierarchical model by hand but prints no REML table. [`decisions/0130`](0130-mixed-models-have-no-incumbent-and-wait-for-a-caller) has the reading, and why `MixedLM`'s own solvers disagree past what a frozen corpus can hold |
+| Distributions, basic hypothesis tests | **Math.NET** (`Distributions`). ⛔ *not* Accord.NET — last package October 2017, last commit November 2020; [README](migration#unmaintained-and-why-that-is-stated-with-dates) |
+| Advanced GLMs, time series, mixed models | ⚠️ **gap** — write or work around ([#338](https://github.com/CyrilB1531/lodestar/issues/338)) |
 
 ```csharp
 using MathNet.Numerics;
@@ -46,34 +31,10 @@ double r2 = GoodnessOfFit.RSquared(xs.Select(x => a + b * x), ys);
   [`Lodestar.Stats.Regression`](Stats-Regression-ols) fills, at
   `statsmodels` parity; [`decisions/0096`](0096-ordinary-least-squares-earns-its-own-package)
   has the reading.
-- **Time series: the forecast is the part .NET has.** `Microsoft.ML.TimeSeries`
-  5.0.0 reads 34 exported types, and they carry `ForecastBySsa`, `DetectSeasonality`
-  and four change-point and spike detectors — first-party, MIT, maintained. Across
-  those same 34 types a search for ARIMA, autocorrelation, stationarity, Ljung-Box
-  or decomposition returns **nothing**, and `Deedle` 8.1.0 returns nothing for them
-  across 2 132 members: it is the time *index*, not a model. So the gap is not the
-  forecaster, it is the apparatus for deciding whether a series may be modelled at
-  all — [`decisions/0105`](0105-the-time-series-forecast-is-delegated-and-the-diagnostics-are-the-gap)
-  has the reading, and replaces what this bullet used to claim. That gap is in the free,
-  maintained packages only: the commercial Numerics.NET 10.7.0 exports the autocorrelation and
-  partial autocorrelation functions, Ljung-Box, ADF and KPSS
-  ([`decisions/0129`](0129-four-numerics-libraries-read-and-three-absences-withdrawn)).
-- **A GLM exists in .NET three times, and none of them is usable here.**
-  `Accord.Statistics` 3.8.0 ships the whole stack — eleven link functions,
-  `IterativeReweightedLeastSquares`, Wald tests, odds ratios, deviance — under
-  **LGPL-2.1**, archived since 2017. `Microsoft.ML` 5.0.0 reports `StandardError`,
-  `ZScore` and `PValue`, but for **binary logistic only**: a Poisson fit comes back
-  with no statistics at all, there is no interval, no odds ratio and no AIC, and the
-  standard errors live in `Microsoft.ML.Mkl.Components` behind a native MKL.
-  `cs-glm` 1.0.1 has nine families and three IRLS solvers and **installs no assembly**
-  — its `lib/net461/Release/` layout is not a lib asset path.
-  [`decisions/0104`](0104-generalized-linear-models-are-written-natively)
-  has the member listings.
+- **Time series.** Nothing equivalent to `SARIMAX`/`statespace`: either restrict
+  the scope, or make it a native lot of its own.
 
-> Before any native development beyond the tables that ship, weigh the **real
-> need**: a regression plus a few tests is often enough, and that much now ships,
-> with the GLM beside it since [#616](https://github.com/CyrilB1531/lodestar/issues/616).
-> One lot is scoped past them — [#617](https://github.com/CyrilB1531/lodestar/issues/617)
-> — and it starts from a reading rather than from a claim.
+> Before any native development beyond the OLS table, weigh the **real need**: a
+> regression plus a few tests is often enough, and that much now ships.
 
 *Guide to be expanded as real needs arise.*

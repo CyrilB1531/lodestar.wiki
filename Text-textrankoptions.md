@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # TextRankOptions
 
 What `TextRank` is built with.
@@ -45,10 +48,3 @@ that distance — the two are different quantities.
 
 **See also** — [`TextRank`](Text-textrank), [`KeywordMatch`](Text-keywordmatch),
 the [Python equivalence table](equivalence).
-
-## Members
-
-| member | what it does |
-| --- | --- |
-| [`TextRankOptions.Equals`](Text-textrankoptions-equals) | Value equality, the stop words as a set. |
-| [`TextRankOptions.GetHashCode`](Text-textrankoptions-gethashcode) | A hash consistent with it. |

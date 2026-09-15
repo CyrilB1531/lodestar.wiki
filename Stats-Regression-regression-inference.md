@@ -9,8 +9,7 @@ return the estimate and stop. What follows is the other half.
 
 ## The whole surface
 
-One call, one object —
-[`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit):
+One call, one object:
 
 ```csharp
 using Lodestar.Stats.Regression;
@@ -92,28 +91,6 @@ The multiplier is a Student quantile on `ResidualDegreesOfFreedom`, not `1.96`. 
 two parameters that is six degrees of freedom, where the 95% multiplier is `2.447` — a quarter
 wider than the normal approximation would give you.
 
-## When the rows are not equally reliable
-
-A row that is a mean over forty observations and a row that is a mean over three should not pull
-the line equally. [`WeightedLeastSquares.Fit`](Stats-Regression-weightedleastsquares-fit)
-takes one weight per row, proportional to the inverse of that row's variance, and returns the same
-`OlsSummary`:
-
-```csharp
-using Lodestar.Stats.Regression;
-
-double[] dose = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0];
-double[] meanResponse = [2.3, 3.8, 6.4, 7.7, 11.6, 10.9];
-double[] groupSize = [40.0, 35.0, 30.0, 12.0, 5.0, 3.0];
-
-OlsSummary weighted = WeightedLeastSquares.Fit(dose, meanResponse, groupSize, featureCount: 1);
-```
-
-The slope is `1.9882` with a standard error of `0.1767`, against `1.9343` and `0.2388` unweighted.
-`RSquared` is then the weighted one, and a zero weight keeps its row in `ResidualDegreesOfFreedom`
-— both as `statsmodels.WLS` reports them. A negative, `NaN` or infinite weight is refused, and so
-are weights that leave fewer positively weighted rows than parameters.
-
 ## What is refused
 
 - A design that is not a whole number of rows, or a response of a different length.
@@ -128,7 +105,6 @@ is sound, so the diagnostic that is not says so. `docs/equivalence.md` carries t
 ## See also
 
 - [`OrdinaryLeastSquares`](Stats-Regression-ols) — the reference pages.
-- [`WeightedLeastSquares`](Stats-Regression-wls) — the weighted fit.
 - [statsmodels → .NET](statsmodels) — what is delegated and what is not.
 - [`decisions/0096`](0096-ordinary-least-squares-earns-its-own-package) — why this
   is a package, and what reading the incumbents' exported surface actually found.

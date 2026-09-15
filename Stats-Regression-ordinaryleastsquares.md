@@ -42,4 +42,3 @@ exactly the ones that costs.
 | Member | What it does |
 | --- | --- |
 | [`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit) | Fits a linear model and reports what a summary table holds. |
-| [`OrdinaryLeastSquares.Estimate`](Stats-Regression-ordinaryleastsquares-estimate) | Fits a linear model and reports the estimates and their standard errors, without the inference table. |
