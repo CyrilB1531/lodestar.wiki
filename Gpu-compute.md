@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
-
 # GPU kernels — `Lodestar.Gpu.Compute`
 
 Four kernels over ILGPU, and the device-resident types they read and write. Everything here is
@@ -32,6 +29,7 @@ Two facts run through the whole namespace, and knowing them saves reading every 
 | [`DeviceDenseBlock`](Gpu-devicedenseblock) | A dense block held **between** two operations, which is what makes a chain. |
 | [`DeviceTextBlock`](Gpu-devicetextblock) | A batch of strings renamed to a dense alphabet and held on the device. |
 | [`DeviceTokenHashes`](Gpu-devicetokenhashes) | One document's token hashes per row, held flat. |
+| [`MinHashScheme`](Gpu-minhashscheme) | Which permutation family a signature is built from. |
 | [`GpuSearchResult`](Gpu-gpusearchresult) | One hit from a device sweep: a row index and its score. |
 
 ## Which device runs, and how to be sure

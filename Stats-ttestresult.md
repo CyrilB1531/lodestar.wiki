@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
-
 # TTestResult
 
 A t-test's result: the statistic, the p-value and the degrees of freedom.
@@ -15,7 +12,10 @@ public sealed record TTestResult(double Statistic, double PValue, double Df)
 `Df` is the degrees of freedom: integral for Student and for the paired and one-sample tests,
 fractional for Welch, whose Satterthwaite denominator is not a count of anything.
 
-**Example** — a one-sample test's degrees of freedom, which is always `sample.Length - 1`.
+**Example** — a one-sample test's degrees of freedom: one less than the number of values
+actually tested, `sample.Length - 1` here since the default
+[`NanPolicy.Propagate`](Stats-nanpolicy) tests every value — one less than the filtered length
+under [`NanPolicy.Omit`](Stats-nanpolicy) instead.
 
 ```csharp
 using Lodestar.Stats;

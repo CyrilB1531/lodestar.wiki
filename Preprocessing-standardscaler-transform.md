@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Preprocessing is **0.1.0** — read [its documentation](Preprocessing-0.1.0-scaling).
-
 # StandardScaler.Transform
 
 Standardises a row-major sample matrix with the fitted statistics.

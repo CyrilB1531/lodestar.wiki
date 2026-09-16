@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # PairConfusionMatrix
 
 How two labellings pair the samples up: for every ordered pair, whether each labelling put the
