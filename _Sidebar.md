@@ -188,6 +188,7 @@
 - [0137-regularised-fits-are-delegated-to-ml-net-and-the-table-they-would-carry-does-not-exist](0137-regularised-fits-are-delegated-to-ml-net-and-the-table-they-would-carry-does-not-exist)
 - [0138-lodestar-preprocessing-takes-an-edge-on-lodestar-stats-for-the-normal-quantile](0138-lodestar-preprocessing-takes-an-edge-on-lodestar-stats-for-the-normal-quantile)
 - [0139-the-sparse-overloads-take-the-second-edge-under-0138s-precedent](0139-the-sparse-overloads-take-the-second-edge-under-0138s-precedent)
+- [0140-on-a-named-machine-our-knn-kernel-is-ahead-and-avx-512-widens-the-gap](0140-on-a-named-machine-our-knn-kernel-is-ahead-and-avx-512-widens-the-gap)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
