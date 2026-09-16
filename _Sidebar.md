@@ -185,6 +185,7 @@
 - [0134-arima-and-state-space-are-not-written-and-var-is-the-one-that-could-be](0134-arima-and-state-space-are-not-written-and-var-is-the-one-that-could-be)
 - [0135-instrumental-variables-and-panel-estimators-have-no-incumbent-and-both-could-be-written](0135-instrumental-variables-and-panel-estimators-have-no-incumbent-and-both-could-be-written)
 - [0136-the-multinomial-logit-is-written-and-the-ordered-model-is-not](0136-the-multinomial-logit-is-written-and-the-ordered-model-is-not)
+- [0137-regularised-fits-are-delegated-to-ml-net-and-the-table-they-would-carry-does-not-exist](0137-regularised-fits-are-delegated-to-ml-net-and-the-table-they-would-carry-does-not-exist)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
