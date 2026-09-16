@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
+
 # TruncatedSvd
 
 A fitted truncated SVD of a sparse matrix, at the rank you asked for and with nothing centred.

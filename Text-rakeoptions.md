@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # RakeOptions
 
 What `Rake` is built with.
@@ -46,10 +49,3 @@ and `TokenPattern`
 
 **See also** — [`Rake`](Text-rake), [`RakeMetric`](Text-rakemetric), [`KeywordMatch`](Text-keywordmatch),
 the [Python equivalence table](equivalence).
-
-## Members
-
-| member | what it does |
-| --- | --- |
-| [`RakeOptions.Equals`](Text-rakeoptions-equals) | Value equality, the stop words as a set. |
-| [`RakeOptions.GetHashCode`](Text-rakeoptions-gethashcode) | A hash consistent with it. |
