@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
-
 # SplitConformal.PredictionSet
 
 The prediction set: every class whose probability clears `1 − q`. Sometimes that is none of them.
