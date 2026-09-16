@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Keyword extraction — `Lodestar.Text.Keywords`
 
 Two ways to pull the words that matter out of a document, and neither reads the document twice to

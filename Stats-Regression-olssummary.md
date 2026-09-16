@@ -15,9 +15,6 @@ first when one was fitted: `Coefficients`, `StandardErrors`, `TStatistics`, `PVa
 *regressor*, so it is shorter by one whenever `HasIntercept` is true. The whole-model figures are
 `RSquared`, `AdjustedRSquared`, `FStatistic`, `FPValue`, `ResidualDegreesOfFreedom` and
 `ResidualStandardError`, and `ConfidenceLevel` says what the two interval lists were computed at.
-[`CovarianceType`](Stats-Regression-covariancetype) echoes the estimator that produced the standard errors, and
-is what tells a reader holding only this summary whether `TStatistics` and `PValues` are *t*
-against Student's or *z* against the normal.
 
 **Example** — the whole-model half of the table.
 
@@ -30,7 +27,7 @@ double[] response = [2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1];
 OlsSummary summary = OrdinaryLeastSquares.Fit(design, response, featureCount: 1);
 
 double explained = summary.RSquared;              // => 0.9988392866011389
-double residualError = summary.ResidualStandardError;  // => 0.18016747059421467
+double residualError = summary.ResidualStandardError;  // => 0.18016747059421534
 int degreesOfFreedom = summary.ResidualDegreesOfFreedom;  // => 6
 double overall = summary.FPValue;                 // => 4.88893361255519E-10
 ```
