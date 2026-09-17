@@ -191,6 +191,7 @@
 - [0140-on-a-named-machine-our-knn-kernel-is-ahead-and-avx-512-widens-the-gap](0140-on-a-named-machine-our-knn-kernel-is-ahead-and-avx-512-widens-the-gap)
 - [0141-kolmogorov-smirnov-auto-follows-scipy-for-equal-sizes](0141-kolmogorov-smirnov-auto-follows-scipy-for-equal-sizes)
 - [0142-a-filtered-vector-search-calls-the-filter-once-per-record-in-storage-order](0142-a-filtered-vector-search-calls-the-filter-once-per-record-in-storage-order)
+- [0143-prediction-sets-can-read-mapies-classification-quantile](0143-prediction-sets-can-read-mapies-classification-quantile)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
