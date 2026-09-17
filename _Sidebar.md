@@ -192,6 +192,7 @@
 - [0141-kolmogorov-smirnov-auto-follows-scipy-for-equal-sizes](0141-kolmogorov-smirnov-auto-follows-scipy-for-equal-sizes)
 - [0142-a-filtered-vector-search-calls-the-filter-once-per-record-in-storage-order](0142-a-filtered-vector-search-calls-the-filter-once-per-record-in-storage-order)
 - [0143-prediction-sets-can-read-mapies-classification-quantile](0143-prediction-sets-can-read-mapies-classification-quantile)
+- [0144-a-vocab-txt-runs-berts-basic-tokenizer](0144-a-vocab-txt-runs-berts-basic-tokenizer)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
