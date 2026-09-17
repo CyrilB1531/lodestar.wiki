@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Hamming.NormalizedSimilarity
 
 Turns the distance into a score in `[0, 1]`: `1 - distance / max(len(a), len(b))`.

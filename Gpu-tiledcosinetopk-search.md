@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
-
 # TiledCosineTopK.Search
 
 The best *k* rows for each query in a batch, best first.
