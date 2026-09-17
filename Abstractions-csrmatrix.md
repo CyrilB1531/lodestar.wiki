@@ -46,12 +46,8 @@ another library, writing a file format, or checking what a vectorizer produced. 
 matrix's **own** `double[]` and `int[]`, handed out without copying, so writing to one changes the
 matrix. Treat them as read-only unless that is precisely what you mean.
 
-Within a row, `ColumnIndices` is ascending in every matrix this repository builds, but the constructor
-does not require it ([decision 0089](0089-the-interop-tier-may-take-a-dependency-a-core-package-refused)
-left that invariant to a decision of its own). A column stored twice in one row counts as the sum of
-its entries everywhere — [`CsrMatrix.ToDense`](Abstractions-csrmatrix-todense), [`CsrMatrix.Multiply`](Abstractions-csrmatrix-multiply) and
-[`CsrMatrix.TransposeMultiply`](Abstractions-csrmatrix-transposemultiply) alike — which is how
-`scipy.sparse.csr_matrix` reads it.
+Within a row, `ColumnIndices` is ascending. That is what makes a row comparable to another row in
+one pass, and it is what `Multiply` relies on.
 
 **Applies to** — net10.0, netstandard2.0.
 

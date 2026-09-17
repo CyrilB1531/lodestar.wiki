@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
+
 # TruncatedSvd.Transform
 
 Projects rows onto the fitted components — `X · Componentsᵀ`, and nothing else.

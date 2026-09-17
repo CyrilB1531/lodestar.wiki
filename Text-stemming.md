@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Stemming — `Lodestar.Text.Stemming`
 
 `ran`, `running` and `runs` are three spellings of one idea, and an index that stores them as
