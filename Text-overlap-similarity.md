@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Overlap.Similarity
 
 Computes the overlap coefficient of two inputs: shared q-grams over the smaller of the two bags.
@@ -38,9 +41,7 @@ Where the containment has a direction — "is the query inside the document", no
 the other" — [`Tversky.Similarity`](Text-tversky-similarity) with `alpha: 1, beta: 0` is the measure
 that says so, because `Overlap` takes the smaller bag whichever argument it arrived in.
 
-Two empty inputs give `1`; one empty input against a non-empty one gives `0`. An input shorter than
-`qval` holds no gram and counts as empty, except that two such inputs score `1` only when they are
-equal — `"a"` against `"b"` at `qval: 2` gives `0`, where textdistance divides by zero.
+Two empty inputs give `1`; one empty input against a non-empty one gives `0`.
 
 **Applies to** — net10.0, netstandard2.0.
 

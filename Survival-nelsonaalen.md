@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
+
 # NelsonAalen
 
 The Nelson-Aalen estimator of a cumulative hazard function.
@@ -32,7 +35,7 @@ that has hit zero has lost the ability to distinguish "the study ended" from "ev
 hazard has not.
 
 Reference behaviour is `lifelines.NelsonAalenFitter` 0.30.3 with its smoothing left off — the plain
-estimator, which is what the fitter reports by default. Matched over 9 samples.
+estimator, which is what the fitter reports by default. Matched over 8 samples.
 
 **Applies to** — net10.0, netstandard2.0.
 

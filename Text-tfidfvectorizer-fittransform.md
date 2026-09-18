@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # TfidfVectorizer.FitTransform
 
 Learn the vocabulary and frequencies, and weight the same corpus.
@@ -14,8 +17,7 @@ public CsrMatrix FitTransform(IEnumerable<string> documents)
 **Returns** — [`CsrMatrix`](Abstractions-csrmatrix), one row per document, weighted and normalized by
 [`TfidfOptions.Norm`](Text-tfidfoptions).
 
-**Exceptions** — `ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document. `InvalidOperationException` when [`MaxDf`](Text-countvectorizeroptions) corresponds to fewer documents than
-[`MinDf`](Text-countvectorizeroptions) over this corpus, as scikit-learn refuses. A corpus that leaves no terms does **not**
+**Exceptions** — `ArgumentNullException` when `documents` is null. A corpus that leaves no terms does **not**
 throw: it yields a model of zero columns, which every later transform will produce empty
 rows against.
 

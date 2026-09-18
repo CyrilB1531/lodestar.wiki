@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Precision.PerClass
 
 Precision for every class, in label order.
@@ -18,7 +21,7 @@ weights the samples.
 
 **Exceptions** — `ArgumentNullException` when `cm` is null; `ArgumentException` when the label
 spans
-disagree in length or are empty. A `sampleWeight` holding `NaN` or an infinity is refused with "Input sample_weight contains NaN." or its infinity counterpart, and one that is zero throughout with "Sample weights must contain at least one non-zero number." — both `ArgumentException` naming `sampleWeight`, as scikit-learn's `_check_sample_weight` refuses them.
+disagree in length or are empty.
 
 **Example** — the three-way triage: nothing predicted into class 2 was wrong.
 

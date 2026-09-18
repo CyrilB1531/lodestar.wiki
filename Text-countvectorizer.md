@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # CountVectorizer
 
 Term counts over a vocabulary learned from the corpus — the equivalent of
@@ -14,9 +17,7 @@ public sealed class CountVectorizer
 ```
 
 **Constructor** — `CountVectorizer(CountVectorizerOptions? options = null)`. The default options
-are scikit-learn's defaults, so `new CountVectorizer()` is `CountVectorizer()`. It throws
-`ArgumentOutOfRangeException` when `MinDf` or `MaxDf` is negative, not finite or a fraction above
-`1`, and `ArgumentException` when `NgramRange` is not an ascending range starting at `1` or more.
+are scikit-learn's defaults, so `new CountVectorizer()` is `CountVectorizer()`.
 
 **Example** — three documents, and the vocabulary they produce.
 

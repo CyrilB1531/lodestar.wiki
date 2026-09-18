@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # TfidfVectorizer
 
 [`CountVectorizer`](Text-countvectorizer) and [`TfidfTransformer`](Text-tfidftransformer) in one pass
@@ -13,9 +16,7 @@ public sealed class TfidfVectorizer
 ```
 
 **Constructor** — `TfidfVectorizer(TfidfVectorizerOptions? options = null)`, whose two halves
-default to scikit-learn's defaults. It throws `ArgumentOutOfRangeException` when `Count.MinDf` or
-`Count.MaxDf` is negative, not finite or a fraction above `1`, and `ArgumentException` when
-`Count.NgramRange` is not an ascending range starting at `1` or more.
+default to scikit-learn's defaults.
 
 **Properties** — `Idf` is the inverse document frequency per column, available after fitting.
 

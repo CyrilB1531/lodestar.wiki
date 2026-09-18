@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # CountVectorizer.Transform
 
 Count a corpus against the vocabulary already learned.
@@ -16,7 +19,7 @@ learned by [`Fit`](Text-countvectorizer-fit); terms absent from it are dropped.
 term, so its width is the fit's width whatever this corpus holds.
 
 **Exceptions** — `InvalidOperationException` when nothing has been fitted yet.
-`ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document.
+`ArgumentNullException` when `documents` is null.
 
 **Example** — a document holding an unseen term, and one holding none of the vocabulary.
 

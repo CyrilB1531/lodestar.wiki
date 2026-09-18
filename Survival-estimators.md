@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
+
 # Survival estimators — `Lodestar.Survival`
 
 A duration and whether it ended in the event. That pair, one per subject, is what every
@@ -11,9 +14,8 @@ have survived *at least* 20 months. Averaging durations throws that away, and dr
 subject throws away more. **Right censoring** is a subject whose duration is a lower bound, and
 the three estimators below are the ones that use it rather than discard it.
 
-The Cox proportional hazards model adds covariates: by how much each changes the hazard. Left
-truncation, interval censoring and the accelerated-failure-time models are each their own lot;
-nothing here does them.
+Left truncation, interval censoring, Cox regression and the accelerated-failure-time models are
+each their own lot; nothing here does them.
 
 ## Which estimator?
 
@@ -22,11 +24,9 @@ flowchart TD
     A["What do you want to read off?"] --> B["the probability of surviving past t"]
     A --> C["the accumulated risk by t"]
     A --> D["whether two groups differ"]
-    A --> H["how much a covariate moves the hazard"]
     B --> E["KaplanMeier"]
     C --> F["NelsonAalen"]
     D --> G["LogRank"]
-    H --> I["CoxProportionalHazards"]
 ```
 
 `KaplanMeier` and `NelsonAalen` are two readings of one table, and they share a timeline by
@@ -52,9 +52,6 @@ keeps the size of that last step.
 
 | Type | What it is |
 | --- | --- |
-| [`CoxOptions`](Survival-coxoptions) | The interval level and the iteration budget a Cox fit takes. |
-| [`CoxProportionalHazards`](Survival-coxproportionalhazards) | The Cox model, on Efron's partial likelihood. |
-| [`CoxSummary`](Survival-coxsummary) | What it returns: the coefficient table, the likelihood-ratio test and the concordance. |
 | [`KaplanMeier`](Survival-kaplanmeier) | The survival function, with Greenwood variance and log-log bounds. |
 | [`KaplanMeierCurve`](Survival-kaplanmeiercurve) | What it returns: the estimate, its bounds and its steps. |
 | [`LogRank`](Survival-logrank) | The two-sample test comparing two survival curves. |

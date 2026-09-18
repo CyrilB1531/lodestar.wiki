@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # ClassificationReport.Compute
 
 Builds the report: one row per class, the accuracy, and two or three averaged rows.
@@ -21,7 +24,7 @@ matrix's label order, and whose `MacroAverage`, `WeightedAverage` and possibly `
 the averaged rows. `Accuracy` and `TotalSupport` are on the report itself.
 
 **Exceptions** — `ArgumentNullException` when `cm` is null; `ArgumentException` when `targetNames`
-has a different length from the label set, or the label spans disagree in length or are empty, or `sampleWeight` holds a non-finite value or is zero throughout.
+has a different length from the label set, or the label spans disagree in length or are empty.
 
 **Example** — a three-way triage, with names on the classes.
 

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
+
 # Pooler.MeanPool
 
 The masked mean of one sequence's token embeddings.
@@ -14,7 +17,7 @@ padding with zero. `attentionMask` has length `seqLen`.
 
 **Returns** — `float[]` of length `dim`, the mean of the masked token vectors. Not normalized.
 
-**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare. `ArgumentOutOfRangeException` when `seqLen` or `dim` is negative.
+**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare.
 
 **Example** — three positions, one of them padding.
 

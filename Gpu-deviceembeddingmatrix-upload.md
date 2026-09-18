@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
+
 # DeviceEmbeddingMatrix.Upload
 
 Uploads a row-major block of vectors to the accelerator.
@@ -15,9 +18,7 @@ default and what makes cosine a dot product.
 **Returns** — `DeviceEmbeddingMatrix`, owning device memory the caller disposes.
 
 **Exceptions** — `ArgumentNullException` when `context` is null; `ArgumentOutOfRangeException` when
-`count` or `dimension` is below 1; `ArgumentException` when `rows` is not exactly the block, or
-holds a `NaN` or an infinity — which scores `NaN` and which
-[`TiledCosineTopK.Search`](Gpu-tiledcosinetopk-search) cannot rank.
+`count` or `dimension` is below 1; `ArgumentException` when `rows` is not exactly the block.
 
 **Example** — the shape a caller writes.
 
