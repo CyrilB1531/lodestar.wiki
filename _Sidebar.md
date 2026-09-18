@@ -195,6 +195,7 @@
 - [0144-a-vocab-txt-runs-berts-basic-tokenizer](0144-a-vocab-txt-runs-berts-basic-tokenizer)
 - [0145-french-takes-snowballstemmer-as-its-oracle](0145-french-takes-snowballstemmer-as-its-oracle)
 - [0146-berts-normalizer-keeps-the-unassigned-code-points](0146-berts-normalizer-keeps-the-unassigned-code-points)
+- [0147-the-rank-refusal-and-the-conditioning-gate-are-measured-on-singular-values](0147-the-rank-refusal-and-the-conditioning-gate-are-measured-on-singular-values)
 - [ExtensionsVectorData-lodestarvectorstore-collectionexistsasync](ExtensionsVectorData-lodestarvectorstore-collectionexistsasync)
 - [ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync](ExtensionsVectorData-lodestarvectorstore-ensurecollectiondeletedasync)
 - [ExtensionsVectorData-lodestarvectorstore-getcollection](ExtensionsVectorData-lodestarvectorstore-getcollection)
