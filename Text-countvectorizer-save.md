@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # CountVectorizer.Save
 
 Write a fitted vectorizer out, so the vocabulary survives the process.
@@ -43,6 +40,10 @@ into a vectorizer which drops every term is worse than no file.
 
 The stream overload leaves `destination` open. That is deliberate: it lets a vectorizer be one
 part of a larger archive.
+
+The write is not bounded the way a load is. A vocabulary past a default of
+[`ArtifactLoadOptions`](Text-artifactloadoptions) — a token over 1024 characters, more
+than a million features — saves, and loads only with that bound raised.
 
 **Applies to** — net10.0, netstandard2.0.
 

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # Homogeneity
 
 Not corrected for chance, and not symmetric. Giving every sample its own cluster scores `1`, which is why this number alone never justifies a clustering — `AdjustedRand` is what sees through that case.

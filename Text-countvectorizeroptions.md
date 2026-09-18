@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # CountVectorizerOptions
 
 Everything that decides what counts as a term, before anything is counted.
@@ -36,11 +33,16 @@ int features = cv.FitTransform(["a cat eats"]).ColumnCount;  // => 2
 decision that keeps a ported pipeline giving the same columns, and it is also the one that makes
 `"I"` and `"a"` vanish from a corpus without saying so.
 
-`MinDf` is read as a count when integral and as a proportion when fractional — `MinDf = 2` means
-two documents, `MinDf = 0.5` means half of them. `MaxDf` does **not** follow that rule at its
+`MinDf` is read as a count when it is a whole number of at least `1` and as a proportion below `1` —
+`MinDf = 2` means two documents, `MinDf = 0.5` means half of them. A fraction above `1` such as
+`1.5`, a negative value or `NaN` is neither, and the vectorizer's constructor refuses it with
+`ArgumentOutOfRangeException`, as scikit-learn does. `MaxDf` does **not** follow that rule at its
 default: `MaxDf = 1.0` is a proportion meaning "in up to all of them", which is why the default
 drops nothing. Measured, over two documents sharing `the`, `MaxDf = 1.0` keeps all three terms.
 Both properties are `double`, so writing `1` rather than `1.0` changes nothing.
+
+`NgramRange` must be ascending and start at `1` or more: `(2, 1)` or `(0, 1)` is refused by the
+vectorizer's constructor with `ArgumentException`, where scikit-learn raises `ValueError`.
 
 This is a `record`, so two options objects with the same settings are equal. `StopWords` is
 compared **as a set** rather than as a sequence, which is why

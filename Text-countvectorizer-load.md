@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # CountVectorizer.Load
 
 Read a fitted vectorizer back.
@@ -20,7 +17,8 @@ public static CountVectorizer Load(string path, ArtifactLoadOptions options = nu
 [`Transform`](Text-countvectorizer-transform).
 
 **Exceptions** — `ArgumentNullException` for a null source. `InvalidDataException` when the
-content is not a saved vectorizer, or when it exceeds a bound in `options`.
+content is not a saved vectorizer, holds options the vectorizer refuses — a token pattern no regex
+parses — or exceeds a bound in `options`.
 
 **Example** — restoring, and counting with the vocabulary that was saved.
 

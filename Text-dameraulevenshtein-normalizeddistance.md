@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # DamerauLevenshtein.NormalizedDistance
 
 Scales the distance into `[0, 1]` by dividing it by the length of the longer input.
@@ -18,6 +15,9 @@ well as the distance.
 
 **Returns** — `double` in `[0, 1]`: `0` when the two are equal, `1` when nothing at all can be
 reused. Two empty inputs give `0` rather than a division by zero.
+
+**Exceptions** — `ArgumentException` when the two lengths need a `(len(a) + 2) × (len(b) + 2)`
+table larger than the largest array .NET allocates, about 46 000 characters on each side.
 
 **Example** — one swap over six characters.
 
