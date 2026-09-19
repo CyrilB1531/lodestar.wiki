@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
-
 # Pooler.MeanPoolAndNormalize
 
 Mean-pools then L2-normalizes — the full sentence-embedding recipe.
@@ -17,7 +14,7 @@ padding with zero. `attentionMask` has length `seqLen`.
 
 **Returns** — `float[]` of length `dim`, of unit length unless every token was masked out.
 
-**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare.
+**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare. `ArgumentOutOfRangeException` when `seqLen` or `dim` is negative.
 
 **Example** — one sequence, one sentence embedding.
 

@@ -15,6 +15,9 @@ first when one was fitted: `Coefficients`, `StandardErrors`, `TStatistics`, `PVa
 *regressor*, so it is shorter by one whenever `HasIntercept` is true. The whole-model figures are
 `RSquared`, `AdjustedRSquared`, `FStatistic`, `FPValue`, `ResidualDegreesOfFreedom` and
 `ResidualStandardError`, and `ConfidenceLevel` says what the two interval lists were computed at.
+[`CovarianceType`](Stats-Regression-covariancetype) echoes the estimator that produced the standard errors, and
+is what tells a reader holding only this summary whether `TStatistics` and `PValues` are *t*
+against Student's or *z* against the normal.
 
 **Example** — the whole-model half of the table.
 
@@ -27,7 +30,7 @@ double[] response = [2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1];
 OlsSummary summary = OrdinaryLeastSquares.Fit(design, response, featureCount: 1);
 
 double explained = summary.RSquared;              // => 0.9988392866011389
-double residualError = summary.ResidualStandardError;  // => 0.18016747059421534
+double residualError = summary.ResidualStandardError;  // => 0.18016747059421467
 int degreesOfFreedom = summary.ResidualDegreesOfFreedom;  // => 6
 double overall = summary.FPValue;                 // => 4.88893361255519E-10
 ```
@@ -39,7 +42,10 @@ and each interval is centred on its estimate.
 
 **`FStatistic` and `FPValue` test every slope at once**, not the intercept. With a fitted intercept
 the null is that all `featureCount` slopes are zero; without one the intercept is not there to
-exclude and the test gains a degree of freedom.
+exclude and the test gains a degree of freedom. `FPValue` reads the F on `ResidualDegreesOfFreedom`
+denominator degrees of freedom, except under `CovarianceType.Cluster`, where it reads the cluster count
+less one, as statsmodels' `df_resid_inference` does; `ResidualDegreesOfFreedom` itself stays rows less
+parameters.
 
 **A VIF is not a p-value's replacement.** It says how much of a regressor the *others* already
 explain — 1 when nothing does, and unbounded as two regressors converge on saying the same thing.

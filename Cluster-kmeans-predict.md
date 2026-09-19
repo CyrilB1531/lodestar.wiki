@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Cluster is **0.1.0** — read [its documentation](Cluster-0.1.0-kmeans).
-
 # KMeans.Predict
 
 Assigns unseen samples to the fitted centres.
@@ -15,7 +12,8 @@ public int[] Predict(ReadOnlySpan<double> samples)
 
 **Returns** — one cluster index per row.
 
-**Exceptions** — `ArgumentException` when `samples` holds no row, or a partial one.
+**Exceptions** — `ArgumentException` when `samples` holds no row, a partial one, or a `NaN` or
+infinite value.
 
 **Example** — rows the fit never saw.
 

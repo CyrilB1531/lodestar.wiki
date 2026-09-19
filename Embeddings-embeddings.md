@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
-
 # Semantic search with embeddings
 
 `Lodestar.Embeddings` covers four of the five steps in the chain **tokenize →
@@ -32,8 +29,9 @@ TokenizationResult t = wp.Encode("playing");   // pieces: play ##ing
 
 A stock HuggingFace BERT `tokenizer.json` — `BertPreTokenizer` plus a full
 `BertNormalizer` — **is refused** by [`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece); that is
-the correct outcome, not a gap, since Lodestar does not reproduce those steps.
-`VocabTxtLoader` is the route for BERT, and `LoadWordPiece` is for a `tokenizer.json`
+the correct outcome for that file. The same steps run on the `vocab.txt` route instead:
+`VocabTxtLoader` returns a vocabulary with `BasicTokenization` set, so accents, punctuation runs and
+CJK text tokenize as `BertTokenizer` tokenizes them. `VocabTxtLoader` is the route for BERT, and `LoadWordPiece` is for a `tokenizer.json`
 whose pipeline already matches Lodestar's own (see
 [Models that are refused](#models-that-are-refused)).
 

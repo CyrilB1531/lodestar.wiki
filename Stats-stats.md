@@ -1,0 +1,14 @@
+# `Lodestar.Stats`
+
+The package-level reference for `Lodestar.Stats`: the ten families of hypothesis test live in
+[their own section](Stats-tests), and the tail distributions they lean on in
+[theirs](Stats-tails). The time-series diagnostics ship in their own package,
+[`Lodestar.Stats.TimeSeries`](Stats-TimeSeries-correlation). One type sits above both
+sections, because it is shared by entry points across the package rather than belonging to any
+single test.
+
+## Types
+
+| Type | What it is |
+| --- | --- |
+| [`NanPolicy`](Stats-nanpolicy) | What a test does with a `NaN` in its input. |

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
-
 # KaplanMeierCurve
 
 A Kaplan-Meier survival curve with its Greenwood variance and interval.
@@ -38,3 +35,10 @@ estimate.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`KaplanMeier.Estimate`](Survival-kaplanmeier-estimate), [`SurvivalStep`](Survival-survivalstep).
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`KaplanMeierCurve.Equals`](Survival-kaplanmeiercurve-equals) | Value equality over the steps and the three curves. |
+| [`KaplanMeierCurve.GetHashCode`](Survival-kaplanmeiercurve-gethashcode) | A hash consistent with it. |

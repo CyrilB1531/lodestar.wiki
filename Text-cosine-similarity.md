@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Cosine.Similarity
 
 Computes the cosine (Ochiai) similarity of two inputs over their q-gram multisets.
@@ -39,6 +36,10 @@ set similarity reports two anagrams as identical.
 
 The cost is that grams get rarer as `qval` grows, so scores fall across the board and a threshold
 belongs to the `qval` it was chosen for.
+
+Two empty inputs give `1`; one empty input against a non-empty one gives `0`. An input shorter than
+`qval` holds no gram and counts as empty, except that two such inputs score `1` only when they are
+equal — `"a"` against `"b"` at `qval: 2` gives `0`, where textdistance divides by zero.
 
 **Applies to** — net10.0, netstandard2.0.
 

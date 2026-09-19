@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # BalancedAccuracy.Score
 
 The mean recall over the classes that have at least one true sample.
@@ -23,7 +20,7 @@ sample its own weight.
 `adjusted: true` the range becomes `[-1/(k-1) … 1]`, so a below-chance model returns a negative
 number.
 
-**Exceptions** — `ArgumentException` when the label spans disagree in length or are empty;
+**Exceptions** — `ArgumentException` when the label spans disagree in length or are empty, or `sampleWeight` holds a non-finite value or is zero throughout;
 `ArgumentNullException` when `cm` is null.
 
 **Example** — ten samples, two of them positive, and a model that predicts the majority class
