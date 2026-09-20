@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Fuzzy is **0.4.0** — read [its documentation](Fuzzy-0.4.0-migrating-from-rapidfuzz).
+
 # Deduplicator
 
 Near-duplicate clustering over a dataset, with blocking so it does not compare everything to

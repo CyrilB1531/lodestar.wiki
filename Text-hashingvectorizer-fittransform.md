@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # HashingVectorizer.FitTransform
 
 The same as [`Transform`](Text-hashingvectorizer-transform) — there is nothing to fit.
@@ -14,7 +17,7 @@ public CsrMatrix FitTransform(IEnumerable<string> documents)
 **Returns** — [`CsrMatrix`](Abstractions-csrmatrix), identical to what
 [`Transform`](Text-hashingvectorizer-transform) returns for the same input.
 
-**Exceptions** — `ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document.
+**Exceptions** — `ArgumentNullException` when `documents` is null.
 
 **Example** — the two calls agree, which is the whole content of this member.
 

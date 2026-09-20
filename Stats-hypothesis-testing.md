@@ -1,16 +1,10 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
+
 # Hypothesis testing
 
 `Lodestar.Stats` answers one question in ten forms: **is this difference more
 than noise?**
-
-## What happens to a missing value
-
-By default a `NaN` anywhere in a sample reaches the statistic and the p-value, which is scipy's
-`nan_policy='propagate'` and what every test here did before the parameter existed. Pass
-[`NanPolicy.Omit`](Stats-nanpolicy) to drop the missing observations instead, or
-`NanPolicy.Raise` to refuse the input. For a paired test, `Omit` drops the **pair** — filtering the
-two samples separately would change what is being tested, which is the mistake the parameter
-exists to prevent.
 
 ## Which test
 
@@ -91,42 +85,21 @@ falling back to the asymptotic answer instead. The three reference pages
 [`KolmogorovSmirnov.TwoSample`](Stats-kolmogorovsmirnov-twosample))
 each state their own bound, because it is not the same number twice.
 
-## The incumbents, and the one measured
+## No *maintained* incumbent to compare against
 
 `MathNet.Numerics` 5.0.0 (2022-04-03, 74.7M downloads) is the dominant
 third-party numerical library for .NET, and it ships probability distributions
-and descriptive statistics — no hypothesis tests. ML.NET does prediction: a t-test
+and descriptive statistics — no hypothesis tests. `Accord.Statistics` 3.8.0,
+the one .NET library that did carry them, was last published on
+**2017-10-19**; its framework, `accord-net/framework` (4.5k stars), was
+**archived by its owner on 2020-11-19**. ML.NET does prediction: a t-test
 exists only in Azure ML Studio (classic), a retired hosted product, and
 Mann-Whitney only in Kusto/KQL — neither is a .NET library a project can
-reference.
-
-Three .NET libraries do carry the tests, and this page said for a while that only the first did
-([decision 0129](0129-four-numerics-libraries-read-and-three-absences-withdrawn)
-has the reading that corrected it):
-
-- **`Accord.Statistics` 3.8.0**, LGPL-2.1, last published on **2017-10-19**; its framework,
-  `accord-net/framework` (4.5k stars), was **archived by its owner on 2020-11-19**.
-- **`Meta.Numerics` 4.2.0**, MS-PL, `netstandard2.0`, published 2025-07-14 after five years
-  without a release. It carries eight of this package's ten families — the t-tests,
-  Mann-Whitney, Wilcoxon, Kruskal-Wallis, Kolmogorov-Smirnov, one-way ANOVA, Fisher's exact test
-  and the chi-square table — and Shapiro-Francia rather than Shapiro-Wilk. **Measured** (#756): this
-  package is ahead on seven of the eight at both 100 and 10,000 samples, from 1.32× on
-  Kruskal-Wallis to 5.95× on the chi-square table, with the signed-rank row a wash at 100 and a win
-  at 10,000. It was **behind on two, and both were costs here rather than differences in what the
-  libraries compute**: Fisher's exact test went from 8.2× behind to 3.49× ahead, and the equal-size
-  exact Kolmogorov-Smirnov from 12.8× behind to 1.47× ahead — the same p-values, and
-  `ExactMethod.Auto` still choosing the exact branch that `scipy`'s own `method="auto"` chooses.
-  **Its chi-square applies no continuity
-  correction**, so its statistic is 9.09091 where this package's is 7.91919 on the same table, and
-  its signed-rank statistic follows a different convention. Neither is a disagreement about the
-  data: the write-up in
-  [`docs/guides/performance.md`](performance#metanumerics-against-lodestarstats-and-principalcomponentvariance-issue-756)
-  lists all six differences with their causes.
-- **`Numerics.NET` 10.7.0**, formerly Extreme Optimization, maintained and **commercial**. Named
-  so its absence from the benchmarks is not mistaken for an absence from .NET.
-
-`Accord.Statistics` is the one measured so far, because #442's own constraint asks for a named
-.NET incumbent where one exists at all. [`TTest.Independent`](Stats-ttest-independent),
+reference. There is nothing *maintained* to benchmark against, which is itself
+the finding, the same shape as [`Lodestar.Conformal`](Conformal-conformal)'s survey —
+but unlike `Lodestar.Conformal`'s case, `Accord.Statistics` is still
+installable, and #442's own constraint asks for a named .NET incumbent where
+one exists at all. [`TTest.Independent`](Stats-ttest-independent),
 [`MannWhitney.Test`](Stats-mannwhitney-test) and
 [`ChiSquare.Contingency`](Stats-chisquare-contingency) are benchmarked and
 cross-checked against it in

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
+
 # NpyBlock
 
 A float block read from a `.npy` file, with the shape it was stored under.
@@ -51,10 +54,3 @@ has why the two reads differ.
 
 **See also** — [`NpyFile`](Embeddings-npyfile), [`NpyFile.Read`](Embeddings-npyfile-read),
 [the persistence index](Embeddings-persistence).
-
-## Members
-
-| Member | What it does |
-| --- | --- |
-| [`NpyBlock.Equals`](Embeddings-npyblock-equals) | Value equality over the elements and the shape. |
-| [`NpyBlock.GetHashCode`](Embeddings-npyblock-gethashcode) | A hash consistent with it. |

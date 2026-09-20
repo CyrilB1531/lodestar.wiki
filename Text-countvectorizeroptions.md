@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # CountVectorizerOptions
 
 Everything that decides what counts as a term, before anything is counted.
@@ -33,23 +36,11 @@ int features = cv.FitTransform(["a cat eats"]).ColumnCount;  // => 2
 decision that keeps a ported pipeline giving the same columns, and it is also the one that makes
 `"I"` and `"a"` vanish from a corpus without saying so.
 
-`MinDf` is read as a count when it is a whole number of at least `1` and as a proportion below `1` —
-`MinDf = 2` means two documents, `MinDf = 0.5` means half of them. A fraction above `1` such as
-`1.5`, a negative value or `NaN` is neither, and the vectorizer's constructor refuses it with
-`ArgumentOutOfRangeException`, as scikit-learn does. `MaxDf` does **not** follow that rule at its
+`MinDf` is read as a count when integral and as a proportion when fractional — `MinDf = 2` means
+two documents, `MinDf = 0.5` means half of them. `MaxDf` does **not** follow that rule at its
 default: `MaxDf = 1.0` is a proportion meaning "in up to all of them", which is why the default
 drops nothing. Measured, over two documents sharing `the`, `MaxDf = 1.0` keeps all three terms.
 Both properties are `double`, so writing `1` rather than `1.0` changes nothing.
-
-`NgramRange` must ascend, and that is the only thing asked of it: `(2, 1)` is refused by the
-vectorizer's constructor with `ArgumentException`, where scikit-learn raises `ValueError`, and
-every ascending range is analysed, including one whose first length is below `1`. A `Min` of `0`
-or less is what scikit-learn calls a Python slice with, so it adds an empty-string term — the
-zero-length slice, taken at every position and so counted once per unit plus one — and a negative
-`Min` counts back from the end, `(-1, 1)` asking a character analyzer for the document but its
-last character. `AnalyzerKind.Word` at `Max = 1` is the one shortcut that skips the slicing
-entirely, so `(0, 1)` is `(1, 1)` there and adds nothing. Measured against scikit-learn 1.9.0,
-term for term, and frozen in the oracle corpus.
 
 This is a `record`, so two options objects with the same settings are equal. `StopWords` is
 compared **as a set** rather than as a sequence, which is why
