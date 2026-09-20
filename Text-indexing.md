@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # String indexing — `Lodestar.Text.Indexing`
 
 Comparing a query against every entry in a dictionary is `O(n)` per lookup, and that cost is paid

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # Recall.Score
 
 True positives over the true size of the class, reduced to one number by `average`.
@@ -22,7 +19,7 @@ all. `labels` fixes the label set and its order, and `sampleWeight` weights the 
 **Returns** — `double` in `[0, 1]`, larger meaning fewer misses.
 
 **Exceptions** — `ArgumentNullException` when `cm` is null; `ArgumentException` when
-`Averaging.Binary` is used on more than two classes, or `posLabel` does not occur;
+`Averaging.Binary` is used on more than two classes, or `posLabel` does not occur, or `sampleWeight` holds a non-finite value or is zero throughout;
 `UndefinedMetricException` when the class has no true samples and `zeroDivision` is
 `ZeroDivision.Throw`.
 

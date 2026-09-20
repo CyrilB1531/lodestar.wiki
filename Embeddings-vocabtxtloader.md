@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
-
 # VocabTxtLoader
 
 Reads a BERT-style `vocab.txt`: one token per line, the id being the line number.
@@ -23,10 +20,15 @@ WordPieceVocabulary vocab = VocabTxtLoader.Load("bert-base-uncased/vocab.txt", l
 var tokenizer = new WordPieceTokenizer(vocab);
 ```
 
-**Remarks** — this is **the** route for stock BERT, not a fallback. A HuggingFace BERT
-`tokenizer.json` declares a `BertPreTokenizer` and a full `BertNormalizer`, which
-[`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece) refuses because this
-package does not reproduce those steps. `vocab.txt` carries no pipeline to disagree about.
+**Remarks** — this is **the** route for stock BERT, not a fallback. The vocabulary it returns has
+[`WordPieceVocabulary.BasicTokenization`](Embeddings-wordpiecevocabulary) set, so the tokenizer
+runs BERT's BasicTokenizer ahead of WordPiece as `transformers.BertTokenizer` does: control characters
+dropped, CJK ideographs padded, each punctuation character a token of its own, and accents stripped
+when `lowercase` is set. `café` in an uncased checkpoint is `cafe`, not `[UNK]`. A HuggingFace BERT
+`tokenizer.json` declares the same steps as a `BertPreTokenizer` and a full `BertNormalizer`, which
+[`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece) still refuses.
+[Decision 0144](0144-a-vocab-txt-runs-berts-basic-tokenizer) has why the
+route changed.
 
 The format records nothing but the tokens, so everything else is a parameter —
 [`Load`](Embeddings-vocabtxtloader-load) has the three that matter and why `lowercase` is the dangerous

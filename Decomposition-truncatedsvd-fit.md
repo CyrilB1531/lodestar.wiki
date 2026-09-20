@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
-
 # TruncatedSvd.Fit
 
 Factorizes a sparse matrix at a given rank, by randomized SVD, without centring it.
@@ -23,6 +20,7 @@ variance. Every property is populated; there is no second call to make.
 **Exceptions** — `ArgumentNullException` when `matrix` is null. `ArgumentOutOfRangeException` when
 `componentCount` is below 1, at or above the number of columns, above the number of rows, when an
 option is negative, or when `Oversampling` and `componentCount` do not add up within an `int`. `ArgumentException` when
+`matrix` holds a `NaN` or an infinity, as scikit-learn's input check refuses, or when
 [`RandomMatrix`](Decomposition-truncatedsvdoptions) is given and is not
 `FeatureCount × (componentCount + Oversampling)` values long.
 

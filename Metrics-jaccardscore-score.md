@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # JaccardScore.Score
 
 The Jaccard similarity coefficient — `sklearn.metrics.jaccard_score`.
@@ -19,8 +16,10 @@ reported under `Averaging.Binary`. `zeroDivision` is the answer for a class neit
 **Returns** — `double` in `[0, 1]`, never above [`Precision.Score`](Metrics-precision-score) or
 [`Recall.Score`](Metrics-recall-score) on the same class.
 
-**Exceptions** — `ArgumentException` when the inputs disagree in length or the weights do not match — and when `average` is `Averaging.Binary` and
-`posLabel` occurs in neither input, which is the refusal `Precision.Score` already makes.
+**Exceptions** — `ArgumentException` when the inputs disagree in length or the weights do not match, hold a non-finite value or are zero throughout; when `average` is `Averaging.Binary` and
+`posLabel` occurs in neither input, which is the refusal `Precision.Score` already makes; and
+when `average` is `Averaging.Weighted` and the class supports sum to zero without all being
+zero, which only a negative weight reaches and which `jaccard_score` refuses in the same words.
 `UndefinedMetricException` when a class is empty on both sides and `zeroDivision` is
 `ZeroDivision.Throw`.
 
