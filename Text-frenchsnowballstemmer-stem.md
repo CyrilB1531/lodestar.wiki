@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # FrenchSnowballStemmer.Stem
 
 The Snowball stem of one French word.
@@ -9,12 +12,10 @@ public static string Stem(string word)
 ```
 
 **Parameters** — `word` is a single French word. It is lowercased and NFC-normalised before the
-rules run. A leading elision is removed, so `l'avion` stems like `avion`.
+rules run.
 
 **Returns** — `string`, the stem, always lowercase. Accented characters survive when the stem
-keeps them. The last step un-accents an `é` or `è` only when a non-vowel follows it, so `thé`
-stays `thé` while `père` becomes `per`. A first letter is un-accented too, so `ès` becomes `es`,
-where nltk keeps `ès`.
+keeps them.
 
 **Exceptions** — `ArgumentNullException` when `word` is `null`. An empty string, or a word of one
 character, is returned lowercased and otherwise untouched.

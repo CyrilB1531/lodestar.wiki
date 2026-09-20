@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
+
 # TruncatedSvd.Transform
 
 Projects rows onto the fitted components — `X · Componentsᵀ`, and nothing else.
@@ -15,7 +18,7 @@ It does not have to be the matrix that was fitted, and usually is not.
 values, row `i`'s coordinates starting at `i * ComponentCount`.
 
 **Exceptions** — `ArgumentNullException` when `matrix` is null. `ArgumentException` when `matrix`
-does not have `FeatureCount` columns, or holds a `NaN` or an infinity.
+does not have `FeatureCount` columns.
 
 **Example** — the same four documents, projected onto the two components fitted from them.
 

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # SorensenDice.Similarity
 
 Computes the Sørensen-Dice similarity of two inputs: shared q-grams counted twice, over the two
@@ -35,9 +38,7 @@ from [`Jaccard.Similarity`](Text-jaccard-similarity): the same pair reads `0.714
 `0.5555…` there. Because `Dice = 2·Jaccard / (1 + Jaccard)` is increasing, the two never disagree
 about which of two candidates is the better match — only about by how much.
 
-Two empty inputs give `1`; one empty input against a non-empty one gives `0`. An input shorter than
-`qval` holds no gram and counts as empty, except that two such inputs score `1` only when they are
-equal — `"a"` against `"b"` at `qval: 2` gives `0`, where textdistance divides by zero.
+Two empty inputs give `1`; one empty input against a non-empty one gives `0`.
 
 **Applies to** — net10.0, netstandard2.0.
 
