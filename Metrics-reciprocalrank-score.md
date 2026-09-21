@@ -1,13 +1,15 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Ranking metrics](Metrics-ranking)
+
 # ReciprocalRank.Score
 
 The mean of `1 / rank` over the queries, where `rank` is the position of the first relevant document.
 
 **Not verified against a reference.** There is no `reciprocal` function in `sklearn.metrics` to
 freeze a corpus from, so this member's definition is pinned by tests rather than by an oracle —
-[decision 0036](0036-a-member-may-ship-without-an-oracle-if-it-says-so) is the
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) is the
 rule that admits it, and says what would retire the exception.
 
 <!-- docs-declaration -->

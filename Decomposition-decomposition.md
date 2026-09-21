@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
 
+[Home](Home) › [Decomposition](Decomposition)
+
 # Latent structure in a sparse corpus — `Lodestar.Decomposition`
 
 A term-document matrix is mostly zero and mostly redundant. Two thousand documents over fifty
@@ -127,7 +129,7 @@ shared Ω the two implementations agree to **exactly 0.0**, which is what the fr
 `Seed` answers a different question. It makes a run of *this* package repeatable by drawing Ω
 from a generator this package owns, and that generator is not NumPy's — no seed is portable
 between the two ecosystems, and one that looked portable would be the expensive mistake here.
-[ADR 0072](0072-omega-is-an-input-not-a-seed) records why Ω is an input, the
+[ADR 0004](0004-what-is-written-here-and-what-is-delegated) records why Ω is an input, the
 measurement that makes it affordable, and the two features refused along with the generator:
 `transpose="auto"`, which would swap the products on a matrix with fewer rows than columns, and
 the `nndsvdar` initialisation below.
@@ -199,7 +201,7 @@ are plain lists, and persisting them is the caller's to arrange.
 
 **`nndsvdar`.** scikit-learn's third initialisation fills the zeros from NumPy's Gaussian stream,
 so it cannot be checked against the reference entry by entry — the reason above, and
-[ADR 0072](0072-omega-is-an-input-not-a-seed) again. `NndSvda` is what it
+[ADR 0004](0004-what-is-written-here-and-what-is-delegated) again. `NndSvda` is what it
 approximates, without the noise.
 
 **A `Transform` for NMF.** Projecting an unseen row onto a non-negative basis is a factorization
@@ -208,7 +210,7 @@ does not have.
 
 ## Parity
 
-Every member on this page is replayed against scikit-learn 1.9.0 —
+Every member on this page is replayed against scikit-learn 1.9.1 —
 `TruncatedSVD(algorithm="randomized")` and `NMF(solver="mu")` — from corpora frozen in
 `tests/oracles/`, compared at `1e-9` over a shared Ω.
 [`docs/equivalence.md`](equivalence) maps each Python call to its counterpart here and

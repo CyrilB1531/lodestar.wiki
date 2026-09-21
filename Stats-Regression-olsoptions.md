@@ -1,3 +1,5 @@
+[Home](Home) › [Stats-Regression](Stats-Regression) › [Ordinary least squares](Stats-Regression-ols)
+
 # OlsOptions
 
 What an ordinary least-squares fit should estimate, and at what confidence.
@@ -5,12 +7,23 @@ What an ordinary least-squares fit should estimate, and at what confidence.
 <!-- docs-declaration -->
 
 ```csharp
-public sealed class OlsOptions
+public sealed record OlsOptions
 ```
 
 **Properties** — `WithIntercept` fits a constant term, as `statsmodels.api.add_constant` would;
 `true` by default. `ConfidenceLevel` is the level of the reported intervals; 0.95 by default, and
-it must lie strictly inside (0, 1).
+it must lie strictly inside (0, 1). [`CovarianceType`](Stats-Regression-covariancetype) chooses how the
+covariance of the estimates is estimated; `Nonrobust` by default, and anything else also moves the
+coefficient tests from Student's t to the normal. `HacLags` is the lag count `CovarianceType.Hac`
+reads, statsmodels' `maxlags`: required with it, refused with any other type, zero or more, and
+accepted past the row count as the reference accepts it. `SmallSampleCorrection` switches the
+correction of `Hac` (`n / (n - k)`, off when `null`) or `Cluster` (`G / (G - 1) · (n - 1) / (n - k)`,
+on when `null`), statsmodels' `use_correction`; refused with any other type.
+
+**Exceptions** — `ArgumentOutOfRangeException` when `ConfidenceLevel` does not lie strictly inside
+`(0, 1)`, when `HacLags` is negative, or when `CovarianceType` is not a declared `CovarianceType`.
+Each is thrown where the setting is set, not where the fit reads it: an undeclared covariance type
+would otherwise be computed as `Hc0` and echoed back as the undeclared value.
 
 **Example** — a wider level widens both ends without moving the estimate.
 
@@ -24,8 +37,8 @@ OlsSummary ninetyFive = OrdinaryLeastSquares.Fit(design, response, featureCount:
 OlsSummary ninetyNine = OrdinaryLeastSquares.Fit(
     design, response, featureCount: 1, new OlsOptions { ConfidenceLevel = 0.99 });
 
-double narrow = ninetyFive.ConfidenceLower[1];  // => 1.9295938110753135
-double wide = ninetyNine.ConfidenceLower[1];    // => 1.8945509015387234
+double narrow = ninetyFive.ConfidenceLower[1];  // => 1.929593811075316
+double wide = ninetyNine.ConfidenceLower[1];    // => 1.894550901538726
 ```
 
 **Remarks** — **turning the intercept off does more than drop a coefficient.**
@@ -38,4 +51,4 @@ bar.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit),
-[`OlsSummary`](Stats-Regression-olssummary).
+[`OlsSummary`](Stats-Regression-olssummary), [`CovarianceType`](Stats-Regression-covariancetype).

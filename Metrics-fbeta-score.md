@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # FBeta.Score
 
 The weighted harmonic mean of precision and recall, `beta` being what recall is worth relative to
@@ -25,7 +27,7 @@ samples.
 
 **Exceptions** — `ArgumentOutOfRangeException` when `beta` is negative, `NaN` or infinite;
 `ArgumentNullException` when `cm` is null; `ArgumentException` when `Averaging.Binary` is used on
-more than two classes, or `posLabel` does not occur; `UndefinedMetricException` when the metric is
+more than two classes, or `posLabel` does not occur, or `sampleWeight` holds a non-finite value or is zero throughout; `UndefinedMetricException` when the metric is
 undefined and `zeroDivision` is `ZeroDivision.Throw`.
 
 **Example** — the same filter scored twice: once as if a missed spam cost twice a false alarm,

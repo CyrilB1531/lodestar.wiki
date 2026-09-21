@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # CohenKappa.Score
 
 Observed agreement minus expected agreement, scaled so that perfect agreement is `1`.
@@ -27,7 +29,7 @@ chance, and negative for agreement worse than chance.
 
 **Exceptions** — `ArgumentNullException` when `cm` is null; `ArgumentOutOfRangeException` when
 `weighting` is not one of the three defined values; `ArgumentException` when the label spans
-disagree in length or are empty; `UndefinedMetricException` when the expected agreement collapses
+disagree in length or are empty, or `sampleWeight` holds a non-finite value or is zero throughout; `UndefinedMetricException` when the expected agreement collapses
 and `zeroDivision` is `ZeroDivision.Throw`.
 
 **Example** — a model scored against a human rater on a three-point scale, with the disagreements
@@ -67,8 +69,7 @@ not
 move at all. If your labels are ordinal, pass `labels` in the ordinal order every time, and never
 let it default to the sorted union without checking that sorted *is* the ordinal order. The
 reasoning, and the expected-matrix orientation this keeps from scikit-learn, are in
-[decision
-0030](0030-cohen-kappa-keeps-scikit-learns-expected-matrix-orientation).
+the expected-matrix rule.
 
 The parameter is named `weighting` and not scikit-learn's `weights` because `sampleWeight` sits in
 the same signature and the two are unrelated senses of the word.
@@ -76,6 +77,5 @@ the same signature and the two are unrelated senses of the word.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `KappaWeighting`, `MatthewsCorrelation.Score`, `BalancedAccuracy.Score`,
-[decision
-0030](0030-cohen-kappa-keeps-scikit-learns-expected-matrix-orientation),
+the expected-matrix rule,
 the [Python equivalence table](equivalence).

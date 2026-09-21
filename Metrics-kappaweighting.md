@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # KappaWeighting
 
 How far apart two classes count as being, when `CohenKappa` charges a disagreement.
@@ -43,8 +45,7 @@ Pass `labels` in the ordinal order whenever the weighting is not `None`.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `CohenKappa.Score`,
-[decision
-0030](0030-cohen-kappa-keeps-scikit-learns-expected-matrix-orientation),
+the expected-matrix rule,
 the [Python equivalence table](equivalence).
 
 ## Members

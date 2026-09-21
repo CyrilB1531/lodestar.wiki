@@ -3,14 +3,14 @@
 
 # Metrics
 
-## Namespaces
-
-- [Lodestar.Metrics — classification](Metrics-classification)
-- [Lodestar.Metrics — regression](Metrics-regression)
-- [Lodestar.Metrics — clustering](Metrics-clustering)
-- [Lodestar.Metrics — ranking](Metrics-ranking)
-
-## Guides
+## Start here
 
 - [Which metric? — evaluating a model with `Lodestar.Metrics`](Metrics-metrics)
+
+## Namespaces
+
+- [Classification metrics — `Lodestar.Metrics`](Metrics-classification) — Your model looked at some things and put a label on each one.
+- [Regression metrics — `Lodestar.Metrics`](Metrics-regression) — Your model predicted a number and the truth was a different number.
+- [Clustering metrics — `Lodestar.Metrics`](Metrics-clustering) — You clustered some samples.
+- [Ranking metrics — `Lodestar.Metrics`](Metrics-ranking) — You have an ordered list — search results, recommendations, retrieved passages, or the labels a multi-label classifier put a score on — and a judgement of how relevant each item actually was.
 

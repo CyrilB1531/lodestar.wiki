@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStoreCollection.UpsertAsync
 
 Inserts records, or replaces them by key.

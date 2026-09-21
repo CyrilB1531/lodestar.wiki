@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings)
+
 # Semantic search with embeddings
 
 `Lodestar.Embeddings` covers four of the five steps in the chain **tokenize →
@@ -32,8 +34,9 @@ TokenizationResult t = wp.Encode("playing");   // pieces: play ##ing
 
 A stock HuggingFace BERT `tokenizer.json` — `BertPreTokenizer` plus a full
 `BertNormalizer` — **is refused** by [`TokenizerJsonLoader.LoadWordPiece`](Embeddings-tokenizerjsonloader-loadwordpiece); that is
-the correct outcome, not a gap, since Lodestar does not reproduce those steps.
-`VocabTxtLoader` is the route for BERT, and `LoadWordPiece` is for a `tokenizer.json`
+the correct outcome for that file. The same steps run on the `vocab.txt` route instead:
+`VocabTxtLoader` returns a vocabulary with `BasicTokenization` set, so accents, punctuation runs and
+CJK text tokenize as `BertTokenizer` tokenizes them. `VocabTxtLoader` is the route for BERT, and `LoadWordPiece` is for a `tokenizer.json`
 whose pipeline already matches Lodestar's own (see
 [Models that are refused](#models-that-are-refused)).
 
@@ -66,7 +69,7 @@ applies no normalizer of its own, but since `Encode` already normalized the text
 saw, `Decode(Encode(x))` returns the normalized text rather than `x`, matching Python.
 One case does not round-trip byte-exactly: a non-ASCII added token that is not
 byte-level encodable end to end decodes to U+FFFD, matching HuggingFace rather than
-throwing — [decision 0023](0023-byte-level-decode-substitutes). That is
+throwing — [decision 0007](0007-the-deliberate-divergences). That is
 also what makes decoding one token id at a time work, the normal way to consume a
 streamed model.
 
@@ -102,10 +105,9 @@ models are refused outright.
 Llama-2 and Mistral v0.1 are trained as **SentencePiece BPE with a `Metaspace`
 whitespace escape and `byte_fallback`** — not a third pipeline: `model.type` still
 says `BPE`, and `BpeTokenizer` reproduces the whole lineage, the whitespace escape
-([decision 0050](0050-the-sentencepiece-bpe-lineage-stays-a-bpe-model),
-[decision 0062](0062-the-two-metaspace-spellings-part-on-the-prepend-twice))
-and `byte_fallback`
-([decision 0063](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too))
+(docs/equivalence.md's loader rows,
+docs/equivalence.md's Metaspace rows)
+and `byte_fallback` ([decision 0007](0007-the-deliberate-divergences))
 both included. A real Llama-2 or Mistral v0.1 `tokenizer.json` declares
 `model.type == "BPE"` with `byte_fallback`, and
 [`TokenizerJsonLoader.LoadBpe`](Embeddings-tokenizerjsonloader-loadbpe)
@@ -115,7 +117,7 @@ message names `byte_fallback` directly rather than stopping at "this is a `BPE`
 model, not `Unigram`" (#343) — and `LoadBpe` itself refuses only a vocabulary
 that declares the flag without carrying every `<0xXX>` piece it promises, naming
 the first one missing.
-See [decision 0017](0017-bpe-parity-scope) for the parity scope
+See [decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) for the parity scope
 this table states — end-to-end for GPT-2 and the classic lineage, split-pattern
 only for Llama-3 and Qwen2 — and for a known split divergence from HuggingFace
 above the Basic Multilingual Plane.
@@ -186,8 +188,7 @@ different one is **rejected**, with a message naming what was found:
   resolves an uncovered character into `<0x..>` byte pieces where that pipeline
   would emit the unknown piece instead; on the BPE path it is reproduced, and
   only a vocabulary that declares the flag without carrying all 256 `<0xXX>`
-  pieces it promises is refused, naming the first one missing
-  ([decision 0063](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too));
+  pieces it promises is refused, naming the first one missing ([decision 0007](0007-the-deliberate-divergences));
 - a normalizer named in a `spiece.model` with no `precompiled_charsmap` to
   apply, or a character map that will not parse — the rules come from the
   compiled map, never from `normalizer_spec.name`;
@@ -267,8 +268,7 @@ different one is **rejected**, with a message naming what was found:
   different id, or a negative id, which is an out-of-range index in the caller's
   embedding lookup wherever it lands. The matching flags are **not** a refusal
   any more: `lstrip`, `rstrip`, `single_word`, `special` and `normalized` are all
-  read and honoured
-  ([decision 0022](0022-added-token-matching-flags));
+  read and honoured;
 - a `spiece.model` with no `normalizer_spec` at all — treating "absent" as
   "identity" would make the normalizer check skippable by deleting a field;
 - a special-token id (`unk_id`, `bos_id`, `eos_id`, `pad_id`) outside the
@@ -302,7 +302,7 @@ follow, and both are worth knowing before they surprise you:
   and [`BpeTokenizer.Decode`](Embeddings-bpetokenizer-decode) — the only decoder here, and the one whose byte-level
   round trip is otherwise exact — does not put it back: `'a <mask> b'` comes back
   as `'a<mask> b'`. HuggingFace loses it too, so this is parity rather than a
-  defect — [decision 0022](0022-added-token-matching-flags)
+  defect — docs/equivalence.md's added-token row
   records the measurement, and which of the five flags decides what.
 
 ## Embed a batch

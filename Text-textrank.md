@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Keyword extraction](Text-keywords)
+
 # TextRank
 
 TextRank over a co-occurrence graph: rank the stems, keep the best, and re-glue the ones that stood
@@ -49,8 +51,7 @@ before the corpus was written. Even among the documents that remain, a repeated 
 measured, `two_sentences` carries 0.85 at multiplicity 3 — makes which column `eig` returns first a
 property of the machine's BLAS build, not of the document, so the oracle generator no longer reads
 summa's raw column: it selects the dominant left eigenvector itself, by eigenvalue rather than by
-column position, before calling summa at all — forced by reproducibility, not chosen
-([decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)).
+column position, before calling summa at all — forced by reproducibility, not chosen ([decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)).
 
 For a run-based alternative that scores candidates without building a graph, see [`Rake`](Text-rake).
 

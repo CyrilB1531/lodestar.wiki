@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Regression metrics](Metrics-regression)
+
 # MeanSquaredError.Score
 
 The mean of the squared residuals.
@@ -53,7 +55,7 @@ and is what you should report to anyone who is going to read the number rather t
 The accumulation is Neumaier-compensated, at least as accurate as numpy's pairwise reduction
 rather
 than merely close to it —
-[decision 0033](0033-compensated-sum-is-neumaiers-variant).
+Neumaier's compensated sum.
 
 **Applies to** — net10.0, netstandard2.0.
 

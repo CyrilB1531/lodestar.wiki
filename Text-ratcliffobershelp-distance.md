@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Distances](Text-distances)
+
 # RatcliffObershelp.Distance
 
 `1 - Similarity`, for code that wants a distance rather than a score.
@@ -38,5 +40,5 @@ either is used to rank records.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `RatcliffObershelp.Similarity`, `Jaro.Distance`,
-[decision 0006](0006-ratcliff-autojunk),
+[decision 0007](0007-the-deliberate-divergences),
 the [Python equivalence table](equivalence).

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Distances](Text-distances)
+
 # DamerauLevenshtein.NormalizedSimilarity
 
 `1 - NormalizedDistance`: `1` when the two are identical, `0` when nothing is shared.
@@ -15,6 +17,9 @@ public static double NormalizedSimilarity(ReadOnlySpan<char> a, ReadOnlySpan<cha
 character, exactly as it does for `NormalizedDistance`, which this is computed from.
 
 **Returns** — `double` in `[0, 1]`, larger meaning more alike.
+
+**Exceptions** — `ArgumentException` when the two lengths need a `(len(a) + 2) × (len(b) + 2)`
+table larger than the largest array .NET allocates, about 46 000 characters on each side.
 
 **Example** — the same pair as above, read the other way round.
 

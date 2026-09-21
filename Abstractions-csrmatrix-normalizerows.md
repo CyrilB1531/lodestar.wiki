@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.NormalizeRows
 
 Divide every row by its own norm, in place.

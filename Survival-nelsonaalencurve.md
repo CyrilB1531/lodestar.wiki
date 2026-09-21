@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
 
+[Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
+
 # NelsonAalenCurve
 
 A Nelson-Aalen cumulative-hazard curve.
@@ -35,3 +37,10 @@ The last value above is `1/3 + 1/2 + 1/1`. Kaplan-Meier on that sample ends at z
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`NelsonAalen.Estimate`](Survival-nelsonaalen-estimate), [`SurvivalStep`](Survival-survivalstep).
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`NelsonAalenCurve.Equals`](Survival-nelsonaalencurve-equals) | Value equality over the steps and the hazard. |
+| [`NelsonAalenCurve.GetHashCode`](Survival-nelsonaalencurve-gethashcode) | A hash consistent with it. |

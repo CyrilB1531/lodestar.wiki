@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.TransposeMultiply
 
 The transposed matrix times a dense block, without ever building the transpose.

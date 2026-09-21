@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Tokenization](Embeddings-tokenization)
+
 # WordPieceVocabulary
 
 The vocabulary and the settings that decide how it is read.
@@ -13,7 +15,9 @@ public sealed record WordPieceVocabulary
 
 **Properties** — `Vocab` maps token to id. `UnkToken` is the token a word that cannot be covered
 becomes. `ContinuationPrefix` marks a piece that continues a word, `##` in BERT. `Lowercase` says
-whether text is folded before matching. `AddedTokens` are the literal matches applied first.
+whether text is folded before matching. `AddedTokens` are the literal matches applied first. `BasicTokenization` runs BERT's BasicTokenizer
+ahead of WordPiece; [`VocabTxtLoader`](Embeddings-vocabtxtloader) sets it, and off, text is split
+as `pre_tokenizers.Whitespace()` splits it.
 `Count` is how many entries the vocabulary holds.
 
 **Example** — loading one from the `vocab.txt` a model ships.

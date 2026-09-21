@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Ranking metrics](Metrics-ranking)
+
 # LabelRankingLoss
 
 How often the ranking got a pair the wrong way round. Every (relevant, irrelevant) pair of labels in

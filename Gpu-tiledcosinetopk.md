@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
 
+[Home](Home) › [Gpu](Gpu) › [GPU kernels](Gpu-compute)
+
 # TiledCosineTopK
 
 Sweeps a resident matrix with a batch of queries: cosine similarity, then top-k.
@@ -44,7 +46,7 @@ of identical rows is what the tests use to prove it.
 
 **Build this once.** Loading compiles, and a first launch on a freshly loaded kernel measures
 ILGPU's compiler — which is why
-[decision 0102](0102-the-gpu-gate-is-measured-on-a-named-machine) asks a
+`bench/README.md`'s GPU gate asks a
 benchmark for an explicit warm-up.
 
 The group size is clamped to what the accelerator allows and rounded down to a power of two:

@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData)
+
 # Vector store — `Lodestar.Extensions.VectorData`
 
 An in-process [`Microsoft.Extensions.VectorData`](https://www.nuget.org/packages/Microsoft.Extensions.VectorData.Abstractions)

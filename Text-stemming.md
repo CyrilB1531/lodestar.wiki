@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text)
+
 # Stemming — `Lodestar.Text.Stemming`
 
 `ran`, `running` and `runs` are three spellings of one idea, and an index that stores them as
@@ -87,7 +89,7 @@ keys never meet.
 - **Each is checked word for word against a Python reference**, and the corpora are in
   [`tests/oracles`](equivalence). Where a stem looks wrong, it is wrong in the same way
   the reference is. That reference is nltk for thirteen of the fourteen and `snowballstemmer` for
-  Hungarian — [decision 0091](0091-hungarian-takes-snowballstemmer-as-its-oracle)
+  Hungarian — [decision 0006](0006-the-stemmers-references)
   has why.
 
 ## Types
@@ -115,5 +117,5 @@ keys never meet.
 
 - [Python → C# equivalence](equivalence) — the nltk call each of these replaces.
 - [From string to vector](Text-vectorization) — where a stemmer sits in a pipeline.
-- [`decisions/0008`](0008-italian-enza-nltk-divergence) — the one place a
+- [`decisions/0006`](0006-the-stemmers-references) — the one place a
   stemmer here follows nltk over the published algorithm.

@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStore.GetService
 
 Answers for the store's metadata.

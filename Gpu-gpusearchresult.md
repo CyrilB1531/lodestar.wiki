@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
 
+[Home](Home) › [Gpu](Gpu) › [GPU kernels](Gpu-compute)
+
 # GpuSearchResult
 
 One hit from a device sweep: the row's index and its cosine similarity.
@@ -25,7 +27,7 @@ int row = hit.Index;  // => 7
 ```
 
 **Remarks** — deliberately the **same shape** as `Lodestar.Embeddings.Search.SearchResult` without
-being it. [Decision 0101](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)
+being it. [Decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
 forbids an edge from a core package into this one, and an edge the other way would floor this
 package on a published sibling for the sake of one struct.
 

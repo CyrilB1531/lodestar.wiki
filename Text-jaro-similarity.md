@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Distances](Text-distances)
+
 # Jaro.Similarity
 
 Scores two strings on how many characters they share within a sliding window, and how many of
@@ -47,5 +49,5 @@ A single input being empty also gives `0`.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `Jaro.Distance`, `JaroWinkler.Similarity`,
-[decision 0005](0005-hamming-jellyfish-divergence),
+[decision 0007](0007-the-deliberate-divergences),
 the [Python equivalence table](equivalence).

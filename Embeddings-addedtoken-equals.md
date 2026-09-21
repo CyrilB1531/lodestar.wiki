@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Tokenization](Embeddings-tokenization)
+
 # AddedToken.Equals
 
 Value equality over the content, the id and every flag.

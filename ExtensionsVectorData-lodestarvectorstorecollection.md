@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStoreCollection
 
 One collection: records in a dictionary, a vector index and a BM25 index derived from them.

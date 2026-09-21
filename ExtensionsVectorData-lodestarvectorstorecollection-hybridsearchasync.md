@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStoreCollection.HybridSearchAsync
 
 Fuses the vector ranking with a BM25 ranking over keywords.

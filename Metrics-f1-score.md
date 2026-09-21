@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # F1.Score
 
 The harmonic mean of precision and recall, reduced to one number by `average`.
@@ -23,7 +25,7 @@ fixes the label set and its order, and `sampleWeight` weights the samples.
 **Returns** — `double` in `[0, 1]`, larger meaning better.
 
 **Exceptions** — `ArgumentNullException` when `cm` is null; `ArgumentException` when
-`Averaging.Binary` is used on more than two classes, or `posLabel` does not occur;
+`Averaging.Binary` is used on more than two classes, or `posLabel` does not occur, or `sampleWeight` holds a non-finite value or is zero throughout;
 `UndefinedMetricException` when the metric is undefined and `zeroDivision` is
 `ZeroDivision.Throw`.
 

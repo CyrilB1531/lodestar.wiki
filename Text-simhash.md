@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Set similarity](Text-similarity)
+
 # SimHash
 
 Charikar's SimHash: one 64-bit fingerprint per document, near-duplicates near each other.

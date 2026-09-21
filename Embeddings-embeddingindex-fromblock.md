@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Vector search](Embeddings-search)
+
 # EmbeddingIndex.FromBlock
 
 Builds an index from a contiguous block of vectors, in one copy.
@@ -51,7 +53,7 @@ normalizes it, and grows a backing store that doubles on the way up
 size the block already tells it, and copies once. Where the copy itself is the thing being paid
 for and the caller can give the array up for good,
 [`EmbeddingIndex.FromOwnedBlock`](Embeddings-embeddingindex-fromownedblock) skips it —
-[decision 0056](0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep)
+`docs/guides/performance.md`
 has the trade, and the short version is that this one asks nothing of the caller.
 
 **Normalization is decided here and cannot be changed afterwards**, because the index's flag

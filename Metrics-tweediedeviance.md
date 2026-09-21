@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Regression metrics](Metrics-regression)
+
 # TweedieDeviance
 
 The deviance of a generalised linear model, which is what a squared error becomes when the target is
@@ -12,7 +14,7 @@ caller need not know that.
 ## The power picks a distribution, and each has its own domain
 
 The deviance's formula and the inputs it will accept both change with the power. This is the whole
-content of the family, and every boundary below is measured against scikit-learn 1.9.0 rather than
+content of the family, and every boundary below is measured against scikit-learn 1.9.1 rather than
 inferred:
 
 | `power` | distribution | `yTrue` | `yPred` |

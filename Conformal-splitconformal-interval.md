@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
 
+[Home](Home) › [Conformal](Conformal) › [Split conformal prediction](Conformal-prediction)
+
 # SplitConformal.Interval
 
 The prediction interval around a point prediction: `[ŷ − q, ŷ + q]`.
@@ -36,7 +38,7 @@ way to tell from the output.
 
 An infinite `quantile` yields the whole line, which is the trivial prediction the calibration size
 forced — see [`Quantile`](Conformal-splitconformal-quantile) and
-[decision 0070](0070-k-greater-than-n-returns-an-infinite-interval). A zero
+[decision 0007](0007-the-deliberate-divergences). A zero
 quantile yields the point back, which happens when every calibration prediction was exact and is
 almost always a leaking split rather than a perfect model.
 

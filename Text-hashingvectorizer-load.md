@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Vectorization](Text-vectorizers)
+
 # HashingVectorizer.Load
 
 Read the options back.
@@ -19,7 +21,8 @@ bounds what will be accepted.
 [`Transform`](Text-hashingvectorizer-transform) immediately.
 
 **Exceptions** — `ArgumentNullException` for a null source. `InvalidDataException` when the content
-is not a saved vectorizer, or exceeds a bound in `options`.
+is not a saved vectorizer, holds options the vectorizer refuses — a token pattern no regex parses —
+or exceeds a bound in `options`.
 
 **Example** — restored, and hashing identically to the original.
 

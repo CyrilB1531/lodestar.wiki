@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStoreCollection.DeleteAsync
 
 Removes records by key.

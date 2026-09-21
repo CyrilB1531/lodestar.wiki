@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.ToDense
 
 The same matrix with its zeros written out, for inspection.
@@ -35,6 +37,9 @@ step in a pipeline.
 To read one cell without materialising the rest, walk
 [`RowPointers`](Abstractions-csrmatrix) and `ColumnIndices` directly; to reduce the whole matrix against a
 vector, [`Multiply`](Abstractions-csrmatrix-multiply) does it without densifying.
+
+A column stored twice in one row is written out as the sum of its entries, which is what
+[`Multiply`](Abstractions-csrmatrix-multiply) computes from the same row and what scipy's `toarray()` returns.
 
 **Applies to** — net10.0, netstandard2.0.
 

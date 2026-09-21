@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text)
+
 # Keyword extraction
 
 `Lodestar.Text.Keywords` holds two unsupervised extractors — [`Rake.Extract`](Text-rake-extract)
@@ -36,7 +38,7 @@ foreach (KeywordMatch hit in hits.Take(3))
 
 Nothing here is downloaded at run time: `RakeOptions.StopWords` defaults to `StopWords.English`,
 already in the assembly, and a caller who wants rake-nltk's own list passes it explicitly. See
-[decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
 for why, and [`RakeOptions`](Text-rakeoptions) for every switch —
 `Metric`, the length bounds, and whether a repeated candidate is reported once or every time it
 occurs.
@@ -72,7 +74,7 @@ worse than a wrong pick: when the graph's transition matrix has a repeated eigen
 same from one machine's BLAS build to another's, so summa's own output is not reproducible. The
 oracle generator no longer trusts it: it selects the dominant left eigenvector itself, by eigenvalue
 rather than by column position, before calling summa at all — forced by reproducibility, not chosen.
-[Decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)
+[Decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
 has the measurement and [`TextRank`](Text-textrank)'s own Remarks have the
 rest of the divergence.
 
@@ -109,7 +111,7 @@ string[] keywords = chosen.Select(i => phrases[i]).ToArray();
 ```
 
 Three divergences from `keybert` itself, all recorded in
-[decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
 and in the [equivalence table](equivalence)'s
 [`Mmr.Select`](Embeddings-mmr-select) row: `keybert` parameterises
 `diversity = 1 − λ` rather than taking `λ` directly, it rounds its scores to four decimals, and it

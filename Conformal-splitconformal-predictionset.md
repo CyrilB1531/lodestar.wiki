@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
 
+[Home](Home) › [Conformal](Conformal) › [Split conformal prediction](Conformal-prediction)
+
 # SplitConformal.PredictionSet
 
 The prediction set: every class whose probability clears `1 − q`. Sometimes that is none of them.
@@ -13,9 +15,13 @@ public static bool[] PredictionSet(ReadOnlySpan<double> probabilities, double qu
 
 **Parameters** — `probabilities` is one sample's predicted probabilities, in the same class order
 [`LeastAmbiguousScores`](Conformal-splitconformal-leastambiguousscores) was given. `quantile` is the
-calibrated quantile from [`Quantile`](Conformal-splitconformal-quantile).
+calibrated quantile from [`Quantile`](Conformal-splitconformal-quantile), taken at
+[`ConformalQuantileRule.MapieClassification`](Conformal-conformalquantilerule) for the set MAPIE's
+`predict_set` returns.
 
-**Returns** — a fresh `bool[]` of the same length, `true` where that class is in the set.
+**Returns** — a fresh `bool[]` of the same length, `true` where that class is in the set: where
+`(1 − p) − quantile ≤ 1e-8`, MAPIE's own comparison, so a class up to `1e-8` short of `1 − quantile`
+is in.
 
 **Exceptions** — `ArgumentOutOfRangeException` when `quantile` is negative or `NaN`.
 
@@ -38,8 +44,12 @@ the threshold, LAC says so, and that is information: the model is less sure abou
 it was about `1 − alpha` of the calibration set. Substituting the most likely class would return
 something with no coverage guarantee under a name that promises one — the same mistake as clamping
 the quantile, which
-[decision 0070](0070-k-greater-than-n-returns-an-infinite-interval) refuses
+[decision 0007](0007-the-deliberate-divergences) refuses
 for the same reason. If your call site must produce a class, take the arg-max yourself, knowingly.
+
+The `1e-8` is MAPIE's `EPSILON`, kept so a probability that rounding left a hair below the
+threshold lands on the same side as there. A class `0.699999995` at `quantile = 0.3` is in the set,
+where a plain `p ≥ 1 − q` would leave it out.
 
 A set with two or more classes is the other half of the same signal, and it is the usual reason to
 reach for conformal classification at all: the model is telling you which alternatives it could not

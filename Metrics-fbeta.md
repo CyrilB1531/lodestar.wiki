@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # FBeta
 
 F1 with the balance turned by hand: how many times more a miss costs than a false alarm.

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
 
+[Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
+
 # ShapiroWilk
 
 The Shapiro-Wilk test for normality, by Royston's AS R94.

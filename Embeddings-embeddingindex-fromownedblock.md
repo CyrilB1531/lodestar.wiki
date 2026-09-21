@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Vector search](Embeddings-search)
+
 # EmbeddingIndex.FromOwnedBlock
 
 Builds an index that **takes** the block, without copying it.
@@ -50,7 +52,7 @@ anything.
 [`EmbeddingIndex.FromBlock`](Embeddings-embeddingindex-fromblock) is the one to reach for unless that copy
 has been measured and matters. It costs one pass over the block and asks nothing of the caller;
 this saves the pass and asks for a permanent invariant.
-[Decision 0056](0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep)
+`docs/guides/performance.md`
 records why both ship rather than only the copying one: a caller holding a block from a model's
 output, a memory-mapped file or a column store would otherwise have no way to avoid a copy the
 library can see is unnecessary.
@@ -60,7 +62,7 @@ allocated block that [`NpyFile.Read`](Embeddings-npyfile-read) returns is the sh
 exists for. That block is not yet reachable from here: `NpyFile.Read` hands it back as a
 `ReadOnlyMemory<float>`, and there is no supported way from that back to the array. Closing that
 gap is
-[decision 0055](0055-the-artifact-gets-a-binary-sidecar-once-a-block-can-be-ingested-whole)'s
+[decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning)'s
 work.
 
 **A block holding `NaN` or an infinity is accepted here, exactly as [`Add`](Embeddings-embeddingindex-add)

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Loading vocabularies](Embeddings-persistence)
+
 # ArtifactLoadOptions
 
 The five bounds a vocabulary load is held to.
@@ -45,7 +47,7 @@ variant without disturbing the original, and passing `null` to a loader means th
 **This is not `Lodestar.Text.Persistence.ArtifactLoadOptions`.** The two share a name and nothing
 else — that one bounds a saved vectorizer, this one a downloaded vocabulary, and their defaults
 differ because what they bound differs.
-[Decision 0011](0011-persistence-format) records why they are declared per
+[Decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning) records why they are declared per
 package rather than shared.
 
 **Applies to** — net10.0, netstandard2.0.

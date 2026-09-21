@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.RowL1Norm
 
 The sum of one row's absolute values — its total mass.

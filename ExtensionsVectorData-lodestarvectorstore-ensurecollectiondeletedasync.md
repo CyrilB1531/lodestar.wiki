@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStore.EnsureCollectionDeletedAsync
 
 Empties a collection and marks it as not existing.

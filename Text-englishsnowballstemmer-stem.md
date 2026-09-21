@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Stemming](Text-stemming)
+
 # EnglishSnowballStemmer.Stem
 
 The Porter2 stem of one English word.

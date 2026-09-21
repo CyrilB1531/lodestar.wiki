@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Distances](Text-distances)
+
 # DamerauLevenshtein.Distance
 
 Counts the fewest insertions, deletions, substitutions and swaps of neighbouring characters that
@@ -21,6 +23,9 @@ Basic Multilingual Plane. The second overload takes any two spans of an `IEquata
 tokens, decoded code points — and compares elements rather than characters.
 
 **Returns** — `int`, the number of edits. Zero when the two are equal, and never negative.
+
+**Exceptions** — `ArgumentException` when the two lengths need a `(len(a) + 2) × (len(b) + 2)`
+table larger than the largest array .NET allocates, about 46 000 characters on each side.
 
 **Example** — a swap and an insertion, where `Osa` charges three edits for the same pair.
 

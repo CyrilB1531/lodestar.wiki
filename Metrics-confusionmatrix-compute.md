@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # ConfusionMatrix.Compute
 
 Counts the samples into a table whose rows are true labels and whose columns are predicted ones.
@@ -22,7 +24,7 @@ reads a cell, and whose `TotalWeight` is what it counted.
 
 **Exceptions** — `ArgumentException` when the spans disagree in length, are empty, contain
 duplicate
-labels, or no supplied label occurs in `yTrue`.
+labels, or no supplied label occurs in `yTrue`. A `sampleWeight` holding `NaN` or an infinity is refused with "Input sample_weight contains NaN." or its infinity counterpart, and one that is zero throughout with "Sample weights must contain at least one non-zero number." — both `ArgumentException` naming `sampleWeight`, as scikit-learn's `_check_sample_weight` refuses them. Weights that merely sum to zero are counted, as the reference counts them.
 
 **Example** — the four cells of the spam filter, read by index.
 

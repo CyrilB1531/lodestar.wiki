@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Vector search](Embeddings-search)
+
 # EmbeddingIndex.Load
 
 Reads an index back, ready to search without embedding the corpus again.

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # RocAuc.MultiClass
 
 Area under the ROC curve for more than two classes, by reducing to binary problems.
@@ -72,5 +74,5 @@ working, and no `AggregateException` ever escapes.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `RocAuc.Score`, `MultiClassRocOptions`, `MultiClassStrategy`,
-[decision 0018](0018-multiclass-roc-auc-parallelism-is-opt-in),
+`docs/guides/performance.md`,
 the [Python equivalence table](equivalence).

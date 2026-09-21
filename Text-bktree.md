@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [String indexing](Text-indexing)
+
 # BkTree
 
 A metric index over strings: everything within edit distance `k`, without scanning the corpus.

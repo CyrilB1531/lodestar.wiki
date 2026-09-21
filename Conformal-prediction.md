@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Conformal is **0.1.0** — read [its documentation](Conformal-0.1.0-conformal).
 
+[Home](Home) › [Conformal](Conformal)
+
 # Split conformal prediction — `Lodestar.Conformal`
 
 A model gives you one number, or one class. This page turns it into an **interval**, or a **set**,
@@ -9,7 +11,8 @@ a finite-sample guarantee rather than an asymptotic hope. It costs a held-out ca
 nothing else: no retraining, no distributional assumption, and no assumption that the model is any
 good. A bad model gets wide intervals, which is the correct answer.
 
-There is one type, [`SplitConformal`](Conformal-splitconformal), and it is static. The
+There is one type, [`SplitConformal`](Conformal-splitconformal), and it is static, beside the
+[`ConformalQuantileRule`](Conformal-conformalquantilerule) its quantile takes. The
 calibrated quantile is handed back to you rather than kept inside an object, because it is the
 number that carries the guarantee and you should be able to look at it.
 
@@ -31,7 +34,10 @@ The whole procedure is three calls:
 | Member | What it does |
 | --- | --- |
 | [`SplitConformal.Quantile`](Conformal-splitconformal-quantile) | The calibrated quantile: the `k`-th smallest score, with `k = ceil((n + 1)(1 − α))`. |
+| [`ConformalQuantileRule`](Conformal-conformalquantilerule) | Which order statistic `Quantile` reads: the ceiling rank, or MAPIE's classification quantile. |
 | [`SplitConformal.AbsoluteResiduals`](Conformal-splitconformal-absoluteresiduals) | A regressor's calibration scores, `\|y − ŷ\|`. |
 | [`SplitConformal.Interval`](Conformal-splitconformal-interval) | `[ŷ − q, ŷ + q]` around a point prediction. |
+| [`SplitConformal.NormalisedResiduals`](Conformal-splitconformal-normalisedresiduals) | A regressor's scores divided by a predicted residual, `\|y − ŷ\| / r̂`. |
+| [`SplitConformal.NormalisedInterval`](Conformal-splitconformal-normalisedinterval) | `[ŷ − q·r̂, ŷ + q·r̂]`, whose width varies with the input. |
 | [`SplitConformal.LeastAmbiguousScores`](Conformal-splitconformal-leastambiguousscores) | A classifier's LAC calibration scores, `1 − p̂(true class)`. |
 | [`SplitConformal.PredictionSet`](Conformal-splitconformal-predictionset) | Every class whose probability clears `1 − q`. Possibly none. |

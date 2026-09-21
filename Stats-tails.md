@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
 
+[Home](Home) › [Stats](Stats) › [Overview](Stats-stats)
+
 # Distribution tails — `Lodestar.Stats`
 
 One type, [`Distributions`](Stats-distributions): the tail probabilities and the
@@ -10,7 +12,7 @@ reach them.
 ## Why only four members
 
 This package computes every tail it needs from its own log-gamma, incomplete beta and incomplete
-gamma, and [`decisions/0081`](0081-the-stats-numerical-layer-stays-internal)
+gamma, and [`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges)
 kept that layer **internal** — deliberately, and with the condition for changing its mind written
 down: *"publishing later stays possible the day a second package needs the same functions."*
 

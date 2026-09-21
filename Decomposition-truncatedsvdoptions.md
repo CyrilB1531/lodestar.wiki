@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
 
+[Home](Home) › [Decomposition](Decomposition) › [Factorization](Decomposition-factorization)
+
 # TruncatedSvdOptions
 
 What [`TruncatedSvd.Fit`](Decomposition-truncatedsvd-fit) is allowed to vary. Every property has an
@@ -23,7 +25,7 @@ your machine; the block it draws comes from a SplitMix64 generator this package 
 that. `RandomMatrix` makes a run repeatable *across implementations* — hand it the block NumPy
 drew and the components come back equal to scikit-learn's entry by entry, which is how this
 package's conformance is proved. See
-[ADR 0072](0072-omega-is-an-input-not-a-seed).
+[ADR 0004](0004-what-is-written-here-and-what-is-delegated).
 
 `Oversampling` and `PowerIterations` are both refused when negative, and so is an `Oversampling`
 too large to add to the rank asked for — an `int` that wrapped would be a block width nobody

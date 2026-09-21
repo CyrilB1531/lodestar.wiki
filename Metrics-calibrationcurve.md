@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # CalibrationCurve
 
 The reliability curve as plot data: for each bin of predicted probability, what the model said and
@@ -34,8 +36,7 @@ samples — **about**, because repeated probabilities collapse edges onto each o
 rather than balancing them. The strategy equalises rank, not count.
 
 Its edges come from the linear interpolation `np.percentile` computes, which is **not** the weighted
-percentile [decision 0024](0024-weighted-median-averages-within-scikit-learns-epsilon)
-pinned for the medians: the two disagree, and reusing the weighted one would move the third decimal.
+percentile the medians are pinned to: the two disagree, and reusing the weighted one would move the third decimal.
 
 ## Members
 

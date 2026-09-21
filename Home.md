@@ -1,7 +1,54 @@
 # Lodestar
 
-A data-science toolkit for C#/.NET. Each package documents itself, at the version
-you installed.
+Lodestar brings to C#/.NET the parts of Python's data-science stack that have no maintained .NET
+equivalent at the reference's parity, with no Python at runtime. Every algorithm replays values
+captured from the Python library it follows, and the [equivalence table](equivalence) maps
+each Python call to its C# counterpart.
+
+These pages describe `main`. Each package's released versions are frozen under their own names,
+listed in the sidebar beneath the package.
+
+## What do you want to do?
+
+| Task | Start here |
+| --- | --- |
+| Compare two strings: edit distance, Jaro-Winkler, longest common subsequence | [Distances](Text-distances) |
+| Compare two bags of words: Jaccard, Dice, cosine | [Set similarity](Text-similarity) |
+| Find the best match for a string among candidates, as rapidfuzz does | [Migrating from rapidfuzz](Fuzzy-migrating-from-rapidfuzz) |
+| Find every entry of a large dictionary within a distance of a query | [Indexing strings for fast lookup](Text-dictionary-lookup) |
+| Match names that sound alike | [Phonetic encoding](Text-phonetics) |
+| Reduce words to their stem | [Stemming](Text-stemming) |
+| Turn documents into count, TF-IDF or hashed vectors | [From string to vector](Text-vectorization) |
+| Rank documents against a query with BM25 | [Keyword search](Text-keyword-search) |
+| Pull the keywords out of a document | [Keyword extraction](Text-keyword-extraction) |
+| Tokenize for a transformer: WordPiece, SentencePiece, BPE | [Tokenization](Embeddings-tokenization) |
+| Embed sentences and search them by meaning | [Semantic search with embeddings](Embeddings-embeddings) |
+| Run a sentence-transformer exported to ONNX | [ONNX](Onnx-onnx) |
+| Serve those embeddings through `Microsoft.Extensions.AI` | [Embedding generation](ExtensionsAI-generation) |
+| Store vectors in process, with hybrid keyword and vector search | [Vector store](ExtensionsVectorData-store) |
+| Score a classifier, a regressor, a clustering or a ranking | [Which metric?](Metrics-metrics) |
+| Scale, encode or impute features | [Feature scaling](Preprocessing-scaling), [encoding and imputation](Preprocessing-encoding) |
+| Split rows into cross-validation folds | [Splitting](Preprocessing-splitting) |
+| Group samples into clusters | [Partitioning](Cluster-partitioning) |
+| Reduce a sparse matrix: truncated SVD, NMF | [Decomposition](Decomposition-decomposition) |
+| Turn a prediction into an interval with guaranteed coverage | [Conformal prediction](Conformal-conformal) |
+| Run a classical hypothesis test | [Hypothesis testing](Stats-hypothesis-testing) |
+| Fit a regression and read its inference table | [Regression inference](Stats-Regression-regression-inference) |
+| Diagnose a time series: autocorrelation, unit roots, seasonality | [Time-series diagnostics](Stats-TimeSeries-time-series-diagnostics) |
+| Estimate survival under censoring | [Survival analysis](Survival-survival-analysis) |
+| Run the heavy kernels on a GPU | [GPU kernels](Gpu-gpu-kernels) |
+| Hand a sparse matrix to Math.NET and back | [Matrix conversion](ExtensionsMathNet-conversion) |
+
+## Coming from Python
+
+- [From Python to .NET](migration) — which .NET library covers each Python package
+  Lodestar does not rewrite.
+- [Performance](performance) — each capability measured against the .NET library it
+  replaces.
+- [Decisions](decisions) — why the project is shaped as it is, and where a result
+  deliberately differs from the Python reference.
+
+## Packages
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
@@ -10,6 +57,7 @@ you installed.
 | `Lodestar.Embeddings` | 0.7.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.0 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 0.1.0 | [ExtensionsAI](ExtensionsAI) |
+| `Lodestar.Extensions.VectorData` | unreleased | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 0.1.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
@@ -19,5 +67,6 @@ you installed.
 | `Lodestar.Decomposition` | 0.2.0 | [Decomposition](Decomposition) |
 | `Lodestar.Stats` | 0.4.0 | [Stats](Stats) |
 | `Lodestar.Stats.Regression` | 0.1.0 | [Stats-Regression](Stats-Regression) |
+| `Lodestar.Stats.TimeSeries` | unreleased | [Stats-TimeSeries](Stats-TimeSeries) |
 | `Lodestar.Survival` | 0.1.0 | [Survival](Survival) |
 | `Lodestar.Gpu` | 0.1.0 | [Gpu](Gpu) |

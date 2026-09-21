@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
 
+[Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
+
 # KaplanMeier
 
 The Kaplan-Meier estimator of a survival function.
@@ -43,7 +45,8 @@ latter reaches **1.0067**, outside the range a probability can take, where the t
 Where the curve reaches zero the transform is undefined and both bounds collapse onto it — zero,
 not `NaN`, which is what lifelines reports too.
 
-Reference behaviour is `lifelines.KaplanMeierFitter` 0.30.3, matched over 8 samples.
+Reference behaviour is `lifelines.KaplanMeierFitter` 0.30.3, matched over 9 samples, one of them
+70,000 subjects.
 
 **Applies to** — net10.0, netstandard2.0.
 

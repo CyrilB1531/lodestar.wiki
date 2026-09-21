@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Vectorization](Text-vectorizers)
+
 # HashingVectorizer
 
 Counts into a fixed number of columns, learning nothing — the equivalent of
@@ -16,7 +18,8 @@ public sealed class HashingVectorizer
 ```
 
 **Constructor** — `HashingVectorizer(HashingVectorizerOptions? options = null)`, whose defaults
-are scikit-learn's.
+are scikit-learn's. It throws `ArgumentOutOfRangeException` when `NumFeatures` is below `1`, and
+`ArgumentException` when `Count.NgramRange` descends, the one range scikit-learn refuses too.
 
 **Properties** — `NumFeatures` is how many columns the matrix has.
 

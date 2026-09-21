@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Regression metrics](Metrics-regression)
+
 # R2.VarianceWeighted
 
 One score, each output counted in proportion to how much its own truth varies.
@@ -46,7 +48,7 @@ It is a method rather than a value you could pass as `outputWeights`, because th
 computation's own per-output variances — produced by the same pass as the scores, and not
 recoverable
 from them —
-[decision 0021](0021-multioutput-is-a-method-not-an-enum).
+the multioutput rule.
 
 The trap is that this quietly hides a failing output. An output the model is terrible at, whose
 truth
@@ -59,5 +61,5 @@ much of the total variance in the data the model accounted for.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `R2.Score`, `R2.PerOutput`, `ExplainedVariance.VarianceWeighted`,
-[decision 0021](0021-multioutput-is-a-method-not-an-enum),
+the multioutput rule,
 the [Python equivalence table](equivalence).

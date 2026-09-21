@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Preprocessing is **0.1.0** — read [its documentation](Preprocessing-0.1.0-scaling).
 
+[Home](Home) › [Preprocessing](Preprocessing) › [Feature scaling](Preprocessing-scaling)
+
 # StandardScaler
 
 Centres each feature on its mean and scales it to unit variance.
@@ -63,4 +65,5 @@ is not `variance == 0`, and it is worth reading before trusting a value near the
 | --- | --- |
 | [`StandardScaler.Fit`](Preprocessing-standardscaler-fit) | Fits a scaler on a row-major sample matrix. |
 | [`StandardScaler.InverseTransform`](Preprocessing-standardscaler-inversetransform) | Undoes `Transform`, returning values on the original scale. |
+| [`StandardScaler.PartialFit`](Preprocessing-standardscaler-partialfit) | Folds another batch into the fitted statistics. |
 | [`StandardScaler.Transform`](Preprocessing-standardscaler-transform) | Standardises a matrix with the fitted statistics. |

@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.RowL2Norm
 
 The Euclidean length of one row.

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Pooling](Embeddings-pooling)
+
 # Pooler.MeanPoolAndNormalizeBatch
 
 Mean-pools then L2-normalizes every sequence of a padded batch.
@@ -17,7 +19,7 @@ every one, `dim` the embedding dimension.
 
 **Returns** — `float[][]`, one unit-length vector per sequence, in batch order.
 
-**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare.
+**Exceptions** — `ArgumentException` when the spans do not match the shape the other arguments declare. `ArgumentOutOfRangeException` when `batchSize`, `seqLen` or `dim` is negative.
 
 **Example** — a whole forward pass turned into sentence embeddings.
 

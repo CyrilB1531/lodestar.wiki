@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Keyword extraction](Text-keywords)
+
 # TextRankOptions
 
 What `TextRank` is built with.
@@ -15,7 +17,8 @@ public sealed record TextRankOptions
 the graph is built. `Window` (default `2`) is how many tokens share a co-occurrence window; `2`
 pairs adjacent tokens only. `Damping` (default `0.85`) is the random-surfer damping of the
 reference implementation. `Tolerance` (default `1e-12`) is this implementation's own convergence
-bound — summa solves the eigenproblem outright and has no tolerance to expose.
+bound — summa solves the eigenproblem outright and has no tolerance to expose; it must be finite
+and non-negative.
 `MaxIterations` (default `1_000`) is how many power-iteration steps `Extract` runs before giving up
 rather than return a half-ranked vector. `Ratio` (default `0.2`) is what proportion of ranked words
 to keep, ignored when `Words` is set. `Words` (default `null`) overrides `Ratio` with an exact
@@ -48,3 +51,10 @@ that distance — the two are different quantities.
 
 **See also** — [`TextRank`](Text-textrank), [`KeywordMatch`](Text-keywordmatch),
 the [Python equivalence table](equivalence).
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`TextRankOptions.Equals`](Text-textrankoptions-equals) | Value equality, the stop words as a set. |
+| [`TextRankOptions.GetHashCode`](Text-textrankoptions-gethashcode) | A hash consistent with it. |

@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings) › [Loading vocabularies](Embeddings-persistence)
+
 # NpyBlock
 
 A float block read from a `.npy` file, with the shape it was stored under.
@@ -43,14 +45,21 @@ checked before it sizes anything, which is the rule every loader here follows.
 path allocates an array nothing else holds, and that array is what
 [`EmbeddingIndex.FromOwnedBlock`](Embeddings-embeddingindex-fromownedblock) may adopt instead of
 copying the block again — the transfer
-[decision 0056](0056-a-block-may-be-adopted-and-the-invariant-is-the-callers-to-keep)
+`docs/guides/performance.md`
 puts on the caller. Reading from a `ReadOnlyMemory<byte>` leaves it null, because those values
 are borrowed and there is no array to give; so does a block you construct yourself, which is what
 stops adoption being reached without the method that documents it.
-[Decision 0057](0057-the-npy-read-serves-a-stream-and-a-buffer-differently)
+`docs/guides/performance.md`
 has why the two reads differ.
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`NpyFile`](Embeddings-npyfile), [`NpyFile.Read`](Embeddings-npyfile-read),
 [the persistence index](Embeddings-persistence).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`NpyBlock.Equals`](Embeddings-npyblock-equals) | Value equality over the elements and the shape. |
+| [`NpyBlock.GetHashCode`](Embeddings-npyblock-gethashcode) | A hash consistent with it. |

@@ -1,12 +1,13 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
 
+[Home](Home) › [Gpu](Gpu)
+
 # GPU kernels — `Lodestar.Gpu.Compute`
 
 Four kernels over ILGPU, and the device-resident types they read and write. Everything here is
 **additive**: no package under `src/` depends on this one, so the SIMD and scalar paths the rest
-of Lodestar ships stay the complete answer on every target framework
-([decision 0101](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)).
+of Lodestar ships stay the complete answer on every target framework ([decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)).
 
 Two facts run through the whole namespace, and knowing them saves reading every entry.
 
@@ -32,6 +33,7 @@ Two facts run through the whole namespace, and knowing them saves reading every 
 | [`DeviceDenseBlock`](Gpu-devicedenseblock) | A dense block held **between** two operations, which is what makes a chain. |
 | [`DeviceTextBlock`](Gpu-devicetextblock) | A batch of strings renamed to a dense alphabet and held on the device. |
 | [`DeviceTokenHashes`](Gpu-devicetokenhashes) | One document's token hashes per row, held flat. |
+| [`MinHashScheme`](Gpu-minhashscheme) | Which permutation family a signature is built from. |
 | [`GpuSearchResult`](Gpu-gpusearchresult) | One hit from a device sweep: a row index and its score. |
 
 ## Which device runs, and how to be sure
@@ -45,7 +47,7 @@ So read [`IsHardwareGpu`](Gpu-gpucontext), not the accelerator type, and publish
 [`DeviceName`](Gpu-gpucontext) beside any figure. `Create(preferCpu: true)` forces ILGPU's
 CPU accelerator, which is what proves a kernel **correct** where there is no graphics hardware —
 a different question from whether it is **faster**, which
-[decision 0102](0102-the-gpu-gate-is-measured-on-a-named-machine) answers on a
+`bench/README.md`'s GPU gate answers on a
 named machine.
 
 ## What this namespace does not offer

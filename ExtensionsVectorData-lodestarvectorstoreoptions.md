@@ -1,3 +1,5 @@
+[Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
+
 # LodestarVectorStoreOptions
 
 How a collection builds its keyword half, and the offset reciprocal-rank fusion uses.

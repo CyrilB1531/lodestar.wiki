@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions)
+
 # The shared sparse primitive — `Lodestar.Abstractions`
 
 Text vectorization produces a matrix that is almost entirely zeros: a thousand documents over a
@@ -7,7 +9,7 @@ zero. [`CsrMatrix`](Abstractions-csrmatrix) stores the forty thousand.
 It lives in a package of its own because more than one package needs it and they do not need each
 other. `Lodestar.Text`'s vectorizers produce one; a decomposition consumes one; neither should
 oblige a caller to take the other's distances, stemmers, tokenizers and JSON.
-[Decision 0071](0071-csrmatrix-moves-to-an-abstractions-package) records that
+[Decision 0003](0003-the-package-layout-tiers-boundaries-and-edges) records that
 move and what it cost.
 
 The package is deliberately small and has no dependencies. It holds one class and one enum, no I/O,

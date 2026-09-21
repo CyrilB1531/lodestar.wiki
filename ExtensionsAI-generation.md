@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Extensions.AI is **0.1.0** — read [its documentation](ExtensionsAI-0.1.0-generation).
 
+[Home](Home) › [ExtensionsAI](ExtensionsAI)
+
 # Embedding generation — `Lodestar.Extensions.AI`
 
 One type, [`OnnxEmbeddingGenerator`](ExtensionsAI-onnxembeddinggenerator): it presents the ONNX
@@ -17,7 +19,7 @@ numbers are.
 ## Why every example here is unexecuted
 
 Weights are never committed to this repository. A running example would need a model of tens of
-megabytes, and [`decisions/0003`](0003-provenance-and-licensing) rules that
+megabytes, and [`decisions/0002`](0002-provenance-and-the-allowed-references) rules that
 out; `tools/fetch_*.py` pulls vocabularies against a pinned SHA-256 when they are needed, and
 weights are not among them.
 
@@ -27,9 +29,11 @@ So the fences on these pages **compile** against the packed package and are mark
 
 ## Where this sits
 
-`Lodestar.Extensions.AI` is the second member of the satellite tier, after `Lodestar.Onnx`. It
-exists because a core package carries no external dependency and an external dependency earns its
-own package, named for it — [`decisions/0076`](0076-a-core-package-carries-no-external-dependency).
+`Lodestar.Extensions.AI` belongs to the interop tier, `Lodestar.Extensions.*`, which may take a
+dependency a core package refused because converting to a foreign type is not computing with it —
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges).
+It exists because a core package carries no external dependency —
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges).
 A caller who wants embeddings and not the `Microsoft.Extensions.AI` abstractions takes
 `Lodestar.Onnx` alone and restores nothing extra.
 

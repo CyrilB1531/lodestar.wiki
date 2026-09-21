@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
 
+[Home](Home) › [Embeddings](Embeddings)
+
 # Loading vocabularies — `Lodestar.Embeddings.Persistence`
 
 A tokenizer is only correct if its vocabulary is the model's own. `Lodestar.Embeddings.Persistence`
@@ -46,7 +48,7 @@ exists to prevent.
 
 This is a **different type** from `Lodestar.Text.Persistence.ArtifactLoadOptions`, which bounds a
 saved vectorizer. The two are declared separately rather than shared;
-[decision 0011](0011-persistence-format) has why, and the practical consequence
+[decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning) has why, and the practical consequence
 is that the defaults differ because what they bound differs.
 
 ## Refusing a model is a feature
@@ -58,7 +60,7 @@ Each tokenizer here implements one fixed pipeline, and a `tokenizer.json` descri
 [`LoadUnigram`](Embeddings-tokenizerjsonloader-loadunigram), whose Unigram pipeline does not
 reproduce it. `LoadBpe` reproduces `byte_fallback` instead — Llama-2 and Mistral v0.1 both
 load — and refuses only a vocabulary that declares the flag without carrying the byte alphabet it
-promises; [decision 0063](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too)
+promises; [decision 0007](0007-the-deliberate-divergences)
 has why.
 
 A refusal is the correct outcome: the alternative is embeddings that do not match the model and

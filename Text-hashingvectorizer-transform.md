@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Vectorization](Text-vectorizers)
+
 # HashingVectorizer.Transform
 
 Hash a corpus into the fixed columns.
@@ -17,7 +19,7 @@ public CsrMatrix Transform(IEnumerable<string> documents)
 **Returns** — [`CsrMatrix`](Abstractions-csrmatrix), one row per document and exactly `NumFeatures` columns,
 normalized by [`HashingVectorizerOptions.Norm`](Text-hashingvectorizeroptions).
 
-**Exceptions** — `ArgumentNullException` when `documents` is null.
+**Exceptions** — `ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document.
 
 **Example** — the width is the option, not the corpus.
 

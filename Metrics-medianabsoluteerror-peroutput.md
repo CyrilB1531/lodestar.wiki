@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Regression metrics](Metrics-regression)
+
 # MedianAbsoluteError.PerOutput
 
 One median absolute error per output, unreduced.
@@ -48,12 +50,12 @@ statistic of the data. On multioutput targets, read the array.
 Internally each column is selected rather than fully sorted, which is what keeps this from costing
 an
 `n log n` per output —
-[decision 0025](0025-quickselect-replaces-a-full-sort-for-the-median).
+the selection rule.
 Nothing
 about the answer depends on it.
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `MedianAbsoluteError.Score`, `MeanAbsoluteError.PerOutput`,
-[decision 0025](0025-quickselect-replaces-a-full-sort-for-the-median),
+the selection rule,
 the [Python equivalence table](equivalence).

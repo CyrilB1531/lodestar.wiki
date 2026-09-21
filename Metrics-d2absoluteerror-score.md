@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Regression metrics](Metrics-regression)
+
 # D2AbsoluteError.Score
 
 The fraction of absolute error explained — `sklearn.metrics.d2_absolute_error_score`.

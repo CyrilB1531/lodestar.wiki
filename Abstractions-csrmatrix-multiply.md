@@ -1,3 +1,5 @@
+[Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
+
 # CsrMatrix.Multiply
 
 The matrix times a dense vector, or times a dense block, in one pass over the stored cells.

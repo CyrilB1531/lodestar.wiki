@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Keyword search](Text-search)
+
 # Bm25Index
 
 BM25 (Okapi) scored over a document-term matrix of raw counts.

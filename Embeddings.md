@@ -3,14 +3,14 @@
 
 # Embeddings
 
-## Namespaces
-
-- [Lodestar.Embeddings.Persistence](Embeddings-persistence)
-- [Lodestar.Embeddings.Pooling](Embeddings-pooling)
-- [Lodestar.Embeddings.Search](Embeddings-search)
-- [Lodestar.Embeddings.Tokenization](Embeddings-tokenization)
-
-## Guides
+## Start here
 
 - [Semantic search with embeddings](Embeddings-embeddings)
+
+## Namespaces
+
+- [Loading vocabularies — `Lodestar.Embeddings.Persistence`](Embeddings-persistence) — A tokenizer is only correct if its vocabulary is the model's own.
+- [Pooling — `Lodestar.Embeddings.Pooling`](Embeddings-pooling) — A transformer returns one vector **per token**.
+- [Vector search — `Lodestar.Embeddings.Search`](Embeddings-search) — Embedding a corpus is the expensive half and it happens once.
+- [Tokenization — `Lodestar.Embeddings.Tokenization`](Embeddings-tokenization) — A transformer does not read text; it reads token ids.
 

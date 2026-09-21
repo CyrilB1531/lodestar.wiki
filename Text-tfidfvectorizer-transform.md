@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Vectorization](Text-vectorizers)
+
 # TfidfVectorizer.Transform
 
 Weight a corpus against the vocabulary and frequencies already learned.
@@ -18,7 +20,7 @@ dropped.
 **Returns** — [`CsrMatrix`](Abstractions-csrmatrix), as wide as the fit, weighted and normalized.
 
 **Exceptions** — `InvalidOperationException` when nothing has been fitted yet.
-`ArgumentNullException` when `documents` is null.
+`ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document.
 
 **Example** — the fit's width, whatever this corpus holds.
 

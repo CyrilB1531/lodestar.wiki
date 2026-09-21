@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Classification metrics](Metrics-classification)
+
 # ConfusionMatrix.ToArray
 
 Copies the cells into a rectangular array, raw or scaled.
@@ -43,7 +45,7 @@ and asking for it twice with different modes is legal and cheap. That choice is 
 because
 several metrics read a `ConfusionMatrix` and would be silently wrong if its cells had become
 fractions —
-[decision 0020](0020-normalize-is-a-projection-not-a-parameter) has the
+the projection rule has the
 argument.
 
 Each mode answers a different question. `True` divides each row by its own sum, so the diagonal
@@ -60,5 +62,5 @@ support before reading a normalized row as a recall.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `ConfusionMatrix.Compute`, `Normalization`, `Recall.PerClass`,
-[decision 0020](0020-normalize-is-a-projection-not-a-parameter),
+the projection rule,
 the [Python equivalence table](equivalence).

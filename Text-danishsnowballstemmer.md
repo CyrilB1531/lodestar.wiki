@@ -1,6 +1,8 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
 
+[Home](Home) › [Text](Text) › [Stemming](Text-stemming)
+
 # DanishSnowballStemmer
 
 Danish stemming by the Snowball algorithm.
@@ -47,7 +49,7 @@ a `u`, which is not one of the twenty letters the algorithm accepts before a bar
 
 The published description gives R1 a second definition for words containing an apostrophe, which
 `nltk` does not implement and neither does this — see
-[decision 0087](0087-danish-follows-nltk-on-the-apostrophe).
+[decision 0006](0006-the-stemmers-references).
 
 Reference behaviour is `nltk.stem.snowball.SnowballStemmer("danish")`, matched over 240 words.
 

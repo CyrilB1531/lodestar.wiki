@@ -1,12 +1,14 @@
 > **Development build.** This page describes `main`, not a released package.
 > The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
 
+[Home](Home) › [Metrics](Metrics) › [Ranking metrics](Metrics-ranking)
+
 # ReciprocalRank
 
 **The one member of this package not verified against a reference.** Every other number here replays
-a corpus frozen from Python; measured on scikit-learn 1.9.0, `dir(sklearn.metrics)` carries nothing
+a corpus frozen from Python; measured on scikit-learn 1.9.1, `dir(sklearn.metrics)` carries nothing
 matching `reciprocal`, so there is nothing to freeze. It ships under
-[decision 0036](0036-a-member-may-ship-without-an-oracle-if-it-says-so), which
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from), which
 also says what would retire that exception — a reference implementation worth capturing — and its
 definition is pinned by tests instead of by a corpus.
 
