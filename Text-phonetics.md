@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Phonetic encoding — `Lodestar.Text.Phonetics`
 
 `Smith` and `Smyth` are the same name. So are `Robert` and `Rupert`, to an ear if not to a
@@ -41,7 +38,7 @@ countable rather than a matter of reputation:
 
 [`Metaphone`](Text-metaphone) sits between them and is measured on its own corpus of 123
 real words — 117 distinct codes, 1 to 6 characters — for the reason
-[decision 0007](0007-metaphone-scope) gives.
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) gives.
 
 **That column is the whole trade-off.** Soundex merges aggressively, so it finds spellings you did
 not think of and also returns names that have nothing to do with the query. NYSIIS barely merges
@@ -80,7 +77,7 @@ is usually the one that matters.
   [its own page](Text-matchratingapproach) for why. The empty string always encodes to
   the empty string.
 - **A `null` word is refused**, the same rule the [stemmers next door](Text-stemming) apply —
-  [decision 0042](0042-phonetic-encoders-refuse-a-null-word).
+  the null-word refusal.
   [`Soundex.Encode`](Text-soundex-encode) shows it.
 - **Each is a static class with no state**, so all four are safe to call from any number of
   threads at once.
@@ -101,5 +98,5 @@ is usually the one that matters.
 - [Python → C# equivalence](equivalence) — the `jellyfish` call each of these replaces.
 - [`Fuzz.Ratio`](Fuzzy-fuzz-ratio) — the other way to decide two names match, on
   spelling rather than sound.
-- [`decisions/0007`](0007-metaphone-scope) — why Metaphone is pinned on real
+- [`decisions/0005`](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) — why Metaphone is pinned on real
   words only.

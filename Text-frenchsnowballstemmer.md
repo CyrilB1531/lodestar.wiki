@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # FrenchSnowballStemmer
 
 French stemming by the Snowball algorithm.
@@ -33,7 +30,11 @@ the word.
 Input is normalised to NFC before the rules see it, so `é` written as a combining accent behaves
 like `é` written as one character.
 
-Reference behaviour is `nltk.stem.snowball.SnowballStemmer("french")`, matched over 152 words.
+Reference behaviour is `snowballstemmer.stemmer("french")` 3.1.1, the Snowball project's own
+implementation, matched over the 571-word corpus and over all 346,244 words of a French dictionary.
+`nltk`'s `SnowballStemmer("french")` implements an older reading and gives another stem for 278 of
+those words: `indicatrice` is `ind` there and `indiqu` here, `bijoux` stays `bijoux`, and `l'avion`
+keeps its elision ([decision 0006](0006-the-stemmers-references)).
 
 **Applies to** — net10.0, netstandard2.0.
 

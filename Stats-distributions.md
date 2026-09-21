@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
-
 # Distributions
 
 The tail probabilities and the quantile a caller holding its own statistic needs.
@@ -33,13 +30,13 @@ double large = Distributions.NormalQuantile(0.975);              // => 1.959963�
 
 **Remarks** — these are the members a second package has asked for, and no more: four for
 `Lodestar.Stats.Regression` under
-[`decisions/0095`](0095-the-stats-numerical-layer-publishes-four-members-and-no-more),
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges),
 the chi-squared tail for a log-rank test under
-[`decisions/0097`](0097-the-chi-squared-tail-joins-the-published-four), and the
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges), and the
 normal quantile for that curve's confidence bounds under
-[`decisions/0098`](0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes). The
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges). The
 machinery underneath — log-gamma, the incomplete beta and gamma, the normal tail — stays internal;
-[`decisions/0081`](0081-the-stats-numerical-layer-stays-internal) says why,
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges) says why,
 and the [index page](Stats-tails) says what publishing them cost.
 
 **Applies to** — net10.0, netstandard2.0.

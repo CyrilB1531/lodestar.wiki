@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
-
 # LogRank
 
 The two-sample log-rank test.
@@ -41,7 +38,7 @@ come out at the reference's number.
 
 **Its p-value is the published chi-squared tail**, not a second one:
 [`Distributions.ChiSquaredSf`](Stats-distributions-chisquaredsf) on one degree of
-freedom. [Decision 0097](0097-the-chi-squared-tail-joins-the-published-four)
+freedom. [Decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
 published that member for this call rather than let a second far-tail approximation into the tree,
 and a test asserts the two routes agree.
 

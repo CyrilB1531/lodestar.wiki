@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
-
 # Tokenization — `Lodestar.Embeddings`
 
 A transformer does not read text; it reads token ids. This namespace turns one into the other,
@@ -49,9 +46,8 @@ lineage does: [`TokenizerJsonLoader.LoadBpe`](Embeddings-tokenizerjsonloader-loa
 an uncovered symbol into the `<0xXX>` byte pieces the flag promises, which is what lets Llama-2 and
 Mistral v0.1 — the SentencePiece-BPE lineage tracked at
 [#175](https://github.com/CyrilB1531/lodestar/issues/175) and scoped by
-[decision 0017 §3](0017-bpe-parity-scope) — load at all, and refuses only a
-vocabulary that declares the flag without carrying all 256 pieces
-([decision 0063](0063-byte-fallback-requires-the-whole-alphabet-and-its-decoder-is-read-strictly-too)).
+[decision 0005 §3](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) — load at all, and refuses only a
+vocabulary that declares the flag without carrying all 256 pieces ([decision 0007](0007-the-deliberate-divergences)).
 
 The same routing, as a table:
 

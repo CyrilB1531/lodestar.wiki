@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # RootMeanSquaredLogError.Score
 
 The square root of the mean squared log error, taken per output before the outputs are reduced.
@@ -59,5 +56,5 @@ one.
 
 **See also** — `RootMeanSquaredLogError.PerOutput`, `MeanSquaredLogError.Score`,
 `MeanAbsolutePercentageError.Score`,
-[decision 0028](0028-log1p-is-kahans-identity-not-math-log-1-plus-x),
+Kahan's identity,
 the [Python equivalence table](equivalence).

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # RomanianSnowballStemmer
 
 Romanian stemming by the Snowball algorithm.
@@ -41,7 +38,7 @@ cedilla forms — `ş` U+015F and `ţ` U+0163 — in every suffix table, and Rom
 written with the comma-below `ș` U+0219 and `ț` U+021B since 1993. A word typed the modern way
 matches only the endings that contain neither letter, so `informaţie` stems to `inform` while
 `informație` stems to `informaț`. Nothing is folded, deliberately —
-[decision 0092](0092-romanian-keeps-the-cedilla-alphabet-the-description-writes)
+[decision 0006](0006-the-stemmers-references)
 has why, and what a caller does about it.
 
 **`i` and `u` between two vowels are marked before the regions are measured**, so they count as

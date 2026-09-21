@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
-
 # GPU kernels
 
 `Lodestar.Gpu` puts four operations on an accelerator through
@@ -126,8 +123,8 @@ approximate structure would spend its parallelism on branching.
 
 It also targets `net10.0` and `netstandard2.1` and **not** `netstandard2.0`, because ILGPU
 publishes no such asset
-([decisions 0101](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)
-and [0103](0103-lodestar-gpu-ships-netstandard2-1-beside-net10)). A .NET Framework
+([decisions 0003](0003-the-package-layout-tiers-boundaries-and-edges)
+and [0003](0003-the-package-layout-tiers-boundaries-and-edges)). A .NET Framework
 caller reaches the SIMD paths, which lose nothing by this package existing.
 
 **See also** — [the reference pages](Gpu-compute),

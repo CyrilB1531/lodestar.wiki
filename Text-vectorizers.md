@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Vectorization — `Lodestar.Text`
 
 You have a corpus of documents and you need numbers. `Lodestar.Text.Vectorization`
@@ -69,7 +66,7 @@ is what this layout exists to avoid.
 **The type ships in `Lodestar.Abstractions`, not here.** More than one package needs a
 sparse matrix and they do not need each other, so it moved out in `Lodestar.Text` 0.5.0
 — consuming code adds `using Lodestar.Abstractions;`, and
-[decision 0071](0071-csrmatrix-moves-to-an-abstractions-package) says
+[decision 0003](0003-the-package-layout-tiers-boundaries-and-edges) says
 why. Its own [reference page](Abstractions-sparse) documents the matrix and both of
 its products.
 

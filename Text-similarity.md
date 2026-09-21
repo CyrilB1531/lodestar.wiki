@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Set similarity — `Lodestar.Text.Similarity`
 
 How much do two pieces of text have **in common**, when where it appears does not matter? Every
@@ -17,7 +14,7 @@ Two conventions run through the whole namespace, and knowing them saves reading 
   `TextElement.Utf16Unit`, is .NET's own unit and agrees with Python for every character in the
   Basic Multilingual Plane; outside it — emoji, rare ideographs — one character is two UTF-16 units
   and the two disagree on purpose. Pass `TextElement.CodePoint` for Python's answer. The reasoning
-  is in [decision 0002](0002-unicode-comparison-unit).
+  is in [decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning).
 
 Comparing text **position by position** — how many edits turn one string into the other, whether
 two names are spelled alike — is a different question, answered by
@@ -81,6 +78,7 @@ sketch that fits in a few hundred bytes and a lookup that never sees most pairs.
 | --- | --- |
 | [`MinHash`](Text-minhash) | Jaccard over a **set**, estimated from one minimum per permutation. |
 | [`MinHashPermutations`](Text-minhashpermutations) | The coefficients a signature is built from, supplied rather than seeded. |
+| [`MinHashScheme`](Text-minhashscheme) | Which permutation family a signature is built from: the reference's original, or the one it now defaults to. |
 | [`SimHash`](Text-simhash) | Cosine over a **weighted bag**, as one 64-bit fingerprint. |
 | [`LshBanding`](Text-lshbanding) | How a signature is cut into bands, and the solve that picks the cut. |
 | [`LshIndex`](Text-lshindex) | Candidates sharing a band, so a query never scans the corpus. |

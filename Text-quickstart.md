@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Quickstart
 
 Compare two strings in a few lines.
@@ -56,7 +53,7 @@ Levenshtein.Distance("a\U0001F600", "a", TextElement.CodePoint); // 1 (like Pyth
 ```
 
 This is Unicode pitfall #1 when porting from Python; it's documented in detail in
-[`../decisions/0002-unicode-comparison-unit.md`](0002-unicode-comparison-unit).
+[`../decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md`](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning).
 
 ## Next
 

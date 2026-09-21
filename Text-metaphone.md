@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Metaphone
 
 Metaphone (Lawrence Philips, 1990): English spelling reduced to the sounds it stands for.
@@ -30,7 +27,7 @@ The code is variable length, and on the 123 real words it is pinned to it runs f
 characters.
 
 Reference behaviour is `jellyfish.metaphone` **on real words**.
-[Decision 0007](0007-metaphone-scope) records why the corpus is real words
+[Decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) records why the corpus is real words
 rather than the shared random one: on degenerate letter sequences, jellyfish exhibits quirks of
 its C implementation that are not worth reproducing, so this implementation does not claim parity
 there.

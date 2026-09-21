@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # PrecisionRecallCurve
 
 The precision-recall curve as plot data. Where [`RocCurve`](Metrics-roccurve) barely moves when a few
@@ -15,7 +12,7 @@ nothing positive at all.
 
 Padding the array to match would invent a threshold for that point, and a caller plotting thresholds
 against precision would silently plot one pair too many. The asymmetry is the reference's, and
-[decision 0040](0040-a-curve-is-a-sealed-class-per-curve) keeps it.
+the curve-shape rule keeps it.
 
 ## The area under it is not the average precision
 

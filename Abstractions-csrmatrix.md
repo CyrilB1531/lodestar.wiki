@@ -46,8 +46,16 @@ another library, writing a file format, or checking what a vectorizer produced. 
 matrix's **own** `double[]` and `int[]`, handed out without copying, so writing to one changes the
 matrix. Treat them as read-only unless that is precisely what you mean.
 
-Within a row, `ColumnIndices` is ascending. That is what makes a row comparable to another row in
-one pass, and it is what `Multiply` relies on.
+Within a row, `ColumnIndices` is ascending in every matrix this repository builds, but the constructor
+does not require it ([decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
+left that invariant to a decision of its own). A column stored twice in one row counts as the sum of
+its entries in [`CsrMatrix.ToDense`](Abstractions-csrmatrix-todense), [`CsrMatrix.Multiply`](Abstractions-csrmatrix-multiply) and
+[`CsrMatrix.TransposeMultiply`](Abstractions-csrmatrix-transposemultiply), which is how `scipy.sparse.csr_matrix` reads it. `Lodestar.Preprocessing`'s three sparse fits sum them too,
+since `sklearn.utils.sparsefuncs` reduces through scipy.
+[`CsrMatrix.RowL1Norm`](Abstractions-csrmatrix-rowl1norm), [`CsrMatrix.RowL2Norm`](Abstractions-csrmatrix-rowl2norm) and
+[`CsrMatrix.NormalizeRows`](Abstractions-csrmatrix-normalizerows) do not: they treat each stored entry on its own, as
+`sklearn.preprocessing.normalize` does, so a row storing `1` and `2` in one column has an L2 norm of `√5`, not `3`,
+where `scipy.sparse.linalg.norm` would sum them first.
 
 **Applies to** — net10.0, netstandard2.0.
 

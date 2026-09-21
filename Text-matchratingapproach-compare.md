@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # MatchRatingApproach.Compare
 
 Whether two names' codices rate as a match.
@@ -51,7 +48,7 @@ comparison returns `null` before the table is even consulted.
 
 That table, and the length it is keyed by, were measured directly against `jellyfish` 1.2.1 by
 bisection rather than assumed from a textbook — see
-[decision 0080](0080-match-rating-approach-comparison-uses-character-length-not-byte-length)
+[decision 0007](0007-the-deliberate-divergences)
 for why the length is counted in **characters**, where jellyfish counts UTF-8 bytes for a handful
 of non-Latin inputs, and the two cases that changes.
 

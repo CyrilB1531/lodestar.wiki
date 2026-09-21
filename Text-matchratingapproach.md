@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # MatchRatingApproach
 
 The Match Rating Approach (Western Airlines, 1977) — a codex like the other three, plus the rule
@@ -34,7 +31,7 @@ sounds like, and refusing says so rather than guessing.
 
 Reference behaviour is `jellyfish.match_rating_codex` and `jellyfish.match_rating_comparison`,
 matched over 420 words and 212 pairs — except where codex length is measured in UTF-8 bytes rather
-than characters, which [decision 0080](0080-match-rating-approach-comparison-uses-character-length-not-byte-length)
+than characters, which [decision 0007](0007-the-deliberate-divergences)
 does not reproduce.
 
 **Applies to** — net10.0, netstandard2.0.

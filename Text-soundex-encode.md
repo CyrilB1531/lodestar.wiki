@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Soundex.Encode
 
 The 4-character Soundex code of one word.
@@ -36,7 +33,7 @@ string padded = Soundex.Encode("Lee");  // => L000
 code is still four characters wide, because a fixed width is what lets Soundex be an index key.
 
 A `null` word is refused, the same rule the stemmers in
-[`Lodestar.Text.Stemming`](Text-stemming) apply — [decision 0042](0042-phonetic-encoders-refuse-a-null-word)
+[`Lodestar.Text.Stemming`](Text-stemming) apply — the null-word refusal
 records why the two used to disagree and why refusing won.
 
 The two overloads are the same algorithm; the span one exists so a word already sliced out of a

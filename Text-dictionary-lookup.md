@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Indexing strings for fast lookup — `Lodestar.Text.Indexing`
 
 [`Process.Extract`](Fuzzy-process-extract) is linear: every call scores the query against every choice, in full. That is

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
-
 # NmfOptions
 
 What [`Nmf.Fit`](Decomposition-nmf-fit) is allowed to vary. Every property has an initialiser, so
@@ -23,7 +20,7 @@ scikit-learn's own defaults rather than the ones
 [`TruncatedSvdOptions`](Decomposition-truncatedsvdoptions) exposes, and ten oversamples is one of them — so
 the block an initialisation wants is wider than the rank by exactly that, and an Ω of any other
 length is refused rather than silently reshaped. See
-[ADR 0072](0072-omega-is-an-input-not-a-seed) for why Ω is an input at all.
+[ADR 0004](0004-what-is-written-here-and-what-is-delegated) for why Ω is an input at all.
 
 **`Tolerance = 0` is a feature, not a way to disable a safety net.** With the stop off,
 `MaxIterations` stops being a cap and becomes the number of updates that will run, which is what

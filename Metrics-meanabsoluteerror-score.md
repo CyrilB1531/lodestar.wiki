@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # MeanAbsoluteError.Score
 
 The mean of the absolute residuals.
@@ -54,7 +51,7 @@ on squared error and then reported with this one; that mismatch is normal and no
 the
 accumulation is Neumaier-compensated, so the answer is at least as accurate as numpy's pairwise
 reduction rather than merely close to it —
-[decision 0033](0033-compensated-sum-is-neumaiers-variant).
+Neumaier's compensated sum.
 
 The trap is comparing it across targets. `0.5` is excellent on a target that ranges over thousands
 and hopeless on one that ranges over one; it carries units, so it cannot rank two different

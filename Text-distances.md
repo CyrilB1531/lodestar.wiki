@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
-
 # Distances — `Lodestar.Text.Distances`
 
 How different are two pieces of text? Every type on this page answers that, and they disagree on
@@ -23,7 +20,7 @@ Two conventions run through the whole namespace, and knowing them saves reading 
   `TextElement.Utf16Unit`, is .NET's own unit and gives the same answer as Python for every
   character in the Basic Multilingual Plane. Outside it — emoji, rare ideographs — one character is
   two UTF-16 units, and the two disagree on purpose; pass `TextElement.CodePoint` for Python's
-  answer. The reasoning is in [decision 0002](0002-unicode-comparison-unit).
+  answer. The reasoning is in [decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning).
 
 Comparing two **bags** of words or characters, where position does not matter at all, is a
 different question. It is answered by the [`Lodestar.Text.Similarity`](Text-similarity) namespace —

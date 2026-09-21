@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Decomposition is **0.2.0** — read [its documentation](Decomposition-0.2.0-decomposition).
-
 # NmfInitialization
 
 Where a non-negative matrix factorization starts from, and — because multiplicative updates are
@@ -31,7 +28,7 @@ compression rather than a description, and the zeros are an accident of the corp
 
 scikit-learn offers a third member, `nndsvdar`, which fills the zeros with small draws from
 numpy's own normal stream instead of the mean. This package does not, because it does not
-reproduce `RandomState` — see [ADR 0072](0072-omega-is-an-input-not-a-seed)
+reproduce `RandomState` — see [ADR 0004](0004-what-is-written-here-and-what-is-delegated)
 for the rule Ω follows and why a seed is not portable across the two ecosystems. An
 initialisation that could not be compared entry by entry against the reference is one no oracle
 can pin, and this package ships nothing it cannot check.

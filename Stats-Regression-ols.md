@@ -1,8 +1,10 @@
 # Ordinary least squares — `Lodestar.Stats.Regression`
 
-One entry point, [`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit): it fits a linear
+Two entry points. [`OrdinaryLeastSquares.Fit`](Stats-Regression-ordinaryleastsquares-fit) fits a linear
 model and returns what a `statsmodels` summary table holds — the estimates, and how sure it is of
-each of them.
+each of them. [`OrdinaryLeastSquares.Estimate`](Stats-Regression-ordinaryleastsquares-estimate) fits the same
+model and stops at the coefficients, their standard errors and the residual sum of squares, for a
+caller fitting many.
 
 **Spans in, one summary out.** A design is row-major, `featureCount` values per row, with no
 constant column of your own: `WithIntercept` adds it. That is the shape
@@ -25,7 +27,7 @@ adjusted R-squared, no overall F and no VIF anywhere in the assembly.
 `Accord.Statistics` 3.8.0 did have the whole table, and its repository is archived: last release
 2017-10-19, last push 2020-11-18, LGPL-2.1. So the gap is not an unexplored one. It is a
 maintained, permissively licensed, framework-free OLS table.
-[`decisions/0096`](0096-ordinary-least-squares-earns-its-own-package) has the
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges) has the
 reading and what it decided.
 
 ## Types
@@ -34,10 +36,13 @@ reading and what it decided.
 | --- | --- |
 | [`OrdinaryLeastSquares`](Stats-Regression-ordinaryleastsquares) | Fits the model and builds the table. |
 | [`OlsSummary`](Stats-Regression-olssummary) | The fitted model, its errors, its p-values and its diagnostics. |
+| [`OlsEstimate`](Stats-Regression-olsestimate) | The coefficients, their standard errors and t statistics, and the residual sum of squares. |
 | [`OlsOptions`](Stats-Regression-olsoptions) | Whether to fit an intercept, and at what confidence. |
+| [`CovarianceType`](Stats-Regression-covariancetype) | How the covariance of the estimates is estimated. |
 
 ## See also
 
 - [Regression inference](Stats-Regression-regression-inference) — reading the table.
+- [Weighted least squares](Stats-Regression-wls) — the same table, one weight per row.
 - [statsmodels → .NET](statsmodels) — what is delegated and what is not.
 - [Python → C# equivalence](equivalence).

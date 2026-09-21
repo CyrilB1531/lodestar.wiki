@@ -12,7 +12,19 @@ estimators that work on a sparse matrix.
 | `CountVectorizer` / `TfidfVectorizer` **to the character** | **`Lodestar.Text`** |
 | `classification_report`, `roc_auc_score`, the averaging modes | **`Lodestar.Metrics`** |
 | `TruncatedSVD`, `NMF(solver="mu")` on a sparse matrix | **`Lodestar.Decomposition`** |
-| `StandardScaler` on arrays rather than on an `IDataView` | **`Lodestar.Preprocessing`** |
+| `PCA` on a dense matrix | **ML.NET** `ProjectToPrincipalComponents` on any target, or [NumFlat](https://www.nuget.org/packages/NumFlat) `PrincipalComponentAnalysis` on `net8.0`+, or [Meta.Numerics](https://www.nuget.org/packages/Meta.Numerics) `PrincipalComponentAnalysis` (MS-PL, `netstandard2.0`). Not `Lodestar.Decomposition`: centring densifies a `CsrMatrix`, so PCA is refused for sparse input by name ([decision 0004](0004-what-is-written-here-and-what-is-delegated)) |
+| `PCA().explained_variance_ratio_` | `Lodestar.Decomposition` [`PrincipalComponentVariance.Compute`](Decomposition-principalcomponentvariance-compute) on any target, at scikit-learn parity — ML.NET's fourteen public PCA members carry no eigenvalue, and NumFlat's `EigenValues` ships `net8.0` only ([decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)). Meta.Numerics' `PrincipalComponentAnalysis` reports it on `netstandard2.0` too, 37× to 809× slower and refusing a matrix wider than tall ([performance](performance#metanumerics-against-lodestarstats-and-principalcomponentvariance-issue-756)) |
+| `StandardScaler` on arrays rather than on an `IDataView` | **`Lodestar.Preprocessing`**, with the whole scaler surface: [`StandardScaler`](Preprocessing-standardscaler), `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`, fitted whole, [over batches](Preprocessing-standardscaler-partialfit) or over a `CsrMatrix` where the reference accepts one |
+| `KFold`, `StratifiedKFold`, `train_test_split` | **native** — [`Splitters`](Preprocessing-splitters) in `Lodestar.Preprocessing`, at scikit-learn's unshuffled folds exactly, with the permutation as an argument rather than a seed. ML.NET `TrainTestSplit`/`CrossValidationSplit` group by key and never stratify ([dotnet/machinelearning#4396](https://github.com/dotnet/machinelearning/issues/4396), open since 2019); [SharpLearning.CrossValidation](https://www.nuget.org/packages/SharpLearning.CrossValidation) `StratifiedIndexSampler` stratifies over arrays but always shuffles from a seed; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `MinMaxScaler`, `RobustScaler`, `MaxAbsScaler` on arrays | **native** — [`MinMaxScaler`](Preprocessing-minmaxscaler), [`MaxAbsScaler`](Preprocessing-maxabsscaler) and [`RobustScaler`](Preprocessing-robustscaler) in `Lodestar.Preprocessing`, spans in and arrays out, at scikit-learn parity including the `range < 10·eps` floor and `numpy.percentile`'s linear interpolation. Inside a pipeline, **ML.NET** `NormalizeMinMax`, `NormalizeRobustScaling`; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `OneHotEncoder`, `OrdinalEncoder`, `SimpleImputer` on arrays | **native** — [`Encoders`](Preprocessing-encoders) and [`SimpleImputer`](Preprocessing-simpleimputer) in `Lodestar.Preprocessing`, spans in and arrays out, at scikit-learn parity including the code-point category order and the `most_frequent` tie rule. Inside a pipeline, **ML.NET** `OneHotEncoding`, `MapValueToKey`, `ReplaceMissingValues`; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `imblearn` SMOTE and resampling | ⚠️ **gap, not scheduled** — nothing maintained in .NET, and no reproducible reference to hold one to; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `KMeans(algorithm="lloyd")` on arrays | **`Lodestar.Cluster`** [`KMeans.Fit`](Cluster-kmeans-fit) on any target — ahead of NumFlat and Meta.Numerics on the same data ([performance](performance#k-means-against-numflat-and-metanumerics-issue-681)) |
+| `DBSCAN` | **`Lodestar.Cluster`** [`Dbscan.Fit`](Cluster-dbscan-fit) on any target — n-dimensional where [Dbscan](https://www.nuget.org/packages/Dbscan) is planar, and ahead of [NumFlat](https://www.nuget.org/packages/NumFlat) on the same data ([performance](performance#dbscan-against-numflat-and-dbscan-issue-759)); [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `AgglomerativeClustering` | **`Lodestar.Cluster`** [`AgglomerativeClustering.Fit`](Cluster-agglomerativeclustering-fit) on any target, ties included. [Aglomera](https://www.nuget.org/packages/Aglomera) (MIT, `netstandard1.3`, last released 2020) agrees only where no two merge heights tie, and reports Ward on another scale ([performance](performance#agglomerative-clustering-against-aglomera-issue-760)); [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `HDBSCAN` | [HdbscanSharp](https://www.nuget.org/packages/HdbscanSharp) (MIT, `netstandard2.0`) — not compared with scikit-learn here; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `GaussianMixture`, k-medoids | [NumFlat](https://www.nuget.org/packages/NumFlat) `GaussianMixtureModel`, `KMedoids<T>` on `net8.0`+. Below it, ⚠️ **gap** for the mixture; k-medoids is `scikit-learn-extra`, not scikit-learn; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
+| `MiniBatchKMeans`, `SpectralClustering` | ⚠️ **gap, not scheduled** — mini-batch draws its batches inside the fit, so no run is reproducible from .NET; spectral needs an eigensolver this repository does not have; [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated) |
 
 ```bash
 dotnet add package Microsoft.ML
@@ -35,15 +47,17 @@ var model = pipeline.Fit(data);
   `FeaturizeText` does not reproduce it. That is exactly the reason for
   `Lodestar.Text`. See [`../equivalence.md`](equivalence).
 - **`min_df` / `max_df`, n-gram bounds**: on the Lodestar side, not ML.NET.
-- **Preprocessing is a coupling gap, not an absence.** ML.NET has
+- **Preprocessing is mostly a coupling gap, not an absence.** ML.NET has
   `NormalizeMeanVariance`, `NormalizeMinMax`, `OneHotEncoding`, `ReplaceMissingValues`,
   `TrainTestSplit` and `CrossValidationSplit` — read on `Microsoft.ML` 5.0.0's exported
   surface, every one of them is reached through an `IDataView` or through a catalog naming
   columns. `NormalizeMeanVariance(TransformsCatalog, string inputColumn, string
   outputColumn, …)` never sees a value. `Lodestar.Preprocessing` answers the entry point,
-  not the capability: a caller holding a `double[]` gets a `double[]` back. Only
-  `StandardScaler` ships in 0.1.0; for the rest, ML.NET remains the answer if you are
-  already inside a pipeline.
+  not the capability: a caller holding a `double[]` gets a `double[]` back. Two exceptions
+  are real: ML.NET cannot **stratify** a split — `samplingKeyColumnName` groups — and nothing
+  in .NET does **SMOTE**. [`decisions/0004`](0004-what-is-written-here-and-what-is-delegated)
+  has the reading and the order the rest is written in; until then, ML.NET remains the answer
+  if you are already inside a pipeline.
 
 ## Metrics: the averaging mode is not a formatting choice
 
@@ -101,7 +115,7 @@ because it returns one value per class rather than a scalar — an enum member
 cannot change its method's return type. And
 `Averaging.Binary` throws on a target with more than two classes instead of
 guessing which class was meant. Both are recorded in
-[`../decisions/0016`](0016-metrics-package-placement).
+[`../decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges).
 
 **Absent classes.** A class with no predictions gives 0/0. sklearn returns 0 and
 emits an `UndefinedMetricWarning`; a warning is easy to miss in a log and has no

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Extensions.MathNet is **0.1.0** — read [its documentation](ExtensionsMathNet-0.1.0-conversion).
-
 # MathNetInterop
 
 Converts between `CsrMatrix` and Math.NET Numerics' sparse matrix.
@@ -43,7 +40,7 @@ appearing twice. Math.NET reaches a cell by searching the row, which assumes the
 [`MathNetInterop.ToSparseMatrix`](ExtensionsMathNet-mathnetinterop-tosparsematrix) sorts each row and adds
 duplicate columns together, after a pass that detects the already-sorted case and copies straight
 through — the case every vectorizer in this repository produces.
-[`decisions/0089`](0089-the-interop-tier-may-take-a-dependency-a-core-package-refused)
+[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges)
 records why it repairs rather than refuses.
 
 **Applies to** — net10.0, netstandard2.0.

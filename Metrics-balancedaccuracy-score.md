@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
-
 # BalancedAccuracy.Score
 
 The mean recall over the classes that have at least one true sample.
@@ -23,7 +20,7 @@ sample its own weight.
 `adjusted: true` the range becomes `[-1/(k-1) … 1]`, so a below-chance model returns a negative
 number.
 
-**Exceptions** — `ArgumentException` when the label spans disagree in length or are empty;
+**Exceptions** — `ArgumentException` when the label spans disagree in length or are empty, or `sampleWeight` holds a non-finite value or is zero throughout;
 `ArgumentNullException` when `cm` is null.
 
 **Example** — ten samples, two of them positive, and a model that predicts the majority class
@@ -63,8 +60,7 @@ scored `0`, which is scikit-learn's behaviour and means the divisor is not alway
 And when only one class survives that filter, `adjusted: true` divides by `1 - 1/1`, so the result
 is `NaN` or `-∞` rather than a number; that is left to IEEE 754 on purpose, and the reasoning is
 in
-[decision
-0029](0029-balanced-accuracy-adjusted-is-left-to-ieee-754-at-the-edge).
+the IEEE-754 edge rule.
 
 The `ConfusionMatrix` overload divides each recall by its own row sum in the `Labels`-sized view,
 where `Recall.Score` divides by scikit-learn's `true_sum` over every observed label. The two agree
@@ -73,6 +69,5 @@ whenever nothing was dropped, and part company on a matrix built with an explici
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `Accuracy.Score`, `Recall.Score`, `CohenKappa.Score`,
-[decision
-0029](0029-balanced-accuracy-adjusted-is-left-to-ieee-754-at-the-edge),
+the IEEE-754 edge rule,
 the [Python equivalence table](equivalence).
