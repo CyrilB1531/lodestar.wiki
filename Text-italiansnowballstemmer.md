@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # ItalianSnowballStemmer
 
 Italian stemming by the Snowball algorithm.
@@ -27,7 +30,7 @@ phonology and what several suffix rules depend on.
 This stemmer carries the one deliberate divergence in the namespace. The published Snowball
 description replaces the suffix `enza`/`enze` with `ente`; `nltk` replaces it with `te`, and this
 implementation follows `nltk`, so `esistenza` stems to `esistt` rather than `esistent`.
-[`decisions/0006`](0006-the-stemmers-references) records why matching
+[`decisions/0008`](0008-italian-enza-nltk-divergence) records why matching
 the library everyone actually compares against won over matching the text.
 
 Reference behaviour is `nltk.stem.snowball.SnowballStemmer("italian")`, matched over 96 words.

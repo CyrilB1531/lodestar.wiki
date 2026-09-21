@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Hamming.Distance
 
 Counts the positions at which the two differ, then adds the difference in their lengths.
@@ -40,7 +43,7 @@ and a length bug will read as a large distance rather than as an error. Against 
 and
 mixed scripts the result also deliberately differs from `jellyfish.hamming_distance`, which
 diverges from the standard definition there; the measurements are in
-[decision 0007](0007-the-deliberate-divergences).
+[decision 0005](0005-hamming-jellyfish-divergence).
 
 **Applies to** — net10.0, netstandard2.0.
 

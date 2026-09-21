@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # MultiClassRocOptions
 
 Everything optional about `RocAuc.MultiClass`, in one `ref struct` so the spans can travel with
@@ -56,7 +59,7 @@ a field.
 than
 automatic on purpose — the result is bit-identical at any setting, and above `1` the inputs are
 copied, so it is a trade a caller should make knowingly.
-`docs/guides/performance.md` has the
+[Decision 0018](0018-multiclass-roc-auc-parallelism-is-opt-in) has the
 argument.
 
 The trap is `Labels`. Leaving it empty means the score columns are matched to the **sorted
@@ -70,7 +73,7 @@ the data.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `RocAuc.MultiClass`, `MultiClassStrategy`, `Averaging`,
-`docs/guides/performance.md`,
+[decision 0018](0018-multiclass-roc-auc-parallelism-is-opt-in),
 the [Python equivalence table](equivalence).
 
 ## Members

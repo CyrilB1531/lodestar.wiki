@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Extensions.AI is **0.1.0** — read [its documentation](ExtensionsAI-0.1.0-generation).
+
 # OnnxEmbeddingGenerator
 
 Presents an `OnnxTextEmbedder` as an `IEmbeddingGenerator<string, Embedding<float>>`.
@@ -14,7 +17,7 @@ generator disposes the session.
 
 **Example** — the shape of a call. It is not executed: see below.
 
-<!-- docs-run: skip - constructing it loads an ONNX model, and model weights are never committed (CONTRIBUTING.md, ADR 0002) -->
+<!-- docs-run: skip - constructing it loads an ONNX model, and model weights are never committed (CONTRIBUTING.md, ADR 0003) -->
 
 ```csharp
 using Lodestar.Embeddings.Persistence;
@@ -33,7 +36,7 @@ var about = generator.GetService(typeof(EmbeddingGeneratorMetadata)) as Embeddin
 
 **Remarks** — **every fence on this page and its members is `docs-run: skip`**, and that is not an
 oversight. A running example would need a model of tens of megabytes, and weights are never
-committed to this repository — [`decisions/0002`](0002-provenance-and-the-allowed-references)
+committed to this repository — [`decisions/0003`](0003-provenance-and-licensing)
 is the rule, and the packaging sample declares the same exclusion for the same reason. The fences
 are still **compiled** against the packed package, so a renamed member still fails CI.
 

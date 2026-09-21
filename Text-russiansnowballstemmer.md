@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # RussianSnowballStemmer
 
 Russian stemming by the Snowball algorithm.
@@ -37,7 +40,7 @@ every one of them is a single UTF-16 unit, so there is no code-point mode to cho
 
 **One ending does not agree with the published description**, deliberately. `рискующая` stems to
 `рискующ` and not to `риск`, because `nltk`'s table misspells that one pair of 234 and parity with
-`nltk` is the contract — see [decision 0006](0006-the-stemmers-references),
+`nltk` is the contract — see [decision 0086](0086-russian-follows-nltks-table-and-the-descriptions-alphabet),
 which also names the one place this stemmer does *not* follow `nltk`.
 
 Reference behaviour is `nltk.stem.snowball.SnowballStemmer("russian")`, matched over 291 words.

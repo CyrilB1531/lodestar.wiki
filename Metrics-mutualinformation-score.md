@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # MutualInformation.Score
 
 The information two labellings share, in nats.
@@ -44,10 +47,10 @@ clusterings of different sizes fairly. Reach for
 [`AdjustedMutualInformation.Score`](Metrics-adjustedmutualinformation-score) across datasets instead.
 
 **One divergence from scikit-learn, deliberate.** `mutual_info_score([], [])` raises
-`ValueError` in scikit-learn 1.9.1 — a `log(0)` inside an unguarded logarithm, not a documented
+`ValueError` in scikit-learn 1.9.0 — a `log(0)` inside an unguarded logarithm, not a documented
 refusal. This method returns `0` there instead, matching every sibling clustering metric, which
 all treat an empty input as a case rather than an error.
-[Decision 0007](0007-the-deliberate-divergences) has
+[Decision 0039](0039-mutual-information-returns-zero-on-an-empty-input) has
 the measurement and the reasoning. A single sample also returns `0` — unlike the six agreement
 metrics this family started with, which score `1` there, because a single sample carries no
 information to share rather than no disagreement to find.

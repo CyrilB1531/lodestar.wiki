@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # DoubleMetaphoneCode
 
 A word's two Double Metaphone codes.
@@ -25,7 +28,7 @@ string alternate = wright.Secondary;  // =>
 **Remarks** — `Secondary` is empty when the word has one reading, which is most words. The
 reference repeats the primary there; empty is the convention `jellyfish`, `metaphone` and
 `phonetics` share, and
-[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
+[decision 0075](0075-double-metaphone-takes-doublemetaphone-as-its-oracle)
 takes it for this API so that "has an alternate" is a property a caller can test rather than a
 comparison it has to make.
 

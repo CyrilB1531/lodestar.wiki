@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.7.0** — read [its documentation](Embeddings-0.7.0-embeddings).
+
 # NpyFile.Read
 
 Reads a `.npy` file into a block and the shape it was stored under.
@@ -65,7 +68,7 @@ and must not change while it is read — what
 [`EmbeddingIndex.Load`](Embeddings-embeddingindex-load) already asks of a caller who hands it an
 artifact it holds. `OwnedArray` is null on a block read this way, because a borrowed block has no
 array to hand over, which is what keeps adoption out of reach from here.
-`docs/guides/performance.md`
+[Decision 0057](0057-the-npy-read-serves-a-stream-and-a-buffer-differently)
 has why there are two contracts rather than one.
 
 **The header is never evaluated.** numpy's header is a Python dict literal, and this
@@ -74,7 +77,7 @@ closed set of values.
 
 `descr: '|O'` is refused by name and first. That is numpy's object dtype and its payload is a
 pickle — arbitrary code, the thing
-[decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning) rules out for artifacts. The refusal
+[decision 0011](0011-persistence-format) rules out for artifacts. The refusal
 happens on the header, before the payload is touched.
 
 Refused with what they held, rather than read approximately: `>f4` (big-endian), `<f8` (float64),

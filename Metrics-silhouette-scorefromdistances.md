@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Silhouette.ScoreFromDistances
 
 The mean over every sample, from a distance matrix you already have.
@@ -42,7 +45,7 @@ rounding, not the method.
 
 A name of its own rather than an overload of `Silhouette.Score`, because a distance
 matrix and a block of features are both a span of `double` and the two signatures would collide.
-That is the multioutput rule's ruling
+That is [decision 0021](0021-multioutput-is-a-method-not-an-enum)'s ruling
 applied to an input rather than to a return type.
 
 Nothing checks that the matrix is a metric — symmetric, zero on the diagonal, positive elsewhere.

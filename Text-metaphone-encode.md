@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Metaphone.Encode
 
 The Metaphone code of one word.
@@ -39,7 +42,7 @@ uses for sounds it does not write plainly.
 
 **Parity is claimed on real words only.** The shared 402-word corpus contains random letter
 sequences, and on those jellyfish behaves in ways specific to its C implementation;
-[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) is the reasoning, and the practical
+[decision 0007](0007-metaphone-scope) is the reasoning, and the practical
 form of it is that a code for `xhdzhumzj` is not something this package promises to match.
 
 **Applies to** — net10.0, netstandard2.0.

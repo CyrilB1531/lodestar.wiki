@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # DoubleMetaphone
 
 Double Metaphone (Lawrence Philips, 2000): one word, **two** codes, so a name that is pronounced
@@ -28,8 +31,8 @@ like `XMT`. A single code has to pick one and lose the other match. Double Metap
 and two words are candidates when **any** of their codes agree — which is what puts `Smith` and
 `Schmidt` together above without putting every `S`-word with them.
 
-`Secondary` is empty when a word has only one reading, which is the common case: over the 454-word
-corpus this is pinned to, 107 words carry an alternate and 347 do not. Empty means *no alternate*,
+`Secondary` is empty when a word has only one reading, which is the common case: over the 423-word
+corpus this is pinned to, 102 words carry an alternate and 321 do not. Empty means *no alternate*,
 not *no code* — compare against `Primary` when it is empty.
 
 The output alphabet is `A F H J K L M N P R S T X 0`, where `X` is "sh" and `0` is "th". Codes are
@@ -37,7 +40,7 @@ The output alphabet is `A F H J K L M N P R S T X 0`, where `X` is "sh" and `0` 
 classic four can take them from the front.
 
 Reference behaviour is `doublemetaphone.doublemetaphone` 1.2.
-[Decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
+[Decision 0075](0075-double-metaphone-takes-doublemetaphone-as-its-oracle)
 records why that library rather than `jellyfish` — which exports no Double Metaphone at all — and
 the 401-word comparison that showed the two independent permissive implementations agree on every
 primary, so the choice freezes an algorithm rather than one library's dialect.

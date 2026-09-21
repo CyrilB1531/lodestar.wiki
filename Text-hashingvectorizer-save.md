@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # HashingVectorizer.Save
 
 Write the options out, which is all there is to write.
@@ -37,10 +40,6 @@ being unfitted** — there is no such state.
 Whether it is worth saving at all is a fair question, and the answer is that it keeps the three
 vectorizers interchangeable: code that persists a fitted model works unchanged when the model is
 this one. The file is small.
-
-The write is not bounded the way a load is. A stop-word list past a default of
-[`ArtifactLoadOptions`](Text-artifactloadoptions) — a word over 1024 characters, more
-than a million words — saves, and loads only with that bound raised.
 
 **Applies to** — net10.0, netstandard2.0.
 

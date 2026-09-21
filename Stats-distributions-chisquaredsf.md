@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
+
 # Distributions.ChiSquaredSf
 
 The upper tail of the chi-squared distribution: `P(X > x)`.
@@ -42,7 +45,7 @@ mass lies above.
 
 Routing a statistic through here and through the chi-squared tests above gives the same p-value to
 the last bit, because it is the same function and not a second approximation — which is the
-agreement [decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
+agreement [decision 0081](0081-the-stats-numerical-layer-stays-internal)
 argued a re-derived tail would lose.
 
 **Applies to** — net10.0, netstandard2.0.

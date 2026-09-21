@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
+
 # DeviceSparseMatrix
 
 A CSR matrix held on the accelerator across many products.
@@ -31,7 +34,7 @@ int stored = matrix.NonZeroCount;  // => 2
 **Properties** — `RowCount`, `ColumnCount` and `NonZeroCount`.
 
 **Remarks** — the three CSR arrays are taken as **spans rather than as a `CsrMatrix`**.
-[Decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
+[Decision 0101](0101-lodestar-gpu-is-the-one-package-that-does-not-ship-netstandard2-0)
 forbids an edge from a core package into this one, and an edge the other way would floor this
 package on a published `Lodestar.Abstractions` for the sake of one type. A caller holding a
 `CsrMatrix` passes its `RowPointers`, `ColumnIndices` and `Values` directly.

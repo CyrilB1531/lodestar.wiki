@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Onnx is **0.1.0** — read [its documentation](Onnx-0.1.0-onnx).
+
 # ONNX inference — `Lodestar.Onnx`
 
 One type, [`OnnxTextEmbedder`](Onnx-onnxtextembedder): it runs a sentence-transformer model
@@ -8,7 +11,7 @@ for. A caller who tokenizes, pools or searches without inferring never restores 
 ## Why every example here is unexecuted
 
 Weights are never committed to this repository. A running example would need a model of tens of
-megabytes, and [`decisions/0002`](0002-provenance-and-the-allowed-references) rules that
+megabytes, and [`decisions/0003`](0003-provenance-and-licensing) rules that
 out; `tools/fetch_*.py` pulls vocabularies against a pinned SHA-256 when they are needed, and
 weights are not among them.
 

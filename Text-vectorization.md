@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # From string to vector — bag of words, TF-IDF, hashing
 
 `Lodestar.Text.Vectorization` reproduces `sklearn.feature_extraction.text`: it turns
@@ -53,7 +56,8 @@ well.
 
 English is scikit-learn's 318-word list, for `stop_words="english"` parity. The
 other five come from Snowball, **not** from `nltk.corpus.stopwords`: that corpus
-has no stated licence, so it cannot be redistributed here ([decision 0002](0002-provenance-and-the-allowed-references)). Per-language
+has no stated licence, so it cannot be redistributed here
+([decision 0010](0010-stop-word-list-provenance)). Per-language
 word counts against nltk's are in
 [`docs/equivalence.md`](equivalence#conventions) — but if you need exactly
 what nltk removes, load the corpus yourself and pass it in.
@@ -143,7 +147,7 @@ One part is not meant to be read: the **idf vector is a base64 string** of raw
 IEEE-754 bits, because it is thirty thousand floats nobody inspects by eye and
 writing it as JSON numbers was measurably the most expensive thing in the file.
 The vocabulary, the options and the header stay plain text, which is where
-diffing and review actually happen — [`docs/decisions/0001`](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning)
+diffing and review actually happen — [`docs/decisions/0011`](0011-persistence-format)
 has the measurements.
 
 `Save`/`Load` also accept a `Stream`, and both have async counterparts. A stream
@@ -170,7 +174,7 @@ Anything the file gets wrong — a truncated document, an unknown property, an
 unsupported version, a vocabulary that is not sorted, a limit exceeded — raises
 `InvalidDataException` with a message naming the problem. The reasoning behind
 the format is in
-[decision 0001](0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning).
+[decision 0011](0011-persistence-format).
 
 See the [equivalence table](equivalence) for the exact correspondence with
 each scikit-learn call.

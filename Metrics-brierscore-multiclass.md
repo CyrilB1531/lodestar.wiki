@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # BrierScore.MultiClass
 
 The Brier score over a probability matrix — `sklearn.metrics.brier_score_loss` with 2-D probabilities.
@@ -18,7 +21,7 @@ column contributes: the score is the squared distance from the one-hot truth acr
 so a probability moved between two wrong classes changes it.
 
 **Exceptions** — `ArgumentException` when `yProba` is not `yTrue.Length × classCount`, when a label
-is not a class index below `classCount`, or when a probability falls outside `[0, 1]`. A `sampleWeight` holding `NaN` or an infinity is refused with "Input sample_weight contains NaN." or its infinity counterpart, and one that is zero throughout with "Sample weights must contain at least one non-zero number." — both `ArgumentException` naming `sampleWeight`, as scikit-learn's `_check_sample_weight` refuses them. Weights that merely sum to zero are refused too, with numpy's "Weights sum to zero, can't be normalized."
+is not a class index below `classCount`, or when a probability falls outside `[0, 1]`.
 `ArgumentOutOfRangeException` when `classCount` is below two.
 
 **Example** — four samples over three classes.

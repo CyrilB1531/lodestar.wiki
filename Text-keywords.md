@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # Keyword extraction — `Lodestar.Text.Keywords`
 
 Two ways to pull the words that matter out of a document, and neither reads the document twice to
@@ -21,7 +24,8 @@ flowchart TD
 Both return `IReadOnlyList<KeywordMatch>`, sorted by descending score — the scale is each
 extractor's own and is not comparable between them. Neither downloads a stop-word list or a model:
 `RakeOptions.StopWords` and `TextRankOptions.StopWords` take what you supply and default to
-`StopWords.English`, already in the assembly ([decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)).
+`StopWords.English`, already in the assembly
+([decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)).
 
 ## Types
 

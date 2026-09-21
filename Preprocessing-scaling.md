@@ -1,16 +1,10 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Preprocessing is **0.1.0** — read [its documentation](Preprocessing-0.1.0-scaling).
+
 # Feature scaling — `Lodestar.Preprocessing`
 
-Four scalers, at `sklearn.preprocessing` parity: [`StandardScaler`](Preprocessing-standardscaler)
-centres on the mean and scales to unit variance, [`MinMaxScaler`](Preprocessing-minmaxscaler) maps onto
-a fixed range, [`MaxAbsScaler`](Preprocessing-maxabsscaler) divides by the largest absolute value
-without ever subtracting, and [`RobustScaler`](Preprocessing-robustscaler) centres on the median and
-scales by an interpercentile range.
-
-**Which one, in one line each.** `StandardScaler` is the default for data without outliers;
-`RobustScaler` is the one for data with them, since a mean and a deviation both move with whatever
-is furthest away; `MaxAbsScaler` is the one for data whose zeros are meaningful, because centring
-turns every zero into a non-zero; `MinMaxScaler` is the one for a bounded range a downstream model
-asks for.
+One type, [`StandardScaler`](Preprocessing-standardscaler): it centres each feature on its mean and
+scales it to unit variance, at `sklearn.preprocessing.StandardScaler` parity.
 
 **Spans in, arrays out.** A sample matrix is row-major — `FeatureCount` values per row — which is
 the shape [`Lodestar.Metrics`](Metrics-classification) already uses, so a matrix does not have
@@ -19,7 +13,7 @@ view to construct, and nothing to adopt beyond the call.
 
 ## Why this exists when ML.NET has normalizers
 
-ML.NET has every brick this package grows: `NormalizeMeanVariance`, `NormalizeMinMax`,
+ML.NET has every brick this package will grow: `NormalizeMeanVariance`, `NormalizeMinMax`,
 `OneHotEncoding`, `ReplaceMissingValues`, `TrainTestSplit`, `CrossValidationSplit`. Read on
 `Microsoft.ML` 5.0.0's exported surface, **each one of them is reached through an `IDataView` or
 through a catalog naming columns** — `NormalizeMeanVariance(TransformsCatalog, string inputColumn,
@@ -35,12 +29,6 @@ who holds a `double[]` and wants a `double[]` back should not have to adopt a fr
 | --- | --- |
 | [`StandardScaler`](Preprocessing-standardscaler) | Centres and scales each feature, and reports the statistics it fitted. |
 | [`StandardScalerOptions`](Preprocessing-standardscaleroptions) | Which of the two steps to apply. |
-| [`MinMaxScaler`](Preprocessing-minmaxscaler) | Maps each feature onto a fixed range. |
-| [`MinMaxScalerOptions`](Preprocessing-minmaxscaleroptions) | The range, and whether the transform clips to it. |
-| [`MaxAbsScaler`](Preprocessing-maxabsscaler) | Divides each feature by its largest absolute value. |
-| [`MaxAbsScalerOptions`](Preprocessing-maxabsscaleroptions) | Whether the transform clips to `[−1, 1]`. |
-| [`RobustScaler`](Preprocessing-robustscaler) | Centres on the median, scales by an interpercentile range. |
-| [`RobustScalerOptions`](Preprocessing-robustscaleroptions) | Which steps to apply, and between which percentiles. |
 
 ## See also
 

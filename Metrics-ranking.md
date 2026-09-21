@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Ranking metrics — `Lodestar.Metrics`
 
 You have an ordered list — search results, recommendations, retrieved passages, or the labels a
@@ -40,7 +43,7 @@ flowchart TD
 
 **Two leaves carry a warning the branch cannot.**
 [`ReciprocalRank`](Metrics-reciprocalrank) is the one member of this package with no reference
-to freeze against — [decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)
+to freeze against — [decision 0036](0036-a-member-may-ship-without-an-oracle-if-it-says-so)
 says what would retire that. And [`AveragePrecision`](Metrics-averageprecision) sums the steps
 of the precision-recall curve where `auc(recall, precision)` takes its area, which is a different
 number on the same input, not a rounding of it — the section at the foot of this page has both.

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Cluster is **0.1.0** — read [its documentation](Cluster-0.1.0-kmeans).
+
 # KMeansOptions
 
 Where [`KMeans.Fit`](Cluster-kmeans-fit) starts, and when it stops.
@@ -37,18 +40,9 @@ seed shares nothing. `InitialCentres` is what the oracle corpus passes, and what
 against Python must pass too.
 
 `Tolerance` is multiplied by the mean feature variance before use, so it is scale-free; `0` removes
-the shift test and iterates until the labels settle. A negative, infinite or `NaN` tolerance is
-refused by [`KMeans.Fit`](Cluster-kmeans-fit) with `ArgumentOutOfRangeException`, as scikit-learn refuses
-a `tol` outside `[0, inf)` — a `NaN` would otherwise switch the shift test off without a word.
+the shift test and iterates until the labels settle.
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`KMeans.Fit`](Cluster-kmeans-fit), [`KMeans`](Cluster-kmeans),
-[`decisions/0004`](0004-what-is-written-here-and-what-is-delegated).
-
-## Members
-
-| member | what it does |
-| --- | --- |
-| [`KMeansOptions.Equals`](Cluster-kmeansoptions-equals) | Value equality, the centres element by element. |
-| [`KMeansOptions.GetHashCode`](Cluster-kmeansoptions-gethashcode) | A hash consistent with it. |
+[`decisions/0072`](0072-omega-is-an-input-not-a-seed).

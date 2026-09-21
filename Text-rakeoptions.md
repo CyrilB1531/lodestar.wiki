@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # RakeOptions
 
 What `Rake` is built with.
@@ -36,7 +39,8 @@ stop-word list from the `nltk` corpus at run time and this does not, and `TokenP
 is not rake-nltk's own default tokenizer either — it is what the oracle generator injects into
 rake-nltk's `word_tokenizer` so the two sides can be compared at all. A caller who wants exact
 parity with a specific rake-nltk run supplies that run's own list and tokenizer through `StopWords`
-and `TokenPattern` ([decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from)).
+and `TokenPattern`
+([decision 0077](0077-the-keyword-extractors-take-their-oracles-lists-and-not-their-own)).
 
 `Rake`'s constructor validates two of these fields eagerly: a `MinLength` below `1` or a
 `MaxLength` below `MinLength` throws at construction, before any document is read.
@@ -45,10 +49,3 @@ and `TokenPattern` ([decision 0005](0005-the-proof-standard-and-the-oracle-each-
 
 **See also** — [`Rake`](Text-rake), [`RakeMetric`](Text-rakemetric), [`KeywordMatch`](Text-keywordmatch),
 the [Python equivalence table](equivalence).
-
-## Members
-
-| member | what it does |
-| --- | --- |
-| [`RakeOptions.Equals`](Text-rakeoptions-equals) | Value equality, the stop words as a set. |
-| [`RakeOptions.GetHashCode`](Text-rakeoptions-gethashcode) | A hash consistent with it. |

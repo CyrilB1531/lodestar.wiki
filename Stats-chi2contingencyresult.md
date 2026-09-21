@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.4.0** — read [its documentation](Stats-0.4.0-hypothesis-testing).
+
 # Chi2ContingencyResult
 
 A contingency-table chi-square result.
@@ -35,19 +38,11 @@ independent, each cell `rowTotal * columnTotal / grandTotal`; comparing it again
 cell by cell is what the statistic itself does. It shares `table`'s exact shape rather than a
 flattened form, so `result.ExpectedFrequencies[i][j]` lines up directly with `table[i][j]`.
 
-Being a `record`, equality would otherwise compare `double[][]` by reference; `Equals` and
-`GetHashCode` are written by hand instead, so two results holding the same expected frequencies
-compare equal. the equality rule
-has the rule.
+Being a `record`, and `double[][]` comparing by reference rather than by value, two
+`Chi2ContingencyResult`s are equal only when they share the very same expected-frequencies array
+— a detail that matters for a unit test comparing two results, and not otherwise.
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`ChiSquare.Contingency`](Stats-chisquare-contingency), [`TestResult`](Stats-testresult),
 the [Python equivalence table](equivalence).
-
-## Members
-
-| member | what it does |
-| --- | --- |
-| [`Chi2ContingencyResult.Equals`](Stats-chi2contingencyresult-equals) | Value equality, the table row by row. |
-| [`Chi2ContingencyResult.GetHashCode`](Stats-chi2contingencyresult-gethashcode) | A hash consistent with it. |

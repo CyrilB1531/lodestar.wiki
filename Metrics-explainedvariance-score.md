@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # ExplainedVariance.Score
 
 One number for the whole prediction: the share of the truth's variance the residuals do not carry.
@@ -54,10 +57,12 @@ and is useless. If a reader is going to see one number, `R2` is the safer one.
 Unlike `R2`, this takes no `ZeroDivision`: it has no fewer-than-two-samples case to route, so
 `ExplainedVariance.Score([3.0], [5.0])` is `1.0` where `R2.Score` on the same input is `NaN`. The
 reasoning is in
-the undefined-case rule.
+[decision
+0026](0026-r2-and-explainedvariance-split-their-undefined-cases-differently).
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `ExplainedVariance.PerOutput`, `ExplainedVariance.VarianceWeighted`, `R2.Score`,
-the undefined-case rule,
+[decision
+0026](0026-r2-and-explainedvariance-split-their-undefined-cases-differently),
 the [Python equivalence table](equivalence).

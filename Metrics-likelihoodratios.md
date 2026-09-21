@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # LikelihoodRatios
 
 How much a prediction should move a belief — and, unlike every other classification metric here,
@@ -15,7 +18,7 @@ specificity fixed while adding negatives leaves both ratios where they were and 
 positive prediction is evidence *for* the class, `LR-` below `1` says a negative prediction is
 evidence *against* it. A tuple would have carried no names and no documentation, so this is a sealed
 class with two named properties — the shape
-the curve-shape rule settled for the
+[decision 0040](0040-a-curve-is-a-sealed-class-per-curve) settled for the
 curves, applied to two scalars instead of three arrays.
 
 ## Four ways a ratio has no value, and they do not answer alike

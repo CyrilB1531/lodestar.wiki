@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **0.6.0** — read [its documentation](Text-0.6.0-quickstart).
+
 # RatcliffObershelp.Similarity
 
 Scores two strings as twice the total length of their recursively matched blocks, divided by the
@@ -52,10 +55,10 @@ argument order and keep it, or you will get two different scores for the same pa
 And on inputs longer than 200 elements it deliberately diverges from `difflib`'s default. difflib
 applies an `autojunk` heuristic there, ignoring any element that appears in more than 1% of
 positions; this implementation does not, matching `difflib(autojunk=False)` at every length. The
-reasoning is in [decision 0007](0007-the-deliberate-divergences).
+reasoning is in [decision 0006](0006-ratcliff-autojunk).
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `RatcliffObershelp.Distance`, `Lcs.SubstringLength`, `Indel.NormalizedSimilarity`,
-[decision 0007](0007-the-deliberate-divergences),
+[decision 0006](0006-ratcliff-autojunk),
 the [Python equivalence table](equivalence).

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # R2.Score
 
 One score for the whole prediction: `1` minus the residual variance over the truth's variance.
@@ -64,15 +67,17 @@ says.
   the default — a perfect prediction of that constant scores `1` and any other scores `0`; with
   `false` you get `nan` and `-inf` instead.
 
-the undefined-case rule
+[Decision
+0026](0026-r2-and-explainedvariance-split-their-undefined-cases-differently)
 has the argument for keeping them separate. Both passes are Neumaier-compensated, which is
 load-bearing on an ill-conditioned target: a sequential sum was measured 357 times outside the
 oracle's tolerance —
-Neumaier's compensated sum.
+[decision 0033](0033-compensated-sum-is-neumaiers-variant).
 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — `R2.PerOutput`, `R2.VarianceWeighted`, `ExplainedVariance.Score`,
-the undefined-case rule,
+[decision
+0026](0026-r2-and-explainedvariance-split-their-undefined-cases-differently),
 [the ZeroDivision entry](Metrics-zerodivision),
 the [Python equivalence table](equivalence).

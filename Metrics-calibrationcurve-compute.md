@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # CalibrationCurve.Compute
 
 Draws the reliability curve — `sklearn.calibration.calibration_curve`.
@@ -36,7 +39,8 @@ int points = curve.ProbTrue.Count;   // => 4
 **Remarks** — there is no `sampleWeight`: the reference has none for this curve, where
 [`BrierScore.Score`](Metrics-brierscore-score) and [`LogLoss.Score`](Metrics-logloss-score) both take one.
 `BinStrategy.Quantile` reads its edges from a linear-interpolation percentile rather than from the
-weighted one the medians are pinned to, because the reference does.
+weighted one [decision 0024](0024-weighted-median-averages-within-scikit-learns-epsilon)
+pinned for the medians, because the reference does.
 
 **Applies to** — net10.0, netstandard2.0.
 

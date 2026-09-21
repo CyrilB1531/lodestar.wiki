@@ -1,7 +1,10 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Which metric? — evaluating a model with `Lodestar.Metrics`
 
 `Lodestar.Metrics` reproduces `sklearn.metrics`: 44 types and 58 documented members
-across four families, at parity with scikit-learn 1.9.1 and with no Python at runtime.
+across four families, at parity with scikit-learn 1.9.0 and with no Python at runtime.
 
 The [reference pages](Metrics-classification) answer *what does this function do* — one
 page per member, checked against the assembly. They cannot answer **which one to
@@ -94,7 +97,7 @@ by a `ZeroDivision` argument rather than a warning: return `0`, return `1`, retu
 `NaN` — which is what [`R2.Score`](Metrics-r2-score)
 defaults to — or throw `UndefinedMetricException`. scikit-learn warns and continues;
 this package makes you choose, which is
-the projection rule.
+[decision 0020](0020-normalize-is-a-projection-not-a-parameter).
 
 ## A worked example in each family
 

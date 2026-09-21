@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Metrics is **0.3.0** — read [its documentation](Metrics-0.3.0-metrics).
+
 # Regression metrics — `Lodestar.Metrics`
 
 Your model predicted a number and the truth was a different number. How wrong is that? Every type on
@@ -36,7 +39,7 @@ flowchart TD
 `outputCount` defaults to `1`, which is the ordinary case: one target per sample, one number out.
 There is no two-dimensional overload because a `ReadOnlySpan<T>` cannot carry one, and `PerOutput`
 is a method rather than an enum member because it changes the return type —
-the multioutput rule.
+[decision 0021](0021-multioutput-is-a-method-not-an-enum).
 
 Two refusals every metric here shares, both reproducing the message their Python layer prints. A
 `sampleWeight` that is zero **throughout** is refused — the rule is every weight, not the sum, so

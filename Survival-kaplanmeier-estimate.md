@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
+
 # KaplanMeier.Estimate
 
 The survival function of a right-censored sample.
@@ -37,17 +40,15 @@ smaller risk set, which is the whole mechanism by which a censored subject still
 **The confidence level is a level, not a multiplier.** `0.95` asks for the two-sided 95% interval,
 so the critical value taken is the normal quantile at `0.975`. That quantile is
 [`Distributions.NormalQuantile`](Stats-distributions-normalquantile) rather than a
-Student one at a large degrees of freedom: the substitute's accuracy peaks around `1e-8` and the
+Student one at a large degrees of freedom: the substitute's accuracy peaks around `9e-9` and the
 log-log transform amplifies that into the seventh digit of a bound —
-[decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
-has the measurement, as `docs/guides/performance.md`
-amended it, and this corpus is what caught it.
+[decision 0098](0098-the-normal-quantile-is-the-third-member-decision-0095s-rule-publishes)
+has the measurement, and this corpus is what caught it.
 
 **Greenwood's sum is accumulated, not the variance.** The variance of the estimate is `S²` times
 that sum, but the log-log interval needs the sum alone, so it is what the loop carries. When the
 last subjects all have the event the increment is not finite; the sum becomes infinite, the estimate
-is zero, and both bounds collapse there. Each increment's denominator `n(n - d)` is taken in
-`double`: in `int` it overflows past 46,340 at risk.
+is zero, and both bounds collapse there.
 
 **Applies to** — net10.0, netstandard2.0.
 

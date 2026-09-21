@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Gpu is **0.1.0** — read [its documentation](Gpu-0.1.0-gpu-kernels).
+
 # GpuContext
 
 An ILGPU context and the accelerator its kernels run on.
@@ -46,4 +49,4 @@ against a context must be disposed before it.
 **Applies to** — net10.0, netstandard2.1.
 
 **See also** — [the namespace index](Gpu-compute),
-`bench/README.md`'s GPU gate.
+[decision 0102](0102-the-gpu-gate-is-measured-on-a-named-machine).

@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Preprocessing is **0.1.0** — read [its documentation](Preprocessing-0.1.0-scaling).
+
 # StandardScaler.Fit
 
 Fits a scaler on a row-major sample matrix.
@@ -6,7 +9,6 @@ Fits a scaler on a row-major sample matrix.
 
 ```csharp
 public static StandardScaler Fit(ReadOnlySpan<double> samples, int featureCount, StandardScalerOptions options = null)
-public static StandardScaler Fit(CsrMatrix samples, StandardScalerOptions options = null)
 ```
 
 **Parameters** — `samples` is the sample matrix, row-major: `featureCount` values per row.
@@ -15,12 +17,10 @@ apply; `null` applies both.
 
 **Returns** — a fitted `StandardScaler`, carrying whichever statistics the options call for.
 
-**Exceptions** — `ArgumentNullException` when the sparse overload is given no matrix. `ArgumentOutOfRangeException` when `featureCount` is not positive, or centring is asked of a sparse matrix.
-`ArgumentException` when `samples` holds no row, a partial one, or a non-finite value — a length
-that is not a positive whole number of rows is not a matrix, and guessing which values were meant
-would be worse than refusing. A `NaN` or an infinity is refused for the same reason and is
-[one divergence](equivalence): scikit-learn skips the `NaN` and reports a per-feature
-count, where this and the three other scalers refuse it rather than answer a mean for it.
+**Exceptions** — `ArgumentOutOfRangeException` when `featureCount` is not positive.
+`ArgumentException` when `samples` holds no row, or a partial one — a length that is not a positive
+whole number of rows is not a matrix, and guessing which values were meant would be worse than
+refusing.
 
 **Example** — a feature whose values are indistinguishable from constant is scaled by 1.
 
@@ -54,13 +54,8 @@ is frozen in `tests/oracles/preprocessing_standard_scaler.json`, because an impl
 `variance == 0` passes every other case and fails these two by eight orders of magnitude.
 
 The bound is read from `sklearn.preprocessing._data._is_constant_feature` (BSD-3, allowed as a
-behaviour reference by [`decisions/0002`](0002-provenance-and-the-allowed-references)): the
+behaviour reference by [`decisions/0003`](0003-provenance-and-licensing)): the
 papers give the error analysis, not the threshold.
-
-**The sparse overload takes a `CsrMatrix` and refuses centring.** Subtracting a mean turns every
-absent zero into a stored value, so a matrix that fitted in memory sparse would not fit dense — the
-reference refuses it for the same reason, and `WithMean` must be off. The variance is still the
-column's, the absent zeros counted: `E[x²] − E[x]²` over every row rather than over the stored ones.
 
 **Applies to** — net10.0, netstandard2.0.
 

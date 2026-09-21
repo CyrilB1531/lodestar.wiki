@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Extensions.MathNet is **0.1.0** — read [its documentation](ExtensionsMathNet-0.1.0-conversion).
+
 # Matrix conversion — `Lodestar.Extensions.MathNet`
 
 One type, [`MathNetInterop`](ExtensionsMathNet-mathnetinterop): it converts a `CsrMatrix` to and from
@@ -14,7 +17,7 @@ reason this package is worth installing: the conversion anyone can write by hand
 `Lodestar.Decomposition` **refused** Math.NET for its own kernels — 5.0.0 dates from 2022-04-03 and
 nothing stable has followed — and writes its own QR, LU and Jacobi SVD instead. Referencing the same
 library here is not a reversal:
-[`decisions/0003`](0003-the-package-layout-tiers-boundaries-and-edges)
+[`decisions/0089`](0089-the-interop-tier-may-take-a-dependency-a-core-package-refused)
 separates the two. Computing *with* a stale dependency hands its problems to a caller who never
 asked; converting *to* a caller's own types hands them nothing they were not already carrying, and a
 caller who holds no Math.NET types installs nothing.
