@@ -60,6 +60,7 @@ flowchart TD
 | [`DamerauLevenshtein`](Text-dameraulevenshtein) | Insertions, deletions, substitutions and swaps of neighbouring characters, with no limit on re-editing a stretch. |
 | [`Hamming`](Text-hamming) | How many positions hold a different character, plus the difference in length. |
 | [`Indel`](Text-indel) | Insertions and deletions only, never substitutions — the basis of rapidfuzz's `fuzz.ratio`. |
+| [`IndelPattern`](Text-indelpattern) | The same measure with one pattern's table built once, for a caller holding a list of texts. |
 | [`Jaro`](Text-jaro) | How many characters the two share near the same position, and how many of those arrive out of order. |
 | [`JaroWinkler`](Text-jarowinkler) | `Jaro`, raised for pairs that already agree on their first few characters. |
 | [`Lcs`](Text-lcs) | The length of the longest run the two have in common, contiguous or not. |
