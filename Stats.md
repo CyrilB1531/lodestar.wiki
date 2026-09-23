@@ -11,6 +11,6 @@
 
 - [Overview — `Lodestar.Stats`](Stats-stats) — The package-level reference for `Lodestar.Stats`: the ten families of hypothesis test live in [their own section](Stats-tests), and the tail distributions they lean on in [theirs](Stats-tails).
 - [NanPolicy](Stats-nanpolicy) — What a test does with a `NaN` in its input; scipy's `nan_policy`.
-- [Hypothesis tests — `Lodestar.Stats`](Stats-tests) — Ten families of classical hypothesis test, at `scipy.stats` 1.18.0 parity.
+- [Hypothesis tests — `Lodestar.Stats`](Stats-tests) — Thirteen families of classical hypothesis test, at `scipy.stats` 1.18.1 parity.
 - [Distribution tails — `Lodestar.Stats`](Stats-tails) — One type, [`Distributions`](Stats-distributions): the tail probabilities and the quantile a caller holding its own statistic needs, without going through a hypothesis test to reach them.
 
