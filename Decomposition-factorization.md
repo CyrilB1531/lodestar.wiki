@@ -62,7 +62,7 @@ initialisation decides which one.
 
 | Type | What it is |
 | --- | --- |
-| [`Nmf`](Decomposition-nmf) | A fitted factorization: `W`, `H`, how many updates ran, and how far the product is from the matrix. |
+| [`Nmf`](Decomposition-nmf) | A fitted factorization: `W`, `H`, how many updates ran, how far the product is from the matrix, and the weights an unseen matrix gets. |
 | [`NmfOptions`](Decomposition-nmfoptions) | The loss, the initialisation, the iteration cap, the tolerance, and Ω. |
 | [`NmfBetaLoss`](Decomposition-nmfbetaloss) | What the factorization minimises — a Gaussian noise model or a Poisson one. |
 | [`NmfInitialization`](Decomposition-nmfinitialization) | Where the iteration starts — the two NNDSVD variants this package ships. |
