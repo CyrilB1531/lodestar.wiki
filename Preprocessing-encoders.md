@@ -39,7 +39,8 @@ columns.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`OneHotEncoder`](Preprocessing-onehotencoder), [`OrdinalEncoder`](Preprocessing-ordinalencoder),
-[`SimpleImputer`](Preprocessing-simpleimputer), the [encoding index](Preprocessing-encoding).
+[`LabelEncoder`](Preprocessing-labelencoder), [`SimpleImputer`](Preprocessing-simpleimputer), the
+[encoding index](Preprocessing-encoding).
 
 ## Members
 
@@ -47,3 +48,4 @@ columns.
 | --- | --- |
 | [`Encoders.OneHot`](Preprocessing-encoders-onehot) | Fits a one-hot encoder on a row-major matrix of categories. |
 | [`Encoders.Ordinal`](Preprocessing-encoders-ordinal) | Fits an ordinal encoder on the same. |
+| [`Encoders.Label`](Preprocessing-encoders-label) | Fits a label encoder on one column of labels. |

@@ -28,6 +28,7 @@ listed in the sidebar beneath the package.
 | Store vectors in process, with hybrid keyword and vector search | [Vector store](ExtensionsVectorData-store) |
 | Score a classifier, a regressor, a clustering or a ranking | [Which metric?](Metrics-metrics) |
 | Scale, encode or impute features | [Feature scaling](Preprocessing-scaling), [encoding and imputation](Preprocessing-encoding) |
+| Reshape a feature: bins, polynomials, quantiles, powers | [Feature transforming](Preprocessing-transforming) |
 | Split rows into cross-validation folds | [Splitting](Preprocessing-splitting) |
 | Group samples into clusters | [Partitioning](Cluster-partitioning) |
 | Reduce a sparse matrix: truncated SVD, NMF | [Decomposition](Decomposition-decomposition) |
