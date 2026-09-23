@@ -43,4 +43,5 @@ so `ExtractOne` can return **nothing**.
 | Member | What it does |
 | --- | --- |
 | [`Process.Extract`](Fuzzy-process-extract) | The best candidates, ranked. |
+| [`Process.Cdist`](Fuzzy-process-cdist) | Every query against every choice. |
 | [`Process.ExtractOne`](Fuzzy-process-extractone) | The single best, or nothing. |

@@ -48,6 +48,15 @@ answer is "none of them".
 Both hand back [`ExtractResult`](Fuzzy-extractresult), which carries the index as well as
 the score, so the match can be traced back to the row it came from.
 
+## Scoring many strings against many
+
+[`Process.Cdist`](Fuzzy-process-cdist) is the same question with two lists instead of one
+query: every query against every choice, in a [`ScoreMatrix`](Fuzzy-scorematrix). It
+**defaults to [`Ratio`](Fuzzy-fuzz-ratio) where `Extract` defaults to
+[`WRatio`](Fuzzy-fuzz-wratio)**, because the reference's two calls default that way too;
+pass the scorer explicitly to make them agree. Its cutoff zeroes a cell rather than dropping it,
+which is the only thing a matrix can do.
+
 ## Deduplicating a dataset
 
 [`Deduplicator.FindClusters`](Fuzzy-deduplicator-findclusters) groups records that are
@@ -63,6 +72,7 @@ considered. Choosing that key is the whole performance question, and it is the c
 | [`ExtractResult`](Fuzzy-extractresult) | One candidate's choice, score and index. |
 | [`Fuzz`](Fuzzy-fuzz) | The seven scorers, all in `[0, 100]`. |
 | [`Process`](Fuzzy-process) | One query against many candidates. |
+| [`ScoreMatrix`](Fuzzy-scorematrix) | A score for every pair of two collections. |
 
 ## See also
 
