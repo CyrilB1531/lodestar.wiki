@@ -56,8 +56,8 @@ listed in the sidebar beneath the package.
 | `Lodestar.Abstractions` | 0.2.0 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 0.7.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 0.8.0 | [Embeddings](Embeddings) |
-| `Lodestar.Onnx` | 0.1.0 | [Onnx](Onnx) |
-| `Lodestar.Extensions.AI` | 0.1.0 | [ExtensionsAI](ExtensionsAI) |
+| `Lodestar.Onnx` | 0.1.1 | [Onnx](Onnx) |
+| `Lodestar.Extensions.AI` | 0.1.1 | [ExtensionsAI](ExtensionsAI) |
 | `Lodestar.Extensions.VectorData` | unreleased | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 0.1.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
@@ -70,4 +70,4 @@ listed in the sidebar beneath the package.
 | `Lodestar.Stats.Regression` | 0.1.0 | [Stats-Regression](Stats-Regression) |
 | `Lodestar.Stats.TimeSeries` | unreleased | [Stats-TimeSeries](Stats-TimeSeries) |
 | `Lodestar.Survival` | 0.1.0 | [Survival](Survival) |
-| `Lodestar.Gpu` | 0.1.0 | [Gpu](Gpu) |
+| `Lodestar.Gpu` | 0.2.0 | [Gpu](Gpu) |

@@ -19,8 +19,10 @@
   - [0.8.0](Embeddings-0.8.0-embeddings)
 - [Onnx](Onnx)
   - [0.1.0](Onnx-0.1.0-onnx)
+  - [0.1.1](Onnx-0.1.1-onnx)
 - [ExtensionsAI](ExtensionsAI)
   - [0.1.0](ExtensionsAI-0.1.0-generation)
+  - [0.1.1](ExtensionsAI-0.1.1-generation)
 - [ExtensionsVectorData](ExtensionsVectorData)
 - [ExtensionsMathNet](ExtensionsMathNet)
   - [0.1.0](ExtensionsMathNet-0.1.0-conversion)
@@ -56,6 +58,7 @@
   - [0.1.0](Survival-0.1.0-survival-analysis)
 - [Gpu](Gpu)
   - [0.1.0](Gpu-0.1.0-gpu-kernels)
+  - [0.2.0](Gpu-0.2.0-gpu-kernels)
 
 ### Project
 
