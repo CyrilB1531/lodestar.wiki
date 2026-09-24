@@ -61,7 +61,7 @@ listed in the sidebar beneath the package.
 | `Lodestar.Extensions.VectorData` | 0.1.0 | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 0.1.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
-| `Lodestar.Metrics` | 0.3.0 | [Metrics](Metrics) |
+| `Lodestar.Metrics` | 0.4.0 | [Metrics](Metrics) |
 | `Lodestar.Preprocessing` | 0.1.0 | [Preprocessing](Preprocessing) |
 | `Lodestar.Cluster` | 0.2.0 | [Cluster](Cluster) |
 | `Lodestar.Conformal` | 0.2.0 | [Conformal](Conformal) |
