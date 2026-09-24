@@ -6,6 +6,8 @@
 ## Start here
 
 - [Prediction with a guarantee — `Lodestar.Conformal`](Conformal-conformal)
+- [Lodestar.Conformal](Conformal-Lodestar.Conformal)
+- [Performance — Lodestar.Conformal](Conformal-performance)
 
 ## Namespaces
 

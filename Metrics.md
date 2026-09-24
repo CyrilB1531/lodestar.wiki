@@ -6,6 +6,8 @@
 ## Start here
 
 - [Which metric? — evaluating a model with `Lodestar.Metrics`](Metrics-metrics)
+- [Lodestar.Metrics](Metrics-Lodestar.Metrics)
+- [Performance — Lodestar.Metrics](Metrics-performance)
 
 ## Namespaces
 

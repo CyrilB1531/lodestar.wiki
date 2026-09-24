@@ -6,6 +6,8 @@
 ## Start here
 
 - [Semantic search with embeddings](Embeddings-embeddings)
+- [Lodestar.Embeddings](Embeddings-Lodestar.Embeddings)
+- [Performance — Lodestar.Embeddings](Embeddings-performance)
 
 ## Namespaces
 

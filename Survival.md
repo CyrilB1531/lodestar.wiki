@@ -6,6 +6,8 @@
 ## Start here
 
 - [Survival analysis](Survival-survival-analysis)
+- [Lodestar.Survival](Survival-Lodestar.Survival)
+- [Performance — Lodestar.Survival](Survival-performance)
 
 ## Namespaces
 

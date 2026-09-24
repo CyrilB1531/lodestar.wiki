@@ -6,6 +6,8 @@
 ## Start here
 
 - [Migrating from rapidfuzz — fuzzy matching](Fuzzy-migrating-from-rapidfuzz)
+- [Lodestar.Fuzzy](Fuzzy-Lodestar.Fuzzy)
+- [Performance — Lodestar.Fuzzy](Fuzzy-performance)
 
 ## Namespaces
 

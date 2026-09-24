@@ -3,6 +3,8 @@
 ## Start here
 
 - [Time-series diagnostics](Stats-TimeSeries-time-series-diagnostics)
+- [Lodestar.Stats.TimeSeries](Stats-TimeSeries-Lodestar.Stats.TimeSeries)
+- [Performance — Lodestar.Stats.TimeSeries](Stats-TimeSeries-performance)
 
 ## Namespaces
 

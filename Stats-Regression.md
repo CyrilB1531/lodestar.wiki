@@ -3,6 +3,8 @@
 ## Start here
 
 - [Regression inference](Stats-Regression-regression-inference)
+- [Lodestar.Stats.Regression](Stats-Regression-Lodestar.Stats.Regression)
+- [Performance — Lodestar.Stats.Regression](Stats-Regression-performance)
 
 ## Namespaces
 

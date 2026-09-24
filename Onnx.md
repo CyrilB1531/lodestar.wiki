@@ -6,6 +6,8 @@
 ## Start here
 
 - [ONNX inference](Onnx-onnx)
+- [Lodestar.Onnx](Onnx-Lodestar.Onnx)
+- [Performance — Lodestar.Onnx](Onnx-performance)
 
 ## Namespaces
 

@@ -3,6 +3,11 @@
 
 # Preprocessing
 
+## Start here
+
+- [Lodestar.Preprocessing](Preprocessing-Lodestar.Preprocessing)
+- [Performance — Lodestar.Preprocessing](Preprocessing-performance)
+
 ## Namespaces
 
 - [Feature scaling — `Lodestar.Preprocessing`](Preprocessing-scaling) — Four scalers, at `sklearn.preprocessing` parity: [`StandardScaler`](Preprocessing-standardscaler) centres on the mean and scales to unit variance, [`MinMaxScaler`](Preprocessing-minmaxscaler) maps onto a fixed range, [`MaxAbsScaler`](Preprocessing-maxabsscaler) divides by the largest absolute value without ever subtracting, and [`RobustScaler`](Preprocessing-robustscaler) centres on the median and scales by an interpercentile range.

@@ -10,6 +10,8 @@
 - [Indexing strings for fast lookup — `Lodestar.Text.Indexing`](Text-dictionary-lookup)
 - [Keyword extraction](Text-keyword-extraction)
 - [Keyword search](Text-keyword-search)
+- [Lodestar.Text](Text-Lodestar.Text)
+- [Performance — Lodestar.Text](Text-performance)
 
 ## Namespaces
 

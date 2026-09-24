@@ -6,6 +6,8 @@
 ## Start here
 
 - [GPU kernels](Gpu-gpu-kernels)
+- [Lodestar.Gpu](Gpu-Lodestar.Gpu)
+- [Performance — Lodestar.Gpu](Gpu-performance)
 
 ## Namespaces
 

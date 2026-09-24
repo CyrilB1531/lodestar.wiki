@@ -6,6 +6,8 @@
 ## Start here
 
 - [Hypothesis testing](Stats-hypothesis-testing)
+- [Lodestar.Stats](Stats-Lodestar.Stats)
+- [Performance — Lodestar.Stats](Stats-performance)
 
 ## Namespaces
 

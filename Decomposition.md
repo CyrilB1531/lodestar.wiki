@@ -6,6 +6,8 @@
 ## Start here
 
 - [Latent structure in a sparse corpus — `Lodestar.Decomposition`](Decomposition-decomposition)
+- [Lodestar.Decomposition](Decomposition-Lodestar.Decomposition)
+- [Performance — Lodestar.Decomposition](Decomposition-performance)
 
 ## Namespaces
 
