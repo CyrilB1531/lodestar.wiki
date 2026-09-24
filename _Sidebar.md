@@ -24,6 +24,7 @@
   - [0.1.0](ExtensionsAI-0.1.0-generation)
   - [0.1.1](ExtensionsAI-0.1.1-generation)
 - [ExtensionsVectorData](ExtensionsVectorData)
+  - [0.1.0](ExtensionsVectorData-0.1.0-lodestarvectorstore)
 - [ExtensionsMathNet](ExtensionsMathNet)
   - [0.1.0](ExtensionsMathNet-0.1.0-conversion)
 - [Fuzzy](Fuzzy)

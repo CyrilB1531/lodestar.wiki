@@ -58,7 +58,7 @@ listed in the sidebar beneath the package.
 | `Lodestar.Embeddings` | 0.8.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.1 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 0.1.1 | [ExtensionsAI](ExtensionsAI) |
-| `Lodestar.Extensions.VectorData` | unreleased | [ExtensionsVectorData](ExtensionsVectorData) |
+| `Lodestar.Extensions.VectorData` | 0.1.0 | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 0.1.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.4.0 | [Metrics](Metrics) |
