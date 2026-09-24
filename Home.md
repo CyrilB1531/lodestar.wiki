@@ -53,7 +53,7 @@ listed in the sidebar beneath the package.
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
-| `Lodestar.Abstractions` | 0.1.1 | [Abstractions](Abstractions) |
+| `Lodestar.Abstractions` | 0.2.0 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 0.6.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 0.7.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.0 | [Onnx](Onnx) |
