@@ -68,6 +68,6 @@ listed in the sidebar beneath the package.
 | `Lodestar.Decomposition` | 0.3.0 | [Decomposition](Decomposition) |
 | `Lodestar.Stats` | 0.5.0 | [Stats](Stats) |
 | `Lodestar.Stats.Regression` | 0.2.0 | [Stats-Regression](Stats-Regression) |
-| `Lodestar.Stats.TimeSeries` | unreleased | [Stats-TimeSeries](Stats-TimeSeries) |
+| `Lodestar.Stats.TimeSeries` | 0.1.0 | [Stats-TimeSeries](Stats-TimeSeries) |
 | `Lodestar.Survival` | 0.2.0 | [Survival](Survival) |
 | `Lodestar.Gpu` | 0.2.0 | [Gpu](Gpu) |
