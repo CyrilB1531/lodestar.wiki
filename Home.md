@@ -55,7 +55,7 @@ listed in the sidebar beneath the package.
 | --- | --- | --- |
 | `Lodestar.Abstractions` | 0.2.0 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 0.7.0 | [Text](Text) |
-| `Lodestar.Embeddings` | 0.7.0 | [Embeddings](Embeddings) |
+| `Lodestar.Embeddings` | 0.8.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.0 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 0.1.0 | [ExtensionsAI](ExtensionsAI) |
 | `Lodestar.Extensions.VectorData` | unreleased | [ExtensionsVectorData](ExtensionsVectorData) |
@@ -63,10 +63,10 @@ listed in the sidebar beneath the package.
 | `Lodestar.Fuzzy` | 0.4.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 0.4.0 | [Metrics](Metrics) |
 | `Lodestar.Preprocessing` | 0.1.0 | [Preprocessing](Preprocessing) |
-| `Lodestar.Cluster` | 0.1.0 | [Cluster](Cluster) |
+| `Lodestar.Cluster` | 0.2.0 | [Cluster](Cluster) |
 | `Lodestar.Conformal` | 0.2.0 | [Conformal](Conformal) |
 | `Lodestar.Decomposition` | 0.3.0 | [Decomposition](Decomposition) |
-| `Lodestar.Stats` | 0.4.0 | [Stats](Stats) |
+| `Lodestar.Stats` | 0.5.0 | [Stats](Stats) |
 | `Lodestar.Stats.Regression` | 0.1.0 | [Stats-Regression](Stats-Regression) |
 | `Lodestar.Stats.TimeSeries` | unreleased | [Stats-TimeSeries](Stats-TimeSeries) |
 | `Lodestar.Survival` | 0.1.0 | [Survival](Survival) |
