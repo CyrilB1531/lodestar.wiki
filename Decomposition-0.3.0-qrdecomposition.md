@@ -1,0 +1,52 @@
+> **Lodestar.Decomposition 0.3.0.** This page is frozen at that release. Read [the current documentation](Decomposition) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Factorization](Decomposition-0.3.0-factorization)
+
+# QrDecomposition
+
+A thin QR factorization of a dense matrix, by Householder reflections.
+
+<!-- docs-declaration -->
+
+```csharp
+public sealed class QrDecomposition
+```
+
+**Properties** — `RowCount` and `ColumnCount` are the shape of the matrix that was factorized.
+`Q` is the orthonormal factor, row-major and `RowCount × ColumnCount`; `R` is the upper-triangular
+factor, row-major and `ColumnCount` square.
+
+**Example** — factorize, then read the factors back.
+
+```csharp
+using Lodestar.Decomposition;
+
+// A 3 x 2 matrix, row-major.
+double[] matrix = [1.0, 2.0, 3.0, 4.0, 5.0, 7.0];
+
+QrDecomposition qr = QrDecomposition.Householder(matrix, rowCount: 3, columnCount: 2);
+
+int q = qr.Q.Count;             // => 6
+int r = qr.R.Count;             // => 4
+double belowDiagonal = qr.R[2]; // => 0
+```
+
+**Remarks** — **thin, not full.** For an `m × n` matrix with `m ≥ n`, `Q` is `m × n` with
+orthonormal columns rather than `m × m`, and `R` is `n × n`. That is the shape a least-squares
+solve wants, and the one `numpy.linalg.qr(mode="reduced")` returns.
+
+This package writes its own QR because Math.NET was refused on freshness ([decision 0004](0004-what-is-written-here-and-what-is-delegated)),
+and the kernel is published now because a second package needs it rather than a second copy of it.
+The LU and the one-sided Jacobi SVD beside it stay internal — nothing has asked for them.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`QrDecomposition.Householder`](Decomposition-0.3.0-qrdecomposition-householder),
+[`TruncatedSvd`](Decomposition-0.3.0-truncatedsvd).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`QrDecomposition.Householder`](Decomposition-0.3.0-qrdecomposition-householder) | Factorizes a row-major matrix by Householder reflections. |
