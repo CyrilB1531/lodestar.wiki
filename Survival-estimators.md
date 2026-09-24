@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Survival is **0.1.0** — read [its documentation](Survival-0.1.0-survival-analysis).
+> The latest published Lodestar.Survival is **0.2.0** — read [its documentation](Survival-0.2.0-survival-analysis).
 
 [Home](Home) › [Survival](Survival)
 

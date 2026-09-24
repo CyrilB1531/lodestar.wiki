@@ -1,0 +1,77 @@
+> **Lodestar.Preprocessing 0.2.0.** This page is frozen at that release. Read [the current documentation](Preprocessing) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Feature transforming](Preprocessing-0.2.0-transforming)
+
+# PolynomialFeatures.Transform
+
+Expands a row-major matrix into its polynomial terms.
+
+<!-- docs-declaration -->
+
+```csharp
+public static double[] Transform(ReadOnlySpan<double> samples, int featureCount, PolynomialFeaturesOptions options = null)
+```
+
+**Parameters** — `samples` is the matrix, row-major, `featureCount` values per row; the span is
+read, never modified. `options` chooses the degree, whether to keep only interactions, and
+whether to emit the bias; `null` takes the reference's defaults, which are degree two with the
+bias and without the interaction restriction.
+
+**Returns** — a new matrix,
+[`OutputFeatureCount`](Preprocessing-0.2.0-polynomialfeatures-outputfeaturecount) values per row.
+
+**Exceptions** — `ArgumentOutOfRangeException` when `featureCount` is not positive, the degree is
+negative, or the expansion would need more than `int.MaxValue` values. `ArgumentException` when
+`samples` holds no row, a partial one, or a non-finite value; or when the degree is 0 and the bias
+is off, which leaves no term at all — the reference refuses that pair in as many words.
+
+**Example** — two features at the default degree, which is what a linear model needs to see a
+curve or an interaction.
+
+```csharp
+using Lodestar.Preprocessing;
+
+double[] row = [3.0, 4.0];
+
+double[] expanded = PolynomialFeatures.Transform(row, featureCount: 2);
+
+double bias = expanded[0];        // => 1
+double squareOfFirst = expanded[3];  // => 9
+double product = expanded[4];     // => 12
+```
+
+The six columns are `1`, `x0`, `x1`, `x0²`, `x0·x1`, `x1²` — which is what
+[`FeatureNames`](Preprocessing-0.2.0-polynomialfeatures-featurenames) says, and the order a coefficient vector
+will come back in.
+
+**Remarks — the count grows fast, which is the whole cost of this transformer.** Four features at
+degree three is thirty-five columns; eight at degree four is four hundred and ninety-five. Ask
+[`OutputFeatureCount`](Preprocessing-0.2.0-polynomialfeatures-outputfeaturecount) before expanding a wide matrix,
+because the expansion allocates all of it.
+
+**[`PolynomialFeaturesOptions.InteractionOnly`](Preprocessing-0.2.0-polynomialfeaturesoptions) keeps the products
+and drops the powers**, which is what a caller wants when the question is whether two features act
+together rather than whether one of them curves.
+
+```csharp
+using Lodestar.Preprocessing;
+
+var options = new PolynomialFeaturesOptions
+{
+    Degree = 2,
+    InteractionOnly = true,
+    IncludeBias = false,
+};
+
+string[] names = PolynomialFeatures.FeatureNames(3, options);
+
+string last = names[5];   // => x1 x2
+int count = names.Length; // => 6
+```
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`PolynomialFeaturesOptions`](Preprocessing-0.2.0-polynomialfeaturesoptions),
+[`PolynomialFeatures.FeatureNames`](Preprocessing-0.2.0-polynomialfeatures-featurenames), the
+[Python equivalence table](equivalence).
