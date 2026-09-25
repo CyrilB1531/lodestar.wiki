@@ -31,7 +31,7 @@ Each package's comparisons live beside its project ([#1133](https://github.com/C
 | --- | --- |
 | [`Lodestar.Abstractions`](Abstractions-performance) | none yet |
 | [`Lodestar.Cluster`](Cluster-performance) | measured |
-| [`Lodestar.Conformal`](Conformal-performance) | none yet |
+| [`Lodestar.Conformal`](Conformal-performance) | measured |
 | [`Lodestar.Decomposition`](Decomposition-performance) | measured |
 | [`Lodestar.Embeddings`](Embeddings-performance) | measured |
 | [`Lodestar.Extensions.AI`](ExtensionsAI-performance) | none yet |

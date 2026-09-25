@@ -3,7 +3,7 @@
 
 [Home](Home) › [Conformal](Conformal)
 
-# Split conformal prediction — `Lodestar.Conformal`
+# Conformal prediction — `Lodestar.Conformal`
 
 A model gives you one number, or one class. This page turns it into an **interval**, or a **set**,
 that contains the truth a stated fraction of the time — 90 % of the time, say — and the fraction is
@@ -11,7 +11,7 @@ a finite-sample guarantee rather than an asymptotic hope. It costs a held-out ca
 nothing else: no retraining, no distributional assumption, and no assumption that the model is any
 good. A bad model gets wide intervals, which is the correct answer.
 
-There is one type, [`SplitConformal`](Conformal-splitconformal), and it is static, beside the
+For split conformal there is one type, [`SplitConformal`](Conformal-splitconformal), and it is static, beside the
 [`ConformalQuantileRule`](Conformal-conformalquantilerule) its quantile takes. The
 calibrated quantile is handed back to you rather than kept inside an object, because it is the
 number that carries the guarantee and you should be able to look at it.
@@ -39,5 +39,22 @@ The whole procedure is three calls:
 | [`SplitConformal.Interval`](Conformal-splitconformal-interval) | `[ŷ − q, ŷ + q]` around a point prediction. |
 | [`SplitConformal.NormalisedResiduals`](Conformal-splitconformal-normalisedresiduals) | A regressor's scores divided by a predicted residual, `\|y − ŷ\| / r̂`. |
 | [`SplitConformal.NormalisedInterval`](Conformal-splitconformal-normalisedinterval) | `[ŷ − q·r̂, ŷ + q·r̂]`, whose width varies with the input. |
+| [`SplitConformal.GammaScores`](Conformal-splitconformal-gammascores) | A regressor's signed relative errors, `(y − ŷ) / ŷ`, for a positive target. |
+| [`SplitConformal.GammaInterval`](Conformal-splitconformal-gammainterval) | `[ŷ(1 + q_low), ŷ(1 + q_up)]`, one quantile a side. |
 | [`SplitConformal.LeastAmbiguousScores`](Conformal-splitconformal-leastambiguousscores) | A classifier's LAC calibration scores, `1 − p̂(true class)`. |
 | [`SplitConformal.PredictionSet`](Conformal-splitconformal-predictionset) | Every class whose probability clears `1 − q`. Possibly none. |
+
+## Without a calibration set
+
+When the data is too scarce to hold a calibration set out,
+[`CrossConformal`](Conformal-crossconformal) scores every training sample with a model fitted
+without it — CV+, Jackknife+ and the jackknife-after-bootstrap — at the price of a weaker
+guarantee, `1 − 2α`.
+
+| Member | What it does |
+| --- | --- |
+| [`CrossConformal.OutOfSample`](Conformal-crossconformal-outofsample) | Each training sample's prediction by the models fitted without it. |
+| [`CrossConformal.Interval`](Conformal-crossconformal-interval) | The interval at a test point for the absolute-residual score. |
+| [`CrossConformal.GammaInterval`](Conformal-crossconformal-gammainterval) | The interval at a test point for the gamma score. |
+| [`CrossConformalMethod`](Conformal-crossconformalmethod) | Plus or min-max. |
+| [`CrossConformalAggregation`](Conformal-crossconformalaggregation) | Mean or median, over the models that held a sample out. |

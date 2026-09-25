@@ -11,5 +11,5 @@
 
 ## Namespaces
 
-- [Split conformal prediction — `Lodestar.Conformal`](Conformal-prediction) — A model gives you one number, or one class.
+- [Conformal prediction — `Lodestar.Conformal`](Conformal-prediction) — A model gives you one number, or one class.
 
