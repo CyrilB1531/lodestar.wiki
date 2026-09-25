@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
-
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.StudentQuantile
@@ -13,12 +10,13 @@ The value a Student's *t* falls below with probability `p`.
 public static double StudentQuantile(double p, double df)
 ```
 
-**Parameters** — `p` is a probability in `[0, 1]`; `0` answers `−∞` and `1` answers `+∞`. `df` is the degrees of freedom, which must be positive; `+∞` is the standard normal law, as scipy's is.
+**Parameters** — `p` is a probability strictly inside `(0, 1)`. `df` is the degrees of freedom,
+which must be positive.
 
 **Returns** — `scipy.stats.t.ppf(p, df)`.
 
-**Exceptions** — `ArgumentOutOfRangeException` when `p` is outside `[0, 1]`, or when `df` is not
-positive. `NaN` is refused on both.
+**Exceptions** — `ArgumentOutOfRangeException` when `p` is not strictly inside `(0, 1)`, or when
+`df` is not positive. `NaN` is refused on both.
 
 **Example** — the multiplier a 95% interval asks for.
 
@@ -40,10 +38,8 @@ opposite sign; the two are related by the distribution's symmetry about zero. Pu
 helper's own convention, this method would have returned `-2.18` where every printed table shows
 `+2.18`, and an interval built on it would have been reflected through its own estimate.
 
-**The endpoints answer the two infinities**, as scipy's do. They were refused until #1158, which
-aligned every quantile of this class on the reference's support ends.
-
-A point past the largest double, such as the `1e-300` point on half a degree of freedom near `1e600`, is `±∞` rather than `±1.8e308`.
+**The endpoints are refused rather than answered.** `0` and `1` map to the two infinities, which is
+a shape a caller means to handle rather than to receive.
 
 **Applies to** — net10.0, netstandard2.0.
 

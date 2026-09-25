@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
-
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.FisherSf
@@ -14,7 +11,7 @@ public static double FisherSf(double f, double numeratorDf, double denominatorDf
 ```
 
 **Parameters** — `f` is the statistic. `numeratorDf` and `denominatorDf` are the two degrees of
-freedom, both of which must be positive and finite.
+freedom, both of which must be positive.
 
 **Returns** — `scipy.stats.f.sf(f, dfn, dfd)`.
 
@@ -30,7 +27,7 @@ using Lodestar.Stats;
 double overall = Distributions.FisherSf(4.0, 2.0, 20.0);  // => 0.0345716…
 
 // Far into the tail, where an absolute tolerance would accept a zero.
-double extreme = Distributions.FisherSf(500.0, 3.0, 100.0);  // => 4.8466962308085…
+double extreme = Distributions.FisherSf(500.0, 3.0, 100.0);  // => 4.8466962308084166E-60
 ```
 
 **Remarks** — the same tail one-way ANOVA already reports here, exposed for a caller that computed

@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Preprocessing is **0.2.0** — read [its documentation](Preprocessing-0.2.0-binencoding).
-
 [Home](Home) › [Preprocessing](Preprocessing) › [Feature transforming](Preprocessing-transforming)
 
 # Normalizer.Transform
