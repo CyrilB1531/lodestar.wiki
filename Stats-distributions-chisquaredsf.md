@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.ChiSquaredSf
@@ -10,7 +13,7 @@ The upper tail of the chi-squared distribution: `P(X > x)`.
 public static double ChiSquaredSf(double x, double df)
 ```
 
-**Parameters** — `x` is the statistic. `df` is the degrees of freedom, which must be positive.
+**Parameters** — `x` is the statistic. `df` is the degrees of freedom, which must be positive and finite.
 
 **Returns** — `scipy.stats.chi2.sf(x, df)`.
 
