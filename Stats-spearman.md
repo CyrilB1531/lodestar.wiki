@@ -18,3 +18,4 @@ exact branch for `spearmanr`, so neither is offered here.
 | Member | What it does |
 | --- | --- |
 | [`Spearman.Test`](Stats-spearman-test) | Correlates the ranks of two paired samples. |
+| [`Spearman.Matrix`](Stats-spearman-matrix) | Correlates every pair of variables at once. |

@@ -18,3 +18,4 @@ the same sample often enough to be worth running both.
 | Member | What it does |
 | --- | --- |
 | [`AndersonDarling.Test`](Stats-andersondarling-test) | Tests a sample against the normal distribution, fitting its mean and spread. |
+| [`AndersonDarling.KSample`](Stats-andersondarling-ksample) | Tests whether several samples come from one distribution. |
