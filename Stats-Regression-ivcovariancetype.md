@@ -49,4 +49,4 @@ the same factor by default. Under every choice the coefficients are read against
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`IvOptions`](Stats-Regression-ivoptions), [`IvKernel`](Stats-Regression-ivkernel).
+**See also** — [`IvOptions`](Stats-Regression-ivoptions), [`KernelType`](Stats-Regression-kerneltype).

@@ -15,10 +15,11 @@ are `linearmodels`' four, not `statsmodels`' seven.
 | [`IvDesign`](Stats-Regression-ivdesign) | The response and the three blocks: exogenous, endogenous, instruments. |
 | [`IvOptions`](Stats-Regression-ivoptions) | The covariance, its kernel and scaling, Fuller's `α`, GMM's weight and the intercept. |
 | [`IvCovarianceType`](Stats-Regression-ivcovariancetype) | Unadjusted, robust, kernel or clustered. |
-| [`IvKernel`](Stats-Regression-ivkernel) | Bartlett, Parzen or quadratic spectral. |
 | [`IvSummary`](Stats-Regression-ivsummary) | The table, R², the model test, the first stage and the overidentification test. |
 | [`IvFirstStage`](Stats-Regression-ivfirststage) | One endogenous regressor's first-stage diagnostics. |
-| [`IvTest`](Stats-Regression-ivtest) | A statistic, its p-value and its degrees of freedom. |
+
+The tests they report are [`WaldTest`](Stats-Regression-waldtest)s and the kernels [`KernelType`](Stats-Regression-kerneltype)s,
+both shared with the panel estimators in the [common types](Stats-Regression-common).
 
 ## See also
 

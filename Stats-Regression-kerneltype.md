@@ -1,13 +1,14 @@
-[Home](Home) › [Stats-Regression](Stats-Regression) › [Instrumental-variables data](Stats-Regression-instrumental)
+[Home](Home) › [Stats-Regression](Stats-Regression) › [Shared regression types](Stats-Regression-common)
 
-# IvKernel
+# KernelType
 
-The lag window a kernel covariance weights its autocovariances with.
+The lag window a kernel covariance weights its autocovariances with: the instrumental-variables
+kernel covariance and weight, and the panels' Driscoll-Kraay covariance.
 
 <!-- docs-declaration -->
 
 ```csharp
-public enum IvKernel
+public enum KernelType
 ```
 
 **Members** — `Bartlett` is Newey and West's triangle, `1 − j/(m+1)`, and the default. `Parzen` is
