@@ -58,9 +58,12 @@ keeps the size of that last step.
 | Type | What it is |
 | --- | --- |
 | [`Concordance`](Survival-concordance) | Harrell's concordance index on any predicted scores. |
-| [`CoxOptions`](Survival-coxoptions) | The interval level and the iteration budget a Cox fit takes. |
+| [`CoxBaseline`](Survival-coxbaseline) | One stratum's Breslow baseline of a Cox fit. |
+| [`CoxOptions`](Survival-coxoptions) | The interval level, the iteration budget, the penalty and the robust variance a Cox fit takes. |
 | [`CoxProportionalHazards`](Survival-coxproportionalhazards) | The Cox model, on Efron's partial likelihood. |
 | [`CoxSummary`](Survival-coxsummary) | What it returns: the coefficient table, the likelihood-ratio test and the concordance. |
+| [`CoxTimeTransform`](Survival-coxtimetransform) | The time scale of the proportional hazards test. |
+| [`CoxTimeVarying`](Survival-coxtimevarying) | The Cox model on start-stop intervals. |
 | [`KaplanMeier`](Survival-kaplanmeier) | The survival function, with Greenwood variance and log-log bounds. |
 | [`KaplanMeierCurve`](Survival-kaplanmeiercurve) | What it returns: the estimate, its bounds and its steps. |
 | [`LogRank`](Survival-logrank) | The log-rank family: two groups or more, weighted, pairwise. |

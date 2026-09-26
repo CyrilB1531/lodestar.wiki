@@ -32,16 +32,16 @@ double p = summary.PValues[0];                  // => 0.02669…
 
 **Remarks** — **the model assumes the covariates multiply the hazard by the same factor at every
 time.** That is the "proportional" in its name, and a hazard ratio of 4.07 per milligram means
-nothing if the dose's effect fades after the first months. This release does not test the
-assumption. [The guide](Survival-survival-analysis) says how to look for its failure
-before trusting a table.
+nothing if the dose's effect fades after the first months.
+[`TestProportionalHazards`](Survival-coxproportionalhazards-testproportionalhazards) tests it covariate
+by covariate, and [the guide](Survival-survival-analysis) says how to read a failure.
 
 It answers a different question from its neighbours. [`KaplanMeier`](Survival-kaplanmeier) says what
 survival looks like, and [`LogRank`](Survival-logrank) whether two groups differ. This says by how much
 each covariate changes the hazard, holding the others fixed.
 
-Reference behaviour is `lifelines.CoxPHFitter` 0.30.3, right-censored, unpenalised and
-unstratified, matched over five fixtures. The divergences are recorded in
+Reference behaviour is `lifelines.CoxPHFitter` 0.30.3, right-censored, with its strata, subject
+weights, elastic-net penalty, robust and clustered variances, baselines and predictions. The divergences are recorded in
 [decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)
 and the [equivalence table](equivalence).
 
@@ -55,3 +55,4 @@ and the [equivalence table](equivalence).
 | Member | What it does |
 | --- | --- |
 | [`CoxProportionalHazards.Fit`](Survival-coxproportionalhazards-fit) | Fits the model and reports its inference table. |
+| [`CoxProportionalHazards.TestProportionalHazards`](Survival-coxproportionalhazards-testproportionalhazards) | Tests each covariate for a hazard ratio that drifts with time. |
