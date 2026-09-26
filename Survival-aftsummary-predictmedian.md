@@ -1,0 +1,45 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Survival is **0.2.0** — read [its documentation](Survival-0.2.0-survival-analysis).
+
+[Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
+
+# AftSummary.PredictMedian
+
+Each subject's median survival time: lifelines' `predict_median`.
+
+<!-- docs-declaration -->
+
+```csharp
+public double[] PredictMedian(ReadOnlySpan<double> design)
+```
+
+**Parameters** — `design` holds the subjects' covariates row-major, `FeatureCount` per row; empty for
+the one subject of a fit with no covariate.
+
+**Returns** — one time per subject.
+
+**Exceptions** — `ArgumentException` when `design` is not whole rows of finite covariates.
+
+**Example** — no dose, and two units of it, in the fit of the [`AftSummary`](Survival-aftsummary) page.
+
+```csharp
+using Lodestar.Survival;
+
+double[] dose = [1.0, 2.0, 0.5, 3.0, 0.0, 1.5, 0.0, 2.5, 1.0, 0.5];
+double[] months = [5, 8, 12, 3, 15, 9, 20, 6, 11, 14];
+bool[] died = [true, true, false, true, true, true, false, true, true, false];
+
+AftSummary fit = AcceleratedFailureTime.Fit(AftModel.Weibull, dose, months, died, featureCount: 1);
+
+double[] medians = fit.PredictMedian([0.0, 2.0]);
+double untreated = Math.Round(medians[0], 6);   // => 19.598539
+double twoUnits = Math.Round(medians[1], 6);    // => 6.534881
+```
+
+**Remarks** — [`PredictPercentile`](Survival-aftsummary-predictpercentile) at one half. The ratio of the
+two medians above, 0.333, is `ExpCoefficients[0]` squared: under an accelerated failure time model
+every percentile moves by the same factor.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`AftSummary`](Survival-aftsummary), [`AftSummary.PredictExpectation`](Survival-aftsummary-predictexpectation).

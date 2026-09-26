@@ -58,4 +58,5 @@ Reference behaviour is `lifelines.KaplanMeierFitter` 0.30.3, matched over 9 samp
 | --- | --- |
 | [`KaplanMeier.CompareAt`](Survival-kaplanmeier-compareat) | Tests whether two curves differ at one time. |
 | [`KaplanMeier.Estimate`](Survival-kaplanmeier-estimate) | The survival function of a right-censored sample. |
+| [`KaplanMeier.EstimateLeftCensored`](Survival-kaplanmeier-estimateleftcensored) | The survival function of a left-censored sample. |
 | [`KaplanMeier.RestrictedMean`](Survival-kaplanmeier-restrictedmean) | The area under a curve up to a horizon, with its variance. |
