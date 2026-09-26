@@ -57,15 +57,20 @@ keeps the size of that last step.
 
 | Type | What it is |
 | --- | --- |
+| [`Concordance`](Survival-concordance) | Harrell's concordance index on any predicted scores. |
 | [`CoxOptions`](Survival-coxoptions) | The interval level and the iteration budget a Cox fit takes. |
 | [`CoxProportionalHazards`](Survival-coxproportionalhazards) | The Cox model, on Efron's partial likelihood. |
 | [`CoxSummary`](Survival-coxsummary) | What it returns: the coefficient table, the likelihood-ratio test and the concordance. |
 | [`KaplanMeier`](Survival-kaplanmeier) | The survival function, with Greenwood variance and log-log bounds. |
 | [`KaplanMeierCurve`](Survival-kaplanmeiercurve) | What it returns: the estimate, its bounds and its steps. |
-| [`LogRank`](Survival-logrank) | The two-sample test comparing two survival curves. |
+| [`LogRank`](Survival-logrank) | The log-rank family: two groups or more, weighted, pairwise. |
+| [`LogRankOptions`](Survival-logrankoptions) | The weighting, its exponents and the truncation a test takes. |
 | [`LogRankResult`](Survival-logrankresult) | What it returns: a statistic, a p-value and the degrees of freedom. |
+| [`LogRankWeighting`](Survival-logrankweighting) | Which member of the family runs. |
 | [`NelsonAalen`](Survival-nelsonaalen) | The cumulative hazard function. |
 | [`NelsonAalenCurve`](Survival-nelsonaalencurve) | What it returns: the accumulated hazard and its steps. |
+| [`PairwiseLogRankResult`](Survival-pairwiselogrankresult) | One pair of groups from the pairwise test. |
+| [`RestrictedMeanResult`](Survival-restrictedmeanresult) | The restricted mean survival time and its variance. |
 | [`SurvivalStep`](Survival-survivalstep) | One step of either curve: a time, a risk set, and what happened at it. |
 
 ## See also

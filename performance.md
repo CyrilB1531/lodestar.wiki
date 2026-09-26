@@ -45,5 +45,5 @@ Each package's comparisons live beside its project ([#1133](https://github.com/C
 | [`Lodestar.Stats`](Stats-performance) | measured |
 | [`Lodestar.Stats.Regression`](Stats-Regression-performance) | measured |
 | [`Lodestar.Stats.TimeSeries`](Stats-TimeSeries-performance) | measured |
-| [`Lodestar.Survival`](Survival-performance) | none yet |
+| [`Lodestar.Survival`](Survival-performance) | measured |
 | [`Lodestar.Text`](Text-performance) | measured |
