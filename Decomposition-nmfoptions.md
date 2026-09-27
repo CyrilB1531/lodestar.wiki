@@ -9,12 +9,18 @@ What [`Nmf.Fit`](Decomposition-nmf-fit) is allowed to vary. Every property has a
 `new NmfOptions()` is scikit-learn's own default configuration and you set only what you are
 changing.
 
+<!-- docs-declaration -->
+
+```csharp
+public sealed record NmfOptions
+```
+
 ## Properties
 
 | Property | Default | What it does |
 | --- | --- | --- |
 | `BetaLoss` | `Frobenius` | What the factorization minimises — see [`NmfBetaLoss`](Decomposition-nmfbetaloss). |
-| `Initialization` | `NndSvd` | Where the iteration starts — see [`NmfInitialization`](Decomposition-nmfinitialization). Ignored by the overload handed `W₀` and `H₀`. |
+| `Initialization` | `NndSvda` | Where the iteration starts, scikit-learn's `init=None` at every rank a fit accepts — see [`NmfInitialization`](Decomposition-nmfinitialization). Ignored by the overload handed `W₀` and `H₀`. |
 | `MaxIterations` | `200` | The iteration cap, and the exact iteration count when `Tolerance` is zero. scikit-learn's default is the same 200. |
 | `Tolerance` | `1e-4` | The relative improvement below which the loop stops, measured every tenth iteration. Zero disables the stop. |
 | `Seed` | `0` | Seeds this package's generator for the initialisation's Ω when `RandomMatrix` is null. It reproduces a run of Lodestar, never a run of NumPy. |
@@ -37,3 +43,13 @@ early.
 an `Initialization` are enums, and a value outside either falls back to nothing: the loss that is
 not `KullbackLeibler` is Frobenius, and the initialisation that is not `NndSvda` leaves the zeros
 alone.
+
+A record since #1232, like every other options type: `with` copies one and changes a property,
+and two option sets built from separate arrays holding the same Ω compare equal.
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`NmfOptions.Equals`](Decomposition-nmfoptions-equals) | Value equality, Ω element by element. |
+| [`NmfOptions.GetHashCode`](Decomposition-nmfoptions-gethashcode) | A hash consistent with it. |

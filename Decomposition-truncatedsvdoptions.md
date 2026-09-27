@@ -9,6 +9,12 @@ What [`TruncatedSvd.Fit`](Decomposition-truncatedsvd-fit) is allowed to vary. Ev
 initialiser, so `new TruncatedSvdOptions()` is scikit-learn's own default configuration and you
 set only what you are changing.
 
+<!-- docs-declaration -->
+
+```csharp
+public sealed record TruncatedSvdOptions
+```
+
 ## Properties
 
 | Property | Default | What it does |
@@ -32,3 +38,13 @@ too large to add to the rank asked for — an `int` that wrapped would be a bloc
 asked for rather than an error anybody could read. `Oversampling = 0` is allowed and means the
 probe block is exactly as wide as the rank, which is the fastest and the least accurate the
 method gets.
+
+A record since #1232, like every other options type: `with` copies one and changes a property,
+and two option sets built from separate arrays holding the same Ω compare equal.
+
+## Members
+
+| member | what it does |
+| --- | --- |
+| [`TruncatedSvdOptions.Equals`](Decomposition-truncatedsvdoptions-equals) | Value equality, Ω element by element. |
+| [`TruncatedSvdOptions.GetHashCode`](Decomposition-truncatedsvdoptions-gethashcode) | A hash consistent with it. |
