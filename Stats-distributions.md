@@ -25,7 +25,7 @@ double twoSided = 2.0 * Distributions.StudentSf(2.0, 12.0);   // => 0.0686550…
 double multiplier = Distributions.StudentQuantile(0.975, 12.0); // => 2.1788128296672298
 
 // And the overall F test of a model with two regressors and twenty residual df.
-double overall = Distributions.FisherSf(4.0, 2.0, 20.0);        // => 0.0345716…
+double overall = Distributions.FisherSnedecorSf(4.0, 2.0, 20.0);        // => 0.0345716…
 
 // And a log-rank test's p-value, on one degree of freedom.
 double logRank = Distributions.ChiSquaredSf(3.84, 1.0);          // => 0.0500…
@@ -56,11 +56,12 @@ the [distributions index](Stats-tails).
 | [`Distributions.ChiSquaredPdf`](Stats-distributions-chisquaredpdf) | The chi-squared density. |
 | [`Distributions.ChiSquaredQuantile`](Stats-distributions-chisquaredquantile) | The value a chi-squared falls below with a given probability. |
 | [`Distributions.ChiSquaredSf`](Stats-distributions-chisquaredsf) | The upper tail of the chi-squared distribution. |
-| [`Distributions.FisherCdf`](Stats-distributions-fishercdf) | The lower tail of the *F* distribution. |
-| [`Distributions.FisherIsf`](Stats-distributions-fisherisf) | The inverse of the *F* upper tail. |
-| [`Distributions.FisherPdf`](Stats-distributions-fisherpdf) | The *F* density. |
-| [`Distributions.FisherQuantile`](Stats-distributions-fisherquantile) | The value an *F* falls below with a given probability. |
-| [`Distributions.FisherSf`](Stats-distributions-fishersf) | The upper tail of the *F* distribution. |
+| [`Distributions.FisherSnedecorCdf`](Stats-distributions-fishersnedecorcdf) | The lower tail of the *F* distribution. |
+| [`Distributions.FisherSnedecorIsf`](Stats-distributions-fishersnedecorisf) | The inverse of the *F* upper tail. |
+| [`Distributions.FisherSnedecorPdf`](Stats-distributions-fishersnedecorpdf) | The *F* density. |
+| [`Distributions.FisherSnedecorQuantile`](Stats-distributions-fishersnedecorquantile) | The value an *F* falls below with a given probability. |
+| [`Distributions.FisherSnedecorSf`](Stats-distributions-fishersnedecorsf) | The upper tail of the *F* distribution. |
+| [`Distributions.FisherSf`](Stats-distributions-fishersf) | Its former name, obsolete, kept for binaries compiled against 0.5.0. |
 | [`Distributions.NormalCdf`](Stats-distributions-normalcdf) | The lower tail of the standard normal. |
 | [`Distributions.NormalIsf`](Stats-distributions-normalisf) | The inverse of the standard normal's upper tail. |
 | [`Distributions.NormalPdf`](Stats-distributions-normalpdf) | The standard normal density. |

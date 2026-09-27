@@ -3,21 +3,21 @@
 
 [Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
 
-# Chi2ContingencyResult
+# ChiSquaredContingencyResult
 
 A contingency-table chi-square result.
 
 <!-- docs-declaration -->
 
 ```csharp
-public sealed record Chi2ContingencyResult(double Statistic, double PValue, int Dof, double[][] ExpectedFrequencies)
+public sealed record ChiSquaredContingencyResult(double Statistic, double PValue, int DegreesOfFreedom, double[][] ExpectedFrequencies)
 ```
 
 **Properties** — `Statistic` is the chi-square statistic. `PValue` is the upper-tail p-value.
-`Dof` is the degrees of freedom, `(rows - 1) * (columns - 1)`. `ExpectedFrequencies` is the table
+`DegreesOfFreedom` is the degrees of freedom, `(rows - 1) * (columns - 1)`. `ExpectedFrequencies` is the table
 expected under independence, row-major, the same shape as the input table.
 
-**Example** — the table [`ChiSquare.Contingency`](Stats-chisquare-contingency) tests for
+**Example** — the table [`ChiSquared.Contingency`](Stats-chisquared-contingency) tests for
 independence.
 
 ```csharp
@@ -29,9 +29,9 @@ double[][] table =
     [15.0, 35.0],
 ];
 
-Chi2ContingencyResult result = ChiSquare.Contingency(table);
+ChiSquaredContingencyResult result = ChiSquared.Contingency(table);
 
-int dof = result.Dof;                                  // => 1
+int dof = result.DegreesOfFreedom;                                  // => 1
 double expected01 = result.ExpectedFrequencies[0][1];   // => 27.5
 ```
 
@@ -47,12 +47,12 @@ has the rule.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`ChiSquare.Contingency`](Stats-chisquare-contingency), [`TestResult`](Stats-testresult),
+**See also** — [`ChiSquared.Contingency`](Stats-chisquared-contingency), [`TestResult`](Stats-testresult),
 the [Python equivalence table](equivalence).
 
 ## Members
 
 | member | what it does |
 | --- | --- |
-| [`Chi2ContingencyResult.Equals`](Stats-chi2contingencyresult-equals) | Value equality, the table row by row. |
-| [`Chi2ContingencyResult.GetHashCode`](Stats-chi2contingencyresult-gethashcode) | A hash consistent with it. |
+| [`ChiSquaredContingencyResult.Equals`](Stats-chisquaredcontingencyresult-equals) | Value equality, the table row by row. |
+| [`ChiSquaredContingencyResult.GetHashCode`](Stats-chisquaredcontingencyresult-gethashcode) | A hash consistent with it. |

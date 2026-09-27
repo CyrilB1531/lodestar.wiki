@@ -27,8 +27,8 @@ exists to prevent.
 | two independent samples | nothing about the shape | [`MannWhitney.Test`](Stats-mannwhitney-test) |
 | the same subjects measured twice | roughly normal differences | [`TTest.Paired`](Stats-ttest-paired) |
 | the same subjects measured twice | nothing about the shape | [`Wilcoxon.Paired`](Stats-wilcoxon-paired) |
-| counts in categories | a stated expected distribution | [`ChiSquare.GoodnessOfFit`](Stats-chisquare-goodnessoffit) |
-| a contingency table | cells large enough for the approximation | [`ChiSquare.Contingency`](Stats-chisquare-contingency) |
+| counts in categories | a stated expected distribution | [`ChiSquared.GoodnessOfFit`](Stats-chisquared-goodnessoffit) |
+| a contingency table | cells large enough for the approximation | [`ChiSquared.Contingency`](Stats-chisquared-contingency) |
 | a 2×2 table with small cells | nothing | [`FisherExact.Test`](Stats-fisherexact-test) |
 | two samples, whole distributions | nothing | [`KolmogorovSmirnov.TwoSample`](Stats-kolmogorovsmirnov-twosample) |
 | three or more groups | roughly normal, similar spread | [`OneWayAnova.Test`](Stats-onewayanova-test) |
@@ -222,7 +222,7 @@ has the reading that corrected it):
 `Accord.Statistics` is the one measured so far, because #442's own constraint asks for a named
 .NET incumbent where one exists at all. [`TTest.Independent`](Stats-ttest-independent),
 [`MannWhitney.Test`](Stats-mannwhitney-test) and
-[`ChiSquare.Contingency`](Stats-chisquare-contingency) are benchmarked and
+[`ChiSquared.Contingency`](Stats-chisquared-contingency) are benchmarked and
 cross-checked against it in
 [`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#18-lodestarstats-against-accordstatistics-issue-442)
 and [`docs/guides/performance.md`](Stats-performance#lodestarstats-against-accordstatistics-issue-442) —

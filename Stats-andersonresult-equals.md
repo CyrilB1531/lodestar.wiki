@@ -31,7 +31,7 @@ bool same = left == right;  // => True
 
 **Remarks** — written rather than generated because the two members are arrays, which a record's
 generated equality compares by reference: two results holding the same critical values would
-otherwise be unequal. [`Chi2ContingencyResult.Equals`](Stats-chi2contingencyresult-equals) exists for
+otherwise be unequal. [`ChiSquaredContingencyResult.Equals`](Stats-chisquaredcontingencyresult-equals) exists for
 the same reason.
 
 **Applies to** — net10.0, netstandard2.0.

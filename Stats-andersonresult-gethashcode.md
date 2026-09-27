@@ -29,7 +29,7 @@ bool agree = left.GetHashCode() == right.GetHashCode();  // => True
 **Remarks** — the tables are not walked. Equal results necessarily agree on the table length, so
 the contract holds; unequal ones may collide, which a hash is allowed to do. Walking both tables
 would make the cheap operation cost what the test itself cost, and
-[`Chi2ContingencyResult.GetHashCode`](Stats-chi2contingencyresult-gethashcode) is written the same
+[`ChiSquaredContingencyResult.GetHashCode`](Stats-chisquaredcontingencyresult-gethashcode) is written the same
 way.
 
 **Applies to** — net10.0, netstandard2.0.

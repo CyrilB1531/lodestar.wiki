@@ -35,8 +35,8 @@ double kSample = Distributions.ChiSquaredSf(9.488, 4.0);  // => 0.0499…
 double extreme = Distributions.ChiSquaredSf(120.0, 3.0);  // => 7.716…
 ```
 
-**Remarks** — the same tail [`ChiSquare.GoodnessOfFit`](Stats-chisquare-goodnessoffit) and
-[`ChiSquare.Contingency`](Stats-chisquare-contingency) already report, exposed for a caller
+**Remarks** — the same tail [`ChiSquared.GoodnessOfFit`](Stats-chisquared-goodnessoffit) and
+[`ChiSquared.Contingency`](Stats-chisquared-contingency) already report, exposed for a caller
 that computed its own statistic rather than handing this package a table. A log-rank test is the
 case that asked for it.
 
@@ -52,5 +52,5 @@ argued a re-derived tail would lose.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`ChiSquare.Contingency`](Stats-chisquare-contingency),
-[`Distributions.FisherSf`](Stats-distributions-fishersf).
+**See also** — [`ChiSquared.Contingency`](Stats-chisquared-contingency),
+[`Distributions.FisherSnedecorSf`](Stats-distributions-fishersnedecorsf).

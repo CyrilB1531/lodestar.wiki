@@ -54,7 +54,7 @@ table unequal.
 
 **See also** — [`AndersonDarling.Test`](Stats-andersondarling-test),
 [`ShapiroWilk.Test`](Stats-shapirowilk-test),
-[`Chi2ContingencyResult`](Stats-chi2contingencyresult) for the other result carrying a table, the
+[`ChiSquaredContingencyResult`](Stats-chisquaredcontingencyresult) for the other result carrying a table, the
 [Python equivalence table](equivalence).
 
 ## Members

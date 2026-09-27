@@ -48,4 +48,4 @@ A point past the largest double, such as the `1e-300` point on half a degree of 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Distributions.StudentSf`](Stats-distributions-studentsf),
-[`Distributions.FisherSf`](Stats-distributions-fishersf).
+[`Distributions.FisherSnedecorSf`](Stats-distributions-fishersnedecorsf).

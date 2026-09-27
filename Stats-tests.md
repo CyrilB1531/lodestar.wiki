@@ -14,7 +14,7 @@ point is static.
 | Student / Welch *t* | do two samples have the same mean? | [`TTest`](Stats-ttest) |
 | Mann-Whitney *U* | the same question, assuming no shape | [`MannWhitney`](Stats-mannwhitney) |
 | Wilcoxon signed-rank | the same, on paired measurements | [`Wilcoxon`](Stats-wilcoxon) |
-| χ² | do counts match an expected distribution, or are two factors independent? | [`ChiSquare`](Stats-chisquare) |
+| χ² | do counts match an expected distribution, or are two factors independent? | [`ChiSquared`](Stats-chisquared) |
 | Fisher exact | the same for a 2×2 table, at any sample size | [`FisherExact`](Stats-fisherexact) |
 | Kolmogorov-Smirnov | do two samples share a distribution? | [`KolmogorovSmirnov`](Stats-kolmogorovsmirnov) |
 | one-way ANOVA | do several groups share one mean? | [`OneWayAnova`](Stats-onewayanova) |
@@ -35,7 +35,7 @@ point is static.
 Every family but six returns the same two numbers, [`TestResult`](Stats-testresult); a
 t-test also carries its degrees of freedom ([`TTestResult`](Stats-ttestresult)), a
 contingency table also carries the table independence would have produced
-([`Chi2ContingencyResult`](Stats-chi2contingencyresult)), Kolmogorov-Smirnov also carries
+([`ChiSquaredContingencyResult`](Stats-chisquaredcontingencyresult)), Kolmogorov-Smirnov also carries
 where and in which direction the two samples parted furthest ([`KsResult`](Stats-ksresult)),
 a Pearson correlation and a binomial test each carry what their intervals need
 ([`PearsonResult`](Stats-pearsonresult), [`BinomialResult`](Stats-binomialresult)), and
@@ -47,7 +47,7 @@ both matrices ([`CorrelationMatrix`](Stats-correlationmatrix)).
 | --- | --- | --- |
 | [`TestResult`](Stats-testresult) | a statistic, a p-value | fourteen of the twenty families |
 | [`TTestResult`](Stats-ttestresult) | + degrees of freedom, a confidence interval | [`TTest`](Stats-ttest) |
-| [`Chi2ContingencyResult`](Stats-chi2contingencyresult) | + degrees of freedom, the expected table | [`ChiSquare.Contingency`](Stats-chisquare-contingency) |
+| [`ChiSquaredContingencyResult`](Stats-chisquaredcontingencyresult) | + degrees of freedom, the expected table | [`ChiSquared.Contingency`](Stats-chisquared-contingency) |
 | [`KsResult`](Stats-ksresult) | + where the gap was reached, and its sign | [`KolmogorovSmirnov`](Stats-kolmogorovsmirnov) |
 | [`PearsonResult`](Stats-pearsonresult) | + a confidence interval for the correlation | [`Pearson`](Stats-pearson) |
 | [`BinomialResult`](Stats-binomialresult) | + a confidence interval for the proportion | [`Binomial`](Stats-binomial) |

@@ -3,7 +3,7 @@
 
 [Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
 
-# ChiSquare
+# ChiSquared
 
 Pearson's chi-square: goodness of fit, and independence in a contingency table.
 
@@ -11,5 +11,5 @@ Pearson's chi-square: goodness of fit, and independence in a contingency table.
 
 | Member | What it does |
 | --- | --- |
-| [`ChiSquare.GoodnessOfFit`](Stats-chisquare-goodnessoffit) | Tests observed counts against an expected distribution. |
-| [`ChiSquare.Contingency`](Stats-chisquare-contingency) | Tests a contingency table for independence of its two factors. |
+| [`ChiSquared.GoodnessOfFit`](Stats-chisquared-goodnessoffit) | Tests observed counts against an expected distribution. |
+| [`ChiSquared.Contingency`](Stats-chisquared-contingency) | Tests a contingency table for independence of its two factors. |

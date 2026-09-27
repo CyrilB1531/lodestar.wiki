@@ -45,4 +45,4 @@ an implementation returning zero there fails rather than passing on an absolute 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Distributions.StudentQuantile`](Stats-distributions-studentquantile),
-[`Distributions.FisherSf`](Stats-distributions-fishersf), [`TTest`](Stats-ttest).
+[`Distributions.FisherSnedecorSf`](Stats-distributions-fishersnedecorsf), [`TTest`](Stats-ttest).

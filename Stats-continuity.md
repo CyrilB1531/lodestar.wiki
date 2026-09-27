@@ -49,5 +49,5 @@ routes have no continuous approximation to correct, so `continuity` is silently 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`MannWhitney.Test`](Stats-mannwhitney-test), [`Wilcoxon.Paired`](Stats-wilcoxon-paired),
-[`ChiSquare.Contingency`](Stats-chisquare-contingency), the
+[`ChiSquared.Contingency`](Stats-chisquared-contingency), the
 [Python equivalence table](equivalence).

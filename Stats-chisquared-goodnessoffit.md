@@ -3,7 +3,7 @@
 
 [Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
 
-# ChiSquare.GoodnessOfFit
+# ChiSquared.GoodnessOfFit
 
 Tests observed counts against an expected distribution.
 
@@ -13,15 +13,15 @@ Tests observed counts against an expected distribution.
 public static TestResult GoodnessOfFit(ReadOnlySpan<double> observed, ReadOnlySpan<double> expected = default, NanPolicy nanPolicy = NanPolicy.Propagate)
 ```
 
-**Parameters** — `observed` are the observed counts, at least two categories; the span is read,
-never modified. `expected` are the expected counts, which must sum to the observed total; omit
+**Parameters** — `observed` are the observed counts, at least one category, one alone leaving no
+degree of freedom and a NaN p-value as scipy's does; the span is read, never modified. `expected` are the expected counts, which must sum to the observed total; omit
 them for a uniform expectation across every category, which is what `scipy.stats.chisquare` does
 with `f_exp=None`. `nanPolicy` says what to do with a `NaN`; scipy's `nan_policy`, defaulting to
 [`NanPolicy.Propagate`](Stats-nanpolicy).
 
 **Returns** — `TestResult`: the statistic, and the upper-tail p-value.
 
-**Exceptions** — `ArgumentException` when there are fewer than two categories, `observed` and
+**Exceptions** — `ArgumentException` when there is no category, `observed` and
 `expected` differ in length, an expectation is not positive, or the expectations do not sum to
 the observations.
 
@@ -32,7 +32,7 @@ using Lodestar.Stats;
 
 double[] rolls = [16.0, 18.0, 16.0, 14.0, 12.0, 12.0];
 
-TestResult result = ChiSquare.GoodnessOfFit(rolls);
+TestResult result = ChiSquared.GoodnessOfFit(rolls);
 
 double statistic = result.Statistic;               // => 2
 double p = Math.Round(result.PValue, 6);            // => 0.849145
@@ -48,7 +48,7 @@ total, or the p-value would be comparing tables of different sizes.
 value anywhere in `observed` drives `statistic` itself to `NaN` (an `inf - inf`, then an
 `inf / inf`, inside the loop above), and the p-value follows it rather than throwing the
 `ArgumentOutOfRangeException` calling the incomplete gamma function on a `NaN` would otherwise
-raise. Compare [`ChiSquare.Contingency`](Stats-chisquare-contingency), which raises
+raise. Compare [`ChiSquared.Contingency`](Stats-chisquared-contingency), which raises
 `ArgumentException` on a NaN cell instead, unchanged by this rule.
 
 Under [`NanPolicy.Omit`](Stats-nanpolicy) the two inputs are filtered **together**: an index is
@@ -56,5 +56,5 @@ kept only when neither side holds a `NaN`, so a pair survives or neither value d
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`ChiSquare.Contingency`](Stats-chisquare-contingency), [`FisherExact.Test`](Stats-fisherexact-test)
+**See also** — [`ChiSquared.Contingency`](Stats-chisquared-contingency), [`FisherExact.Test`](Stats-fisherexact-test)
 for a 2×2 table at any sample size, the [Python equivalence table](equivalence).

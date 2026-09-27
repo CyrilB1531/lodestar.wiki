@@ -3,14 +3,14 @@
 
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
-# Distributions.FisherCdf
+# Distributions.FisherSnedecorCdf
 
 The *F* lower tail: `P(F ≤ f)`.
 
 <!-- docs-declaration -->
 
 ```csharp
-public static double FisherCdf(double f, double numeratorDf, double denominatorDf)
+public static double FisherSnedecorCdf(double f, double numeratorDf, double denominatorDf)
 ```
 
 **Parameters** — `f` is the statistic; below zero the tail is zero, and `NaN` answers `NaN`. `numeratorDf` and `denominatorDf` are the two degrees of freedom, each of which must be positive and finite.
@@ -24,11 +24,11 @@ public static double FisherCdf(double f, double numeratorDf, double denominatorD
 ```csharp
 using Lodestar.Stats;
 
-double below = Distributions.FisherCdf(4.0, 2.0, 20.0);   // => 0.965428…
+double below = Distributions.FisherSnedecorCdf(4.0, 2.0, 20.0);   // => 0.965428…
 ```
 
-**Remarks** — The regularized incomplete beta `I_y(d₁/2, d₂/2)` at `y = d₁f/(d₁f + d₂)`, evaluated on its own side, never as one minus [`FisherSf`](Stats-distributions-fishersf). `y` and `1 − y` are each formed by division, so at shapes `(1e10, 1)`, where `y` rounds to one, the complement still carries its digits; at `+∞` the tail is one.
+**Remarks** — The regularized incomplete beta `I_y(d₁/2, d₂/2)` at `y = d₁f/(d₁f + d₂)`, evaluated on its own side, never as one minus [`FisherSnedecorSf`](Stats-distributions-fishersnedecorsf). `y` and `1 − y` are each formed by division, so at shapes `(1e10, 1)`, where `y` rounds to one, the complement still carries its digits; at `+∞` the tail is one.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`Distributions.FisherSf`](Stats-distributions-fishersf), [`Distributions.FisherQuantile`](Stats-distributions-fisherquantile).
+**See also** — [`Distributions.FisherSnedecorSf`](Stats-distributions-fishersnedecorsf), [`Distributions.FisherSnedecorQuantile`](Stats-distributions-fishersnedecorquantile).
