@@ -107,6 +107,7 @@ keys never meet.
 | [`ItalianSnowballStemmer`](Text-italiansnowballstemmer) | Italian Snowball. |
 | [`NorwegianSnowballStemmer`](Text-norwegiansnowballstemmer) | Norwegian Snowball (Bokmål). |
 | [`PorterStemmer`](Text-porterstemmer) | English Porter (1980), for compatibility with an existing index. |
+| [`PorterStemmerMode`](Text-porterstemmermode) | The paper's rules, or Martin Porter's extensions to them. |
 | [`PortugueseSnowballStemmer`](Text-portuguesesnowballstemmer) | Portuguese Snowball. |
 | [`RomanianSnowballStemmer`](Text-romaniansnowballstemmer) | Romanian Snowball — the one Romance language of the later nine. |
 | [`RussianSnowballStemmer`](Text-russiansnowballstemmer) | Russian Snowball — the one Cyrillic alphabet. |
