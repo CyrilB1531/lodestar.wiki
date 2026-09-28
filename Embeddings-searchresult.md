@@ -50,3 +50,9 @@ works.
 
 **See also** — [`EmbeddingIndex.Search`](Embeddings-embeddingindex-search),
 [`EmbeddingIndex.GetId`](Embeddings-embeddingindex-getid), [the search index](Embeddings-search).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`SearchResult.GetHashCode`](Embeddings-searchresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
