@@ -41,3 +41,9 @@ chi-squared tests in `Lodestar.Stats` report.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`LogRank.Test`](Survival-logrank-test).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`LogRankResult.GetHashCode`](Survival-logrankresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

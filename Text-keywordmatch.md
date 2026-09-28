@@ -36,3 +36,9 @@ Being a `record struct`, it compares by value and deconstructs — `var (phrase,
 
 **See also** — [`Rake.Extract`](Text-rake-extract), [`TextRank.Extract`](Text-textrank-extract),
 [the keyword extraction guide](Text-keyword-extraction).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`KeywordMatch.GetHashCode`](Text-keywordmatch-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

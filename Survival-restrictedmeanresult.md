@@ -34,3 +34,9 @@ curve, not the sampling variance of the mean; lifelines names it the same way.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`KaplanMeier.RestrictedMean`](Survival-kaplanmeier-restrictedmean).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`RestrictedMeanResult.GetHashCode`](Survival-restrictedmeanresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

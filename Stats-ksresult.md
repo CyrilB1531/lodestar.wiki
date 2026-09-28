@@ -44,3 +44,9 @@ Being a `record`, two results with the same four fields are equal.
 
 **See also** — [`KolmogorovSmirnov.TwoSample`](Stats-kolmogorovsmirnov-twosample),
 [`TestResult`](Stats-testresult), the [Python equivalence table](equivalence).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`KsResult.GetHashCode`](Stats-ksresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

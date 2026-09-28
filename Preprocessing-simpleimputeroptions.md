@@ -42,3 +42,9 @@ the input, which the reference's default does not guarantee.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`SimpleImputer.Fit`](Preprocessing-simpleimputer-fit), [`ImputationStrategy`](Preprocessing-imputationstrategy).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`SimpleImputerOptions.GetHashCode`](Preprocessing-simpleimputeroptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

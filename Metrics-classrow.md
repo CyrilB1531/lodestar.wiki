@@ -49,3 +49,5 @@ the [Python equivalence table](equivalence).
 
 | Member | What it does |
 | --- | --- |
+| [`ClassRow.GetHashCode`](Metrics-classrow-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
+| [`ClassRow.GetHashCode`](Metrics-classrow-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

@@ -38,3 +38,9 @@ which is exactly why fusing them goes through ranks rather than through scores.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Bm25Index.Top`](Text-bm25index-top), [`RankFusion`](Text-rankfusion).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`SearchHit.GetHashCode`](Text-searchhit-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

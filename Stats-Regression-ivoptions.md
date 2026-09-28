@@ -55,3 +55,9 @@ kernel reads every lag whatever its bandwidth.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`InstrumentalVariables`](Stats-Regression-instrumentalvariables), [`IvSummary`](Stats-Regression-ivsummary).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`IvOptions.GetHashCode`](Stats-Regression-ivoptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

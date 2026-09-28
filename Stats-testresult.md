@@ -48,3 +48,9 @@ Being a `record`, two results with the same statistic and p-value are equal.
 
 **See also** — [`TTestResult`](Stats-ttestresult), [`ChiSquaredContingencyResult`](Stats-chisquaredcontingencyresult),
 [`KsResult`](Stats-ksresult), the [Python equivalence table](equivalence).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`TestResult.GetHashCode`](Stats-testresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

@@ -45,3 +45,9 @@ exactly what it scores in a thousand-word one. `B = 1` divides fully by relative
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Bm25Index`](Text-bm25index), [`Bm25Idf`](Text-bm25idf).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`Bm25Options.GetHashCode`](Text-bm25options-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

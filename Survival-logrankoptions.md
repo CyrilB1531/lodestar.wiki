@@ -43,3 +43,9 @@ or `q`. The truncation censors events; the subjects stay in the risk sets up to 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`LogRankWeighting`](Survival-logrankweighting), [`LogRank`](Survival-logrank).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`LogRankOptions.GetHashCode`](Survival-logrankoptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

@@ -64,3 +64,9 @@ finite quantile, where the reference divides by an infinity and reports a scale 
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`RobustScaler`](Preprocessing-robustscaler), [`RobustScaler.Fit`](Preprocessing-robustscaler-fit).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`RobustScalerOptions.GetHashCode`](Preprocessing-robustscaleroptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

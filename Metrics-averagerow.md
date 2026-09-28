@@ -52,3 +52,4 @@ table](equivalence).
 
 | Member | What it does |
 | --- | --- |
+| [`AverageRow.GetHashCode`](Metrics-averagerow-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

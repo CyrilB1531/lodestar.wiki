@@ -38,3 +38,9 @@ pair. A low bound at or above the high one is refused, as is a non-finite one.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`MinMaxScaler`](Preprocessing-minmaxscaler), [`MinMaxScaler.Fit`](Preprocessing-minmaxscaler-fit).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`MinMaxScalerOptions.GetHashCode`](Preprocessing-minmaxscaleroptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

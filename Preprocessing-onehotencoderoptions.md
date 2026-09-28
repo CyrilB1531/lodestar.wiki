@@ -57,3 +57,9 @@ says so with the example.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`CategoryDrop`](Preprocessing-categorydrop), [`UnknownCategory`](Preprocessing-unknowncategory).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`OneHotEncoderOptions.GetHashCode`](Preprocessing-onehotencoderoptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

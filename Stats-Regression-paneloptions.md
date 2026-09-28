@@ -52,3 +52,9 @@ of `T` or more is refused as the reference refuses it.
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`PanelRegression`](Stats-Regression-panelregression), [`PanelSummary`](Stats-Regression-panelsummary).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`PanelOptions.GetHashCode`](Stats-Regression-paneloptions-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

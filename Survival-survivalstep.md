@@ -39,3 +39,9 @@ lifelines' own event table has, and what lets a curve be plotted without inventi
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`KaplanMeierCurve`](Survival-kaplanmeiercurve), [`NelsonAalenCurve`](Survival-nelsonaalencurve).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`SurvivalStep.GetHashCode`](Survival-survivalstep-gethashcode) | A hash consistent with the equality, every `NaN` alike. |

@@ -39,3 +39,10 @@ A `readonly record struct`, so it is copied rather than referenced and compares 
 
 **See also** — [`Process.Extract`](Fuzzy-process-extract),
 [`Process.ExtractOne`](Fuzzy-process-extractone).
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`ExtractResult.GetHashCode`](Fuzzy-extractresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
+| [`ExtractResult.GetHashCode`](Fuzzy-extractresult-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
