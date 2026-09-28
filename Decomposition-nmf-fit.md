@@ -36,7 +36,7 @@ rather than assumed, since a negative entry does not fail the loop, it returns s
 the Frobenius loss and `NaN` under Kullback–Leibler. `ArgumentException` too when `matrix` has no
 row or no column on the overload handed the blocks, when the two blocks do not agree on a component
 count, do not fit the matrix, or hold a negative number, a `NaN` or an infinity — and when [`RandomMatrix`](Decomposition-nmfoptions) is given and is not
-`matrix.ColumnCount × (componentCount + 10)` values long.
+`min(matrix.RowCount, matrix.ColumnCount) × (componentCount + 10)` values long.
 
 **Example** — four documents over three terms, factorized at rank 2.
 
