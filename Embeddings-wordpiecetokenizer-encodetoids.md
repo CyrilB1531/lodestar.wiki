@@ -5,7 +5,7 @@
 
 # WordPieceTokenizer.EncodeToIds
 
-Ids only, without building the token strings.
+The ids alone: [`Encode`](Embeddings-wordpiecetokenizer-encode)'s, with the token strings left behind.
 
 <!-- docs-declaration -->
 
@@ -18,7 +18,7 @@ public IReadOnlyList<int> EncodeToIds(string text)
 **Returns** — `IReadOnlyList<int>`, the same ids [`Encode`](Embeddings-wordpiecetokenizer-encode) would
 give.
 
-**Example** — the same ids, one allocation fewer.
+**Example** — the ids of a two-word text.
 
 ```csharp
 using Lodestar.Embeddings.Tokenization;

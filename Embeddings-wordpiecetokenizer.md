@@ -56,5 +56,5 @@ counts **code points**, as `max_input_chars_per_word` does, so a surrogate pair 
 | Member | What it does |
 | --- | --- |
 | [`WordPieceTokenizer.Encode`](Embeddings-wordpiecetokenizer-encode) | Tokens and ids for one string. |
-| [`WordPieceTokenizer.EncodeToIds`](Embeddings-wordpiecetokenizer-encodetoids) | Ids only, without building the token strings. |
+| [`WordPieceTokenizer.EncodeToIds`](Embeddings-wordpiecetokenizer-encodetoids) | The ids alone, `Encode`'s with the token strings left behind. |
 | [`WordPieceTokenizer.TryGetId`](Embeddings-wordpiecetokenizer-trygetid) | The id of a token, if the vocabulary holds it. |
