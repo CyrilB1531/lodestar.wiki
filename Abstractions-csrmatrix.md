@@ -71,6 +71,7 @@ where `scipy.sparse.linalg.norm` would sum them first.
 
 | Member | What it does |
 | --- | --- |
+| [`CsrMatrix(rowCount, columnCount, values, columnIndices, rowPointers)`](Abstractions-csrmatrix-constructor) | Builds a matrix from its three arrays, refusing any that do not describe one. |
 | [`CsrMatrix.CreateUnchecked`](Abstractions-csrmatrix-createunchecked) | Builds a matrix without the structural pass, for arrays valid by construction. |
 | [`CsrMatrix.Multiply`](Abstractions-csrmatrix-multiply) | The matrix times a dense vector, or times a dense block. |
 | [`CsrMatrix.TransposeMultiply`](Abstractions-csrmatrix-transposemultiply) | The transposed matrix times a dense block, without building the transpose. |
