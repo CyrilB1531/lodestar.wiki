@@ -47,6 +47,6 @@ one row is accepted, and read as scipy reads it; [`CsrMatrix`](Abstractions-csrm
 the two. [`CsrMatrix.CreateUnchecked`](Abstractions-csrmatrix-createunchecked) skips the per-entry pass for
 arrays valid by construction.
 
-Runs on both target frameworks: net10.0, netstandard2.0.
+**Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`CsrMatrix`](Abstractions-csrmatrix), [`CsrMatrix.CreateUnchecked`](Abstractions-csrmatrix-createunchecked).

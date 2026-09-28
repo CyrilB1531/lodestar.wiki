@@ -3,7 +3,7 @@
 # Panel data — `Lodestar.Stats.Regression.Panel`
 
 The data types [`PanelRegression`](Stats-Regression-panelregression) takes and returns. They are compiled
-into `Lodestar.Abstractions`, as every public data type of the packages is
+into `Lodestar.Abstractions`, as every public data type that carries no logic is
 ([decision 0003](0003-the-package-layout-tiers-boundaries-and-edges)), in their
 own namespace: the covariances here are `linearmodels`' panel four, clustered by entity or period
 and Driscoll-Kraay's, not the instrumental-variables four.

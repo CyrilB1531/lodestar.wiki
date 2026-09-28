@@ -34,6 +34,7 @@ worth having.
 | Member | What it does |
 | --- | --- |
 | [`CsrMatrix`](Abstractions-csrmatrix) | The matrix: three arrays, and what the layout guarantees. |
+| [`CsrMatrix(rowCount, columnCount, values, columnIndices, rowPointers)`](Abstractions-csrmatrix-constructor) | Builds a matrix from its three arrays, refusing any that do not describe one. |
 | [`CsrMatrix.CreateUnchecked`](Abstractions-csrmatrix-createunchecked) | Wraps three arrays already valid by construction, without the constructor's checks. |
 | [`CsrMatrix.Multiply`](Abstractions-csrmatrix-multiply) | The matrix times a dense vector, or times a dense block. |
 | [`CsrMatrix.TransposeMultiply`](Abstractions-csrmatrix-transposemultiply) | The transposed matrix times a dense block, without building the transpose. |
