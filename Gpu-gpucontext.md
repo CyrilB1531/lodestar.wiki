@@ -31,7 +31,9 @@ bool named = context.DeviceName.Length > 0;  // => True
 | [`GpuContext.Create`](Gpu-gpucontext-create) | Opens the best available device, or the CPU accelerator |
 | [`GpuContext.Dispose`](Gpu-gpucontext-dispose) | Frees the accelerator and then the context, in that order |
 
-**Properties** — `Accelerator` is the ILGPU accelerator kernels load onto. `DeviceName` is the
+**Properties** — `Accelerator` is the ILGPU accelerator kernels load onto; read after `Dispose`, it
+throws `ObjectDisposedException` rather than hand out a freed accelerator
+([#1512](https://github.com/CyrilB1531/lodestar/issues/1512)). `DeviceName` is the
 device's own name, which a published figure has to carry. `IsHardwareGpu` says whether that
 device is real graphics hardware.
 
@@ -51,4 +53,4 @@ against a context must be disposed before it.
 **Applies to** — net10.0, netstandard2.1.
 
 **See also** — [the namespace index](Gpu-compute),
-`bench/README.md`'s GPU gate.
+[the package's performance page](Gpu-performance) and its gate.
