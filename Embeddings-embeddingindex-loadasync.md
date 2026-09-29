@@ -21,7 +21,7 @@ what will be accepted and defaults to
 **Returns** — `Task<EmbeddingIndex>`, completing with an index ready to
 [`Search`](Embeddings-embeddingindex-search).
 
-**Exceptions** — `InvalidDataException` for the same reasons as
+**Exceptions** — `ArgumentNullException` when `source` is null. `InvalidDataException` for the same reasons as
 [`Load`](Embeddings-embeddingindex-load). `OperationCanceledException` when `cancellationToken` is
 signalled.
 

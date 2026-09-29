@@ -45,6 +45,9 @@ A matrix straight out of [`TfidfVectorizer`](Text-tfidfvectorizer) is already L2
 every row's norm is `1` and calling this on one is a way to confirm that rather than to learn
 something new.
 
+A stored `NaN` or infinity is carried into the norm, not refused: the row's norm is then `NaN` or
+`+∞`.
+
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`CsrMatrix.RowL1Norm`](Abstractions-csrmatrix-rowl1norm),

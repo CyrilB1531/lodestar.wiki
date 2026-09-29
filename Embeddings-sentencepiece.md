@@ -47,4 +47,3 @@ A `readonly record struct`, so it is copied rather than referenced and compares 
 | Member | What it does |
 | --- | --- |
 | [`SentencePiece.GetHashCode`](Embeddings-sentencepiece-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
-| [`SentencePiece.GetHashCode`](Embeddings-sentencepiece-gethashcode) | A hash consistent with the equality, every `NaN` alike. |
