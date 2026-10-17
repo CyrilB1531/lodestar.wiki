@@ -27,7 +27,7 @@ every value is tied, leaves tau undefined and both numbers are `NaN`.
 [`ExactMethod.Exact`](Stats-exactmethod) and either sample holds a tie, or when `nanPolicy` is
 [`NanPolicy.Raise`](Stats-nanpolicy) and either sample holds a `NaN`.
 `ArgumentOutOfRangeException` when `method` is [`ExactMethod.Exact`](Stats-exactmethod) and the null
-distribution's table would exceed twenty million cells.
+distribution's table would exceed twenty million cells. `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — the same eight tasting panels the other two measure.
 
