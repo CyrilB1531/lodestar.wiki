@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Abstractions is **0.2.0** — read [its documentation](Abstractions-0.2.0-csrmatrix).
+
 [Home](Home) › [Abstractions](Abstractions) › [The shared sparse primitive](Abstractions-sparse)
 
 # CsrMatrix.Multiply
