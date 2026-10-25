@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.FisherSnedecorIsf
@@ -14,7 +17,7 @@ public static double FisherSnedecorIsf(double p, double numeratorDf, double deno
 
 **Returns** — `scipy.stats.f.isf(p, dfn, dfd)`.
 
-**Exceptions** — `ArgumentOutOfRangeException` when `p` is outside `[0, 1]`, `NaN` included, or when either degrees of freedom is not positive. A df of `5e-324`, whose half is not a double, is refused too (#1690).
+**Exceptions** — `ArgumentOutOfRangeException` when `p` is outside `[0, 1]`, `NaN` included, or when either degrees of freedom is not positive.
 
 **Example** — the same 5% critical value, read from the upper tail.
 

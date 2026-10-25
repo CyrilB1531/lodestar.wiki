@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.ChiSquaredSf
@@ -16,7 +19,7 @@ public static double ChiSquaredSf(double x, double df)
 
 **Exceptions** — `ArgumentOutOfRangeException` when `df` is not positive, `NaN` included. `x` is
 **not** refused: the distribution has no mass below zero, so a non-positive statistic returns one
-rather than throwing. A df of `5e-324`, whose half is not a double, is refused too (#1690).
+rather than throwing.
 
 **Example** — a log-rank test on two groups carries one degree of freedom.
 

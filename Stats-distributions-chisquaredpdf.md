@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.ChiSquaredPdf
@@ -15,7 +18,7 @@ past two and answers `NaN` ([decision 0010](0010-each-algorithm-follows-its-defi
 
 **Returns** — `scipy.stats.chi2.pdf(x, df)`.
 
-**Exceptions** — `ArgumentOutOfRangeException` when `df` is not positive, `NaN` included. A df of `5e-324`, whose half is not a double, is refused too (#1690).
+**Exceptions** — `ArgumentOutOfRangeException` when `df` is not positive, `NaN` included.
 
 **Example** — the density at two, on four degrees of freedom.
 

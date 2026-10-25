@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Distribution tails](Stats-tails)
 
 # Distributions.ChiSquaredCdf
@@ -14,7 +17,7 @@ public static double ChiSquaredCdf(double x, double df)
 
 **Returns** — `scipy.stats.chi2.cdf(x, df)`.
 
-**Exceptions** — `ArgumentOutOfRangeException` when `df` is not positive, `NaN` included. A df of `5e-324`, whose half is not a double, is refused too (#1690).
+**Exceptions** — `ArgumentOutOfRangeException` when `df` is not positive, `NaN` included.
 
 **Example** — the mass below the 5% critical value on one degree of freedom.
 
