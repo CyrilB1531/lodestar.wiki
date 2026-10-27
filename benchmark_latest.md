@@ -200,14 +200,14 @@ WarmupCount=3
 
 ### Lodestar.Stats.Benchmarks.CorrelationBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -217,21 +217,21 @@ WarmupCount=3
 
 | Method                         | PairCount | Mean             | Error            | StdDev        | Ratio    | RatioSD | Gen0     | Gen1     | Gen2     | Allocated | Alloc Ratio |
 |------------------------------- |---------- |-----------------:|-----------------:|--------------:|---------:|--------:|---------:|---------:|---------:|----------:|------------:|
-| **Lodestar_Pearson**               | **100**       |         **622.8 ns** |        **292.61 ns** |      **16.04 ns** |     **1.00** |    **0.03** |        **-** |        **-** |        **-** |         **-** |          **NA** |
-| MetaNumerics_Pearson           | 100       |         560.3 ns |         54.70 ns |       3.00 ns |     0.90 |    0.02 |   0.0095 |        - |        - |     168 B |          NA |
-| Lodestar_Spearman              | 100       |       1,447.0 ns |         77.62 ns |       4.25 ns |     2.32 |    0.05 |   0.2460 |        - |        - |    4144 B |          NA |
-| MetaNumerics_Spearman          | 100       |       1,880.0 ns |         75.06 ns |       4.11 ns |     3.02 |    0.07 |   0.1202 |        - |        - |    2024 B |          NA |
-| Lodestar_KendallTau            | 100       |       2,872.7 ns |        282.33 ns |      15.48 ns |     4.61 |    0.10 |        - |        - |        - |         - |          NA |
-| MetaNumerics_KendallTau        | 100       |       5,814.2 ns |        504.56 ns |      27.66 ns |     9.34 |    0.21 |   0.0076 |        - |        - |     152 B |          NA |
-| Lodestar_KendallTau_Asymptotic | 100       |       2,956.4 ns |      1,180.19 ns |      64.69 ns |     4.75 |    0.14 |        - |        - |        - |         - |          NA |
+| **Lodestar_Pearson**               | **100**       |         **964.6 ns** |         **12.26 ns** |       **0.67 ns** |     **1.00** |    **0.00** |        **-** |        **-** |        **-** |         **-** |          **NA** |
+| MetaNumerics_Pearson           | 100       |         800.8 ns |         14.32 ns |       0.79 ns |     0.83 |    0.00 |   0.0095 |        - |        - |     168 B |          NA |
+| Lodestar_Spearman              | 100       |       2,761.5 ns |        811.99 ns |      44.51 ns |     2.86 |    0.04 |   0.2441 |        - |        - |    4144 B |          NA |
+| MetaNumerics_Spearman          | 100       |       3,938.1 ns |        222.11 ns |      12.17 ns |     4.08 |    0.01 |   0.1144 |        - |        - |    2024 B |          NA |
+| Lodestar_KendallTau            | 100       |       5,312.7 ns |         45.29 ns |       2.48 ns |     5.51 |    0.00 |        - |        - |        - |         - |          NA |
+| MetaNumerics_KendallTau        | 100       |      10,642.8 ns |      3,325.77 ns |     182.30 ns |    11.03 |    0.16 |        - |        - |        - |     152 B |          NA |
+| Lodestar_KendallTau_Asymptotic | 100       |       5,308.8 ns |          2.21 ns |       0.12 ns |     5.50 |    0.00 |        - |        - |        - |         - |          NA |
 |                                |           |                  |                  |               |          |         |          |          |          |           |             |
-| **Lodestar_Pearson**               | **10000**     |      **56,773.5 ns** |      **7,052.32 ns** |     **386.56 ns** |     **1.00** |    **0.01** |        **-** |        **-** |        **-** |         **-** |          **NA** |
-| MetaNumerics_Pearson           | 10000     |      42,609.8 ns |     10,688.42 ns |     585.87 ns |     0.75 |    0.01 |        - |        - |        - |     168 B |          NA |
-| Lodestar_Spearman              | 10000     |     574,785.5 ns |    315,261.52 ns |  17,280.55 ns |    10.12 |    0.27 | 166.0156 | 166.0156 | 166.0156 | 1324848 B |          NA |
-| MetaNumerics_Spearman          | 10000     |   1,346,122.4 ns |    517,506.81 ns |  28,366.29 ns |    23.71 |    0.45 |   7.8125 |        - |        - |  160427 B |          NA |
-| Lodestar_KendallTau            | 10000     |   1,704,477.9 ns |    696,985.76 ns |  38,204.14 ns |    30.02 |    0.61 |        - |        - |        - |         - |          NA |
-| MetaNumerics_KendallTau        | 10000     | 186,032,477.8 ns | 14,763,802.45 ns | 809,253.83 ns | 3,276.85 |   22.90 |        - |        - |        - |         - |          NA |
-| Lodestar_KendallTau_Asymptotic | 10000     |   1,693,905.3 ns |    120,927.41 ns |   6,628.44 ns |    29.84 |    0.20 |        - |        - |        - |         - |          NA |
+| **Lodestar_Pearson**               | **10000**     |      **86,248.7 ns** |      **3,017.57 ns** |     **165.40 ns** |     **1.00** |    **0.00** |        **-** |        **-** |        **-** |         **-** |          **NA** |
+| MetaNumerics_Pearson           | 10000     |      57,285.7 ns |     12,086.48 ns |     662.50 ns |     0.66 |    0.01 |        - |        - |        - |     168 B |          NA |
+| Lodestar_Spearman              | 10000     |   1,211,364.8 ns |    406,983.59 ns |  22,308.14 ns |    14.05 |    0.23 | 166.0156 | 166.0156 | 166.0156 | 1324850 B |          NA |
+| MetaNumerics_Spearman          | 10000     |   1,944,398.0 ns |     53,596.49 ns |   2,937.80 ns |    22.54 |    0.05 |   7.8125 |        - |        - |  160427 B |          NA |
+| Lodestar_KendallTau            | 10000     |   2,133,363.9 ns |     19,572.09 ns |   1,072.81 ns |    24.74 |    0.04 |        - |        - |        - |         - |          NA |
+| MetaNumerics_KendallTau        | 10000     | 288,143,160.7 ns | 12,498,236.42 ns | 685,070.51 ns | 3,340.85 |    8.84 |        - |        - |        - |         - |          NA |
+| Lodestar_KendallTau_Asymptotic | 10000     |   2,140,558.9 ns |      5,375.50 ns |     294.65 ns |    24.82 |    0.04 |        - |        - |        - |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -510,14 +510,14 @@ WarmupCount=3
 
 ### Lodestar.Stats.Benchmarks.KsAutoBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -527,11 +527,11 @@ WarmupCount=3
 
 | Method            | SampleSize | Mean        | Error      | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
 |------------------ |----------- |------------:|-----------:|----------:|------:|--------:|-------:|----------:|------------:|
-| **Before_Asymptotic** | **1000**       |    **13.53 μs** |   **4.489 μs** |  **0.246 μs** |  **1.00** |    **0.02** | **0.9613** |  **15.73 KB** |        **1.00** |
-| After_Auto        | 1000       |    15.13 μs |   0.612 μs |  0.034 μs |  1.12 |    0.02 | 0.9460 |  15.67 KB |        1.00 |
+| **Before_Asymptotic** | **1000**       |    **31.93 μs** |  **24.050 μs** |  **1.318 μs** |  **1.00** |    **0.05** | **0.9155** |  **15.73 KB** |        **1.00** |
+| After_Auto        | 1000       |    35.25 μs |   2.283 μs |  0.125 μs |  1.11 |    0.04 | 0.9155 |  15.67 KB |        1.00 |
 |                   |            |             |            |           |       |         |        |           |             |
-| **Before_Asymptotic** | **10000**      | **1,413.20 μs** | **634.573 μs** | **34.783 μs** |  **1.00** |    **0.03** | **7.8125** |  **156.3 KB** |        **1.00** |
-| After_Auto        | 10000      | 1,062.88 μs | 135.753 μs |  7.441 μs |  0.75 |    0.02 | 7.8125 |  156.3 KB |        1.00 |
+| **Before_Asymptotic** | **10000**      | **2,002.65 μs** |  **47.256 μs** |  **2.590 μs** |  **1.00** |    **0.00** | **7.8125** |  **156.3 KB** |        **1.00** |
+| After_Auto        | 10000      | 1,467.98 μs | 373.339 μs | 20.464 μs |  0.73 |    0.01 | 7.8125 |  156.3 KB |        1.00 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -644,14 +644,14 @@ WarmupCount=3
 
 ### Lodestar.Stats.Benchmarks.MetaNumericsStatsBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -659,41 +659,41 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                         | SampleSize | Mean            | Error          | StdDev        | Ratio  | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|------------------------------- |----------- |----------------:|---------------:|--------------:|-------:|--------:|-------:|----------:|------------:|
-| **Lodestar_StudentT**              | **100**        |       **562.18 ns** |      **49.001 ns** |      **2.686 ns** |   **1.00** |    **0.01** | **0.0038** |      **64 B** |        **1.00** |
-| MetaNumerics_StudentT          | 100        |     1,602.81 ns |     527.844 ns |     28.933 ns |   2.85 |    0.05 | 0.0057 |     104 B |        1.62 |
-| Lodestar_MannWhitney           | 100        |     1,220.73 ns |     113.173 ns |      6.203 ns |   2.17 |    0.01 |      - |         - |        0.00 |
-| MetaNumerics_MannWhitney       | 100        |     2,076.54 ns |   1,505.575 ns |     82.526 ns |   3.69 |    0.13 | 0.0687 |    1176 B |       18.38 |
-| Lodestar_KruskalWallis         | 100        |     3,772.34 ns |     878.369 ns |     48.146 ns |   6.71 |    0.08 |      - |      32 B |        0.50 |
-| MetaNumerics_KruskalWallis     | 100        |     5,014.05 ns |     272.633 ns |     14.944 ns |   8.92 |    0.04 | 0.1068 |    1896 B |       29.62 |
-| Lodestar_KolmogorovSmirnov     | 100        |     1,252.20 ns |     632.128 ns |     34.649 ns |   2.23 |    0.05 | 0.0973 |    1648 B |       25.75 |
-| MetaNumerics_KolmogorovSmirnov | 100        |     2,082.90 ns |     215.221 ns |     11.797 ns |   3.71 |    0.02 | 0.0687 |    1168 B |       18.25 |
-| Lodestar_OneWayAnova           | 100        |       460.26 ns |      33.655 ns |      1.845 ns |   0.82 |    0.00 | 0.0019 |      32 B |        0.50 |
-| MetaNumerics_OneWayAnova       | 100        |     2,180.28 ns |   1,370.462 ns |     75.120 ns |   3.88 |    0.12 | 0.0420 |     744 B |       11.62 |
-| Lodestar_Wilcoxon              | 100        |       684.69 ns |     100.442 ns |      5.506 ns |   1.22 |    0.01 | 0.0486 |     824 B |       12.88 |
-| MetaNumerics_Wilcoxon          | 100        |       547.95 ns |     149.714 ns |      8.206 ns |   0.97 |    0.01 | 0.0582 |     976 B |       15.25 |
-| Lodestar_FisherExact           | 100        |       257.66 ns |     148.384 ns |      8.133 ns |   0.46 |    0.01 |      - |         - |        0.00 |
-| MetaNumerics_FisherExact       | 100        |       905.24 ns |     118.520 ns |      6.496 ns |   1.61 |    0.01 | 0.0563 |     944 B |       14.75 |
-| Lodestar_ChiSquare             | 100        |        66.96 ns |      39.131 ns |      2.145 ns |   0.12 |    0.00 | 0.0100 |     168 B |        2.62 |
-| MetaNumerics_ChiSquare         | 100        |       410.61 ns |     218.113 ns |     11.956 ns |   0.73 |    0.02 | 0.0577 |     968 B |       15.12 |
-|                                |            |                 |                |               |        |         |        |           |             |
-| **Lodestar_StudentT**              | **10000**      |    **30,221.80 ns** |   **1,842.177 ns** |    **100.976 ns** |  **1.000** |    **0.00** |      **-** |      **64 B** |        **1.00** |
-| MetaNumerics_StudentT          | 10000      |   131,868.39 ns |  24,205.602 ns |  1,326.791 ns |  4.363 |    0.04 |      - |     104 B |        1.62 |
-| Lodestar_MannWhitney           | 10000      |   271,615.62 ns |  35,878.948 ns |  1,966.646 ns |  8.987 |    0.06 |      - |         - |        0.00 |
-| MetaNumerics_MannWhitney       | 10000      | 1,415,391.66 ns | 151,506.100 ns |  8,304.561 ns | 46.834 |    0.27 | 3.9063 |   80379 B |    1,255.92 |
-| Lodestar_KruskalWallis         | 10000      |   660,352.28 ns |  84,897.144 ns |  4,653.499 ns | 21.850 |    0.15 |      - |      33 B |        0.52 |
-| MetaNumerics_KruskalWallis     | 10000      | 2,394,124.78 ns | 444,526.455 ns | 24,365.995 ns | 79.219 |    0.73 | 3.9063 |  120702 B |    1,885.97 |
-| Lodestar_KolmogorovSmirnov     | 10000      | 1,041,838.93 ns | 128,440.649 ns |  7,040.265 ns | 34.473 |    0.23 | 7.8125 |  160051 B |    2,500.80 |
-| MetaNumerics_KolmogorovSmirnov | 10000      | 1,453,107.73 ns |  35,664.424 ns |  1,954.887 ns | 48.082 |    0.15 | 3.9063 |   80371 B |    1,255.80 |
-| Lodestar_OneWayAnova           | 10000      |    42,818.35 ns |   9,592.312 ns |    525.787 ns |  1.417 |    0.02 |      - |      32 B |        0.50 |
-| MetaNumerics_OneWayAnova       | 10000      |   196,938.35 ns |   3,796.811 ns |    208.116 ns |  6.516 |    0.02 |      - |     744 B |       11.62 |
-| Lodestar_Wilcoxon              | 10000      |   111,481.55 ns |  17,607.426 ns |    965.122 ns |  3.689 |    0.03 | 4.7607 |   80056 B |    1,250.88 |
-| MetaNumerics_Wilcoxon          | 10000      |   201,808.22 ns | 138,066.254 ns |  7,567.877 ns |  6.678 |    0.22 | 4.6387 |   80176 B |    1,252.75 |
-| Lodestar_FisherExact           | 10000      |       260.96 ns |     172.023 ns |      9.429 ns |  0.009 |    0.00 |      - |         - |        0.00 |
-| MetaNumerics_FisherExact       | 10000      |       906.99 ns |     221.628 ns |     12.148 ns |  0.030 |    0.00 | 0.0563 |     944 B |       14.75 |
-| Lodestar_ChiSquare             | 10000      |        66.84 ns |       9.693 ns |      0.531 ns |  0.002 |    0.00 | 0.0100 |     168 B |        2.62 |
-| MetaNumerics_ChiSquare         | 10000      |       414.80 ns |     201.263 ns |     11.032 ns |  0.014 |    0.00 | 0.0577 |     968 B |       15.12 |
+| Method                         | SampleSize | Mean           | Error         | StdDev       | Ratio  | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|------------------------------- |----------- |---------------:|--------------:|-------------:|-------:|--------:|-------:|----------:|------------:|
+| **Lodestar_StudentT**              | **100**        |     **1,033.3 ns** |      **27.59 ns** |      **1.51 ns** |   **1.00** |    **0.00** | **0.0038** |      **64 B** |        **1.00** |
+| MetaNumerics_StudentT          | 100        |     2,221.3 ns |     545.24 ns |     29.89 ns |   2.15 |    0.03 | 0.0038 |     104 B |        1.62 |
+| Lodestar_MannWhitney           | 100        |     2,261.0 ns |     128.39 ns |      7.04 ns |   2.19 |    0.01 |      - |         - |        0.00 |
+| MetaNumerics_MannWhitney       | 100        |     3,906.7 ns |     224.94 ns |     12.33 ns |   3.78 |    0.01 | 0.0687 |    1176 B |       18.38 |
+| Lodestar_KruskalWallis         | 100        |     7,330.4 ns |     436.39 ns |     23.92 ns |   7.09 |    0.02 |      - |      32 B |        0.50 |
+| MetaNumerics_KruskalWallis     | 100        |     9,698.2 ns |   3,849.77 ns |    211.02 ns |   9.39 |    0.18 | 0.1068 |    1896 B |       29.62 |
+| Lodestar_KolmogorovSmirnov     | 100        |     2,519.6 ns |     101.83 ns |      5.58 ns |   2.44 |    0.01 | 0.0954 |    1648 B |       25.75 |
+| MetaNumerics_KolmogorovSmirnov | 100        |     4,028.4 ns |     154.73 ns |      8.48 ns |   3.90 |    0.01 | 0.0687 |    1168 B |       18.25 |
+| Lodestar_OneWayAnova           | 100        |       966.8 ns |     155.27 ns |      8.51 ns |   0.94 |    0.01 | 0.0019 |      32 B |        0.50 |
+| MetaNumerics_OneWayAnova       | 100        |     3,162.4 ns |      17.97 ns |      0.98 ns |   3.06 |    0.00 | 0.0420 |     744 B |       11.62 |
+| Lodestar_Wilcoxon              | 100        |     1,067.7 ns |      77.74 ns |      4.26 ns |   1.03 |    0.00 | 0.0477 |     824 B |       12.88 |
+| MetaNumerics_Wilcoxon          | 100        |     1,030.3 ns |      36.47 ns |      2.00 ns |   1.00 |    0.00 | 0.0572 |     976 B |       15.25 |
+| Lodestar_FisherExact           | 100        |       461.2 ns |      39.62 ns |      2.17 ns |   0.45 |    0.00 |      - |         - |        0.00 |
+| MetaNumerics_FisherExact       | 100        |     1,563.6 ns |      98.05 ns |      5.37 ns |   1.51 |    0.00 | 0.0553 |     944 B |       14.75 |
+| Lodestar_ChiSquare             | 100        |       117.8 ns |      20.32 ns |      1.11 ns |   0.11 |    0.00 | 0.0100 |     168 B |        2.62 |
+| MetaNumerics_ChiSquare         | 100        |       692.1 ns |     130.36 ns |      7.15 ns |   0.67 |    0.01 | 0.0572 |     968 B |       15.12 |
+|                                |            |                |               |              |        |         |        |           |             |
+| **Lodestar_StudentT**              | **10000**      |    **60,328.8 ns** |     **568.42 ns** |     **31.16 ns** |  **1.000** |    **0.00** |      **-** |      **64 B** |        **1.00** |
+| MetaNumerics_StudentT          | 10000      |   178,846.2 ns |   2,340.85 ns |    128.31 ns |  2.965 |    0.00 |      - |     104 B |        1.62 |
+| Lodestar_MannWhitney           | 10000      |   687,993.5 ns |  14,975.72 ns |    820.87 ns | 11.404 |    0.01 |      - |         - |        0.00 |
+| MetaNumerics_MannWhitney       | 10000      | 2,078,287.3 ns | 104,967.24 ns |  5,753.61 ns | 34.449 |    0.08 | 3.9063 |   80382 B |    1,255.97 |
+| Lodestar_KruskalWallis         | 10000      | 1,468,022.5 ns |  50,106.04 ns |  2,746.48 ns | 24.334 |    0.04 |      - |      35 B |        0.55 |
+| MetaNumerics_KruskalWallis     | 10000      | 3,644,554.0 ns | 557,930.43 ns | 30,582.05 ns | 60.411 |    0.44 | 3.9063 |  120702 B |    1,885.97 |
+| Lodestar_KolmogorovSmirnov     | 10000      | 1,471,655.4 ns | 399,533.35 ns | 21,899.77 ns | 24.394 |    0.31 | 7.8125 |  160051 B |    2,500.80 |
+| MetaNumerics_KolmogorovSmirnov | 10000      | 2,141,357.6 ns |  82,690.91 ns |  4,532.57 ns | 35.495 |    0.07 | 3.9063 |   80374 B |    1,255.84 |
+| Lodestar_OneWayAnova           | 10000      |    85,628.7 ns |  32,744.54 ns |  1,794.84 ns |  1.419 |    0.03 |      - |      32 B |        0.50 |
+| MetaNumerics_OneWayAnova       | 10000      |   269,799.8 ns |  36,571.12 ns |  2,004.59 ns |  4.472 |    0.03 |      - |     745 B |       11.64 |
+| Lodestar_Wilcoxon              | 10000      |   186,929.7 ns |   8,070.56 ns |    442.37 ns |  3.099 |    0.01 | 4.6387 |   80056 B |    1,250.88 |
+| MetaNumerics_Wilcoxon          | 10000      |   379,505.7 ns |  12,085.25 ns |    662.43 ns |  6.291 |    0.01 | 4.3945 |   80177 B |    1,252.77 |
+| Lodestar_FisherExact           | 10000      |       459.4 ns |      23.85 ns |      1.31 ns |  0.008 |    0.00 |      - |         - |        0.00 |
+| MetaNumerics_FisherExact       | 10000      |     1,546.1 ns |     210.45 ns |     11.54 ns |  0.026 |    0.00 | 0.0553 |     944 B |       14.75 |
+| Lodestar_ChiSquare             | 10000      |       116.7 ns |       9.12 ns |      0.50 ns |  0.002 |    0.00 | 0.0100 |     168 B |        2.62 |
+| MetaNumerics_ChiSquare         | 10000      |       684.5 ns |      52.96 ns |      2.90 ns |  0.011 |    0.00 | 0.0572 |     968 B |       15.12 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -962,14 +962,14 @@ WarmupCount=3
 
 ### Lodestar.Stats.Benchmarks.VarianceAndFitBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -977,27 +977,27 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                   | GroupSize | Mean         | Error         | StdDev       | Ratio | RatioSD | Gen0    | Gen1   | Allocated | Alloc Ratio |
-|------------------------- |---------- |-------------:|--------------:|-------------:|------:|--------:|--------:|-------:|----------:|------------:|
-| **Lodestar_Levene**          | **100**       |   **1,001.7 ns** |     **188.33 ns** |     **10.32 ns** |  **1.00** |    **0.01** |  **0.3014** | **0.0019** |    **5072 B** |       **1.000** |
-| Accord_Levene            | 100       |   1,981.6 ns |   1,359.32 ns |     74.51 ns |  1.98 |    0.07 |  0.3242 |      - |    5480 B |       1.080 |
-| Lodestar_Bartlett        | 100       |     279.6 ns |     109.97 ns |      6.03 ns |  0.28 |    0.01 |  0.0048 |      - |      80 B |       0.016 |
-| Accord_Bartlett          | 100       |     518.6 ns |      88.27 ns |      4.84 ns |  0.52 |    0.01 |  0.0095 |      - |     168 B |       0.033 |
-| Lodestar_Binomial        | 100       |     463.1 ns |     108.03 ns |      5.92 ns |  0.46 |    0.01 |  0.0029 |      - |      48 B |       0.009 |
-| Accord_Binomial          | 100       |   2,381.5 ns |     212.84 ns |     11.67 ns |  2.38 |    0.02 |  0.1297 |      - |    2216 B |       0.437 |
-| Lodestar_AndersonDarling | 100       |   4,940.5 ns |   2,646.05 ns |    145.04 ns |  4.93 |    0.13 |  0.0534 |      - |    1000 B |       0.197 |
-| Accord_AndersonDarling   | 100       |   3,604.8 ns |     460.55 ns |     25.24 ns |  3.60 |    0.04 |  0.0648 |      - |    1096 B |       0.216 |
-| Lodestar_ClopperPearson  | 100       |   2,837.1 ns |     679.41 ns |     37.24 ns |  2.83 |    0.04 |       - |      - |      48 B |       0.009 |
-|                          |           |              |               |              |       |         |         |        |           |             |
-| **Lodestar_Levene**          | **10000**     | **184,221.7 ns** | **195,437.48 ns** | **10,712.59 ns** | **1.002** |    **0.07** | **28.5645** |      **-** |  **480272 B** |       **1.000** |
-| Accord_Levene            | 10000     | 869,594.0 ns | 271,441.08 ns | 14,878.60 ns | 4.731 |    0.24 | 28.3203 | 6.8359 |  480681 B |       1.001 |
-| Lodestar_Bartlett        | 10000     |  28,559.8 ns |   9,761.76 ns |    535.07 ns | 0.155 |    0.01 |       - |      - |      80 B |       0.000 |
-| Accord_Bartlett          | 10000     |  55,284.6 ns |  22,515.81 ns |  1,234.17 ns | 0.301 |    0.02 |       - |      - |     168 B |       0.000 |
-| Lodestar_Binomial        | 10000     |     608.1 ns |     444.63 ns |     24.37 ns | 0.003 |    0.00 |  0.0029 |      - |      48 B |       0.000 |
-| Accord_Binomial          | 10000     | 495,331.6 ns | 328,496.33 ns | 18,005.99 ns | 2.695 |    0.16 | 11.7188 | 2.9297 |  200216 B |       0.417 |
-| Lodestar_AndersonDarling | 10000     | 937,823.0 ns | 474,562.95 ns | 26,012.40 ns | 5.102 |    0.28 |  3.9063 |      - |   80201 B |       0.167 |
-| Accord_AndersonDarling   | 10000     |           NA |            NA |           NA |     ? |       ? |      NA |     NA |        NA |           ? |
-| Lodestar_ClopperPearson  | 10000     |   7,587.1 ns |     708.88 ns |     38.86 ns | 0.041 |    0.00 |       - |      - |      48 B |       0.000 |
+| Method                   | GroupSize | Mean           | Error         | StdDev      | Ratio | RatioSD | Gen0    | Gen1   | Allocated | Alloc Ratio |
+|------------------------- |---------- |---------------:|--------------:|------------:|------:|--------:|--------:|-------:|----------:|------------:|
+| **Lodestar_Levene**          | **100**       |     **2,128.9 ns** |     **119.71 ns** |     **6.56 ns** |  **1.00** |    **0.00** |  **0.3014** |      **-** |    **5072 B** |       **1.000** |
+| Accord_Levene            | 100       |     4,186.3 ns |     424.73 ns |    23.28 ns |  1.97 |    0.01 |  0.3204 |      - |    5480 B |       1.080 |
+| Lodestar_Bartlett        | 100       |       602.6 ns |      39.98 ns |     2.19 ns |  0.28 |    0.00 |  0.0048 |      - |      80 B |       0.016 |
+| Accord_Bartlett          | 100       |     1,161.1 ns |      22.08 ns |     1.21 ns |  0.55 |    0.00 |  0.0095 |      - |     168 B |       0.033 |
+| Lodestar_Binomial        | 100       |       759.0 ns |      74.15 ns |     4.06 ns |  0.36 |    0.00 |  0.0029 |      - |      48 B |       0.009 |
+| Accord_Binomial          | 100       |     4,705.0 ns |     969.78 ns |    53.16 ns |  2.21 |    0.02 |  0.1297 |      - |    2216 B |       0.437 |
+| Lodestar_AndersonDarling | 100       |     8,594.8 ns |     375.86 ns |    20.60 ns |  4.04 |    0.01 |  0.0458 |      - |    1000 B |       0.197 |
+| Accord_AndersonDarling   | 100       |     6,355.4 ns |     537.47 ns |    29.46 ns |  2.99 |    0.01 |  0.0610 |      - |    1096 B |       0.216 |
+| Lodestar_ClopperPearson  | 100       |     4,087.5 ns |     226.61 ns |    12.42 ns |  1.92 |    0.01 |       - |      - |      48 B |       0.009 |
+|                          |           |                |               |             |       |         |         |        |           |             |
+| **Lodestar_Levene**          | **10000**     |   **383,900.3 ns** |  **29,159.37 ns** | **1,598.32 ns** | **1.000** |    **0.01** | **28.3203** |      **-** |  **480272 B** |       **1.000** |
+| Accord_Levene            | 10000     | 1,349,935.8 ns | 123,685.81 ns | 6,779.64 ns | 3.516 |    0.02 | 27.3438 | 5.8594 |  480681 B |       1.001 |
+| Lodestar_Bartlett        | 10000     |    56,844.7 ns |  16,288.03 ns |   892.80 ns | 0.148 |    0.00 |       - |      - |      80 B |       0.000 |
+| Accord_Bartlett          | 10000     |   112,640.3 ns |   3,224.74 ns |   176.76 ns | 0.293 |    0.00 |       - |      - |     168 B |       0.000 |
+| Lodestar_Binomial        | 10000     |       991.9 ns |     120.93 ns |     6.63 ns | 0.003 |    0.00 |  0.0019 |      - |      48 B |       0.000 |
+| Accord_Binomial          | 10000     |   919,043.8 ns |  71,419.39 ns | 3,914.74 ns | 2.394 |    0.01 | 11.7188 | 2.9297 |  200217 B |       0.417 |
+| Lodestar_AndersonDarling | 10000     | 1,395,357.1 ns |  32,994.15 ns | 1,808.52 ns | 3.635 |    0.01 |  3.9063 |      - |   80201 B |       0.167 |
+| Accord_AndersonDarling   | 10000     |             NA |            NA |          NA |     ? |       ? |      NA |     NA |        NA |           ? |
+| Lodestar_ClopperPearson  | 10000     |    10,712.7 ns |     775.95 ns |    42.53 ns | 0.028 |    0.00 |       - |      - |      48 B |       0.000 |
 
 Benchmarks with issues:
   VarianceAndFitBenchmarks.Accord_AndersonDarling: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3) [GroupSize=10000]
@@ -1069,14 +1069,14 @@ WarmupCount=3
 
 ### Lodestar.Survival.Benchmarks.CoxBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1084,25 +1084,25 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method | SampleSize | Covariates | Mean        | Error       | StdDev    | Gen0     | Gen1     | Gen2     | Allocated  |
-|------- |----------- |----------- |------------:|------------:|----------:|---------:|---------:|---------:|-----------:|
-| **Fit**    | **1000**       | **2**          |    **203.6 μs** |    **28.43 μs** |   **1.56 μs** |   **8.3008** |   **1.4648** |        **-** |  **139.09 KB** |
-| **Fit**    | **1000**       | **8**          |  **1,254.1 μs** | **1,163.95 μs** |  **63.80 μs** |  **11.7188** |   **1.9531** |        **-** |  **196.98 KB** |
-| **Fit**    | **10000**      | **2**          |  **3,789.7 μs** |   **194.09 μs** |  **10.64 μs** | **164.0625** | **164.0625** | **164.0625** | **1247.39 KB** |
-| **Fit**    | **10000**      | **8**          | **12,807.9 μs** | **5,021.07 μs** | **275.22 μs** | **281.2500** | **265.6250** | **250.0000** | **1735.44 KB** |
+| Method | SampleSize | Covariates | Mean        | Error      | StdDev   | Gen0     | Gen1     | Gen2     | Allocated  |
+|------- |----------- |----------- |------------:|-----------:|---------:|---------:|---------:|---------:|-----------:|
+| **Fit**    | **1000**       | **2**          |    **206.9 μs** |   **102.1 μs** |  **5.59 μs** |   **8.3008** |   **1.4648** |        **-** |  **139.09 KB** |
+| **Fit**    | **1000**       | **8**          |  **1,205.2 μs** |   **362.4 μs** | **19.87 μs** |  **11.7188** |   **1.9531** |        **-** |  **196.98 KB** |
+| **Fit**    | **10000**      | **2**          |  **3,717.8 μs** |   **454.3 μs** | **24.90 μs** | **164.0625** | **164.0625** | **164.0625** | **1247.39 KB** |
+| **Fit**    | **10000**      | **8**          | **12,516.1 μs** | **1,353.4 μs** | **74.18 μs** | **281.2500** | **265.6250** | **250.0000** | **1734.99 KB** |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Survival.Benchmarks.SurvivalBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1112,21 +1112,21 @@ WarmupCount=3
 
 | Method              | SampleSize | DistinctPercent | Mean          | Error         | StdDev      | Ratio | RatioSD | Gen0      | Gen1      | Gen2     | Allocated  | Alloc Ratio |
 |-------------------- |----------- |---------------- |--------------:|--------------:|------------:|------:|--------:|----------:|----------:|---------:|-----------:|------------:|
-| **KaplanMeierEstimate** | **1000**       | **4**               |      **8.650 μs** |     **0.6687 μs** |   **0.0367 μs** |  **1.00** |    **0.01** |    **0.9766** |    **0.0153** |        **-** |   **15.98 KB** |        **1.00** |
-| NelsonAalenEstimate | 1000       | 4               |      7.910 μs |     1.5519 μs |   0.0851 μs |  0.91 |    0.01 |    0.9308 |    0.0153 |        - |   15.27 KB |        0.96 |
-| LogRankTest         | 1000       | 4               |     12.075 μs |     6.2894 μs |   0.3447 μs |  1.40 |    0.03 |    1.6327 |    0.0763 |        - |   26.84 KB |        1.68 |
+| **KaplanMeierEstimate** | **1000**       | **4**               |      **8.274 μs** |     **1.4573 μs** |   **0.0799 μs** |  **1.00** |    **0.01** |    **0.9766** |    **0.0153** |        **-** |   **15.98 KB** |        **1.00** |
+| NelsonAalenEstimate | 1000       | 4               |      7.411 μs |     2.1075 μs |   0.1155 μs |  0.90 |    0.01 |    0.9308 |    0.0229 |        - |   15.27 KB |        0.96 |
+| LogRankTest         | 1000       | 4               |     11.252 μs |     0.8133 μs |   0.0446 μs |  1.36 |    0.01 |    1.6327 |    0.0763 |        - |   26.84 KB |        1.68 |
 |                     |            |                 |               |               |             |       |         |           |           |          |            |             |
-| **KaplanMeierEstimate** | **1000**       | **100**             |     **33.886 μs** |     **4.7055 μs** |   **0.2579 μs** |  **1.00** |    **0.01** |    **4.3945** |    **0.4883** |        **-** |      **72 KB** |        **1.00** |
-| NelsonAalenEstimate | 1000       | 100             |     12.268 μs |     0.9491 μs |   0.0520 μs |  0.36 |    0.00 |    3.7994 |    0.4120 |        - |    62.2 KB |        0.86 |
-| LogRankTest         | 1000       | 100             |     24.004 μs |     3.4924 μs |   0.1914 μs |  0.71 |    0.01 |    3.0212 |    0.3357 |        - |   49.57 KB |        0.69 |
+| **KaplanMeierEstimate** | **1000**       | **100**             |     **31.812 μs** |     **1.8130 μs** |   **0.0994 μs** |  **1.00** |    **0.00** |    **4.3945** |    **0.4883** |        **-** |      **72 KB** |        **1.00** |
+| NelsonAalenEstimate | 1000       | 100             |     11.944 μs |     1.7401 μs |   0.0954 μs |  0.38 |    0.00 |    3.7994 |    0.4120 |        - |    62.2 KB |        0.86 |
+| LogRankTest         | 1000       | 100             |     24.535 μs |    13.4002 μs |   0.7345 μs |  0.77 |    0.02 |    3.0212 |    0.3357 |        - |   49.57 KB |        0.69 |
 |                     |            |                 |               |               |             |       |         |           |           |          |            |             |
-| **KaplanMeierEstimate** | **100000**     | **4**               |  **6,284.026 μs** |   **801.4958 μs** |  **43.9327 μs** |  **1.00** |    **0.01** |  **335.9375** |  **320.3125** | **320.3125** | **1517.93 KB** |        **1.00** |
-| NelsonAalenEstimate | 100000     | 4               |  6,486.788 μs | 6,029.2933 μs | 330.4859 μs |  1.03 |    0.05 |  335.9375 |  320.3125 | 320.3125 | 1455.34 KB |        0.96 |
-| LogRankTest         | 100000     | 4               |  6,922.388 μs |   913.1291 μs |  50.0517 μs |  1.10 |    0.01 |  507.8125 |  500.0000 | 500.0000 | 2598.83 KB |        1.71 |
+| **KaplanMeierEstimate** | **100000**     | **4**               |  **6,285.534 μs** | **2,680.6150 μs** | **146.9336 μs** |  **1.00** |    **0.03** |  **335.9375** |  **320.3125** | **320.3125** | **1517.93 KB** |        **1.00** |
+| NelsonAalenEstimate | 100000     | 4               |  6,229.353 μs | 1,766.3688 μs |  96.8206 μs |  0.99 |    0.02 |  335.9375 |  320.3125 | 320.3125 | 1455.34 KB |        0.96 |
+| LogRankTest         | 100000     | 4               |  6,787.542 μs | 1,804.3694 μs |  98.9036 μs |  1.08 |    0.03 |  507.8125 |  500.0000 | 500.0000 | 2598.82 KB |        1.71 |
 |                     |            |                 |               |               |             |       |         |           |           |          |            |             |
-| **KaplanMeierEstimate** | **100000**     | **100**             | **10,651.490 μs** | **5,496.0068 μs** | **301.2547 μs** |  **1.00** |    **0.03** | **1125.0000** | **1109.3750** | **968.7500** | **6650.01 KB** |        **1.00** |
-| NelsonAalenEstimate | 100000     | 100             |  9,036.409 μs | 3,692.5193 μs | 202.3994 μs |  0.85 |    0.03 |  843.7500 |  828.1250 | 687.5000 | 5660.22 KB |        0.85 |
-| LogRankTest         | 100000     | 100             | 10,864.444 μs | 2,512.5796 μs | 137.7230 μs |  1.02 |    0.03 |  500.0000 |  500.0000 | 500.0000 | 4916.38 KB |        0.74 |
+| **KaplanMeierEstimate** | **100000**     | **100**             | **10,577.636 μs** | **7,373.1557 μs** | **404.1475 μs** |  **1.00** |    **0.05** | **1046.8750** | **1031.2500** | **890.6250** | **6649.96 KB** |        **1.00** |
+| NelsonAalenEstimate | 100000     | 100             |  8,719.171 μs |   911.6292 μs |  49.9695 μs |  0.83 |    0.03 |  843.7500 |  828.1250 | 687.5000 | 5660.23 KB |        0.85 |
+| LogRankTest         | 100000     | 100             | 11,379.141 μs | 5,636.7760 μs | 308.9707 μs |  1.08 |    0.04 |  500.0000 |  500.0000 | 500.0000 | 4916.38 KB |        0.74 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -1156,14 +1156,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.AgglomerativeIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1171,44 +1171,44 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                 | Rows | Method   | Mean           | Error        | StdDev       | Ratio  | RatioSD | Gen0       | Gen1       | Gen2      | Allocated    | Alloc Ratio |
-|----------------------- |----- |--------- |---------------:|-------------:|-------------:|-------:|--------:|-----------:|-----------:|----------:|-------------:|------------:|
-| **Lodestar_Fit**           | **500**  | **average**  |     **1,126.4 μs** |     **662.8 μs** |     **36.33 μs** |   **1.00** |    **0.04** |   **248.0469** |   **248.0469** |  **248.0469** |   **1022.55 KB** |        **1.00** |
-| Aglomera_GetClustering | 500  | average  |    52,541.3 μs |   1,608.8 μs |     88.18 μs |  46.68 |    1.28 |  3900.0000 |  1600.0000 |  900.0000 |  59881.36 KB |       58.56 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **500**  | **complete** |     **1,141.4 μs** |     **170.6 μs** |      **9.35 μs** |   **1.00** |    **0.01** |   **248.0469** |   **248.0469** |  **248.0469** |    **1022.4 KB** |        **1.00** |
-| Aglomera_GetClustering | 500  | complete |    56,782.3 μs |  29,760.3 μs |  1,631.26 μs |  49.75 |    1.29 |  5111.1111 |  1888.8889 |  888.8889 |   83111.6 KB |       81.29 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **500**  | **single**   |       **398.5 μs** |     **196.4 μs** |     **10.77 μs** |   **1.00** |    **0.03** |     **1.4648** |          **-** |         **-** |     **30.34 KB** |        **1.00** |
-| Aglomera_GetClustering | 500  | single   |    75,533.0 μs |   8,716.0 μs |    477.76 μs | 189.63 |    4.58 |  4857.1429 |  1857.1429 |  857.1429 |  81289.81 KB |    2,678.88 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **500**  | **ward**     |     **1,435.2 μs** |     **129.9 μs** |      **7.12 μs** |   **1.00** |    **0.01** |   **248.0469** |   **248.0469** |  **248.0469** |    **1022.4 KB** |        **1.00** |
-| Aglomera_GetClustering | 500  | ward     |    40,731.3 μs |  36,232.6 μs |  1,986.03 μs |  28.38 |    1.20 |  3928.5714 |  1857.1429 |  928.5714 |  64191.23 KB |       62.78 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **1500** | **average**  |     **8,240.7 μs** |     **991.5 μs** |     **54.35 μs** |   **1.00** |    **0.01** |   **500.0000** |   **500.0000** |  **500.0000** |   **8925.15 KB** |        **1.00** |
-| Aglomera_GetClustering | 1500 | average  |   857,194.8 μs |  64,577.4 μs |  3,539.71 μs | 104.02 |    0.70 | 35000.0000 | 10000.0000 | 4000.0000 | 537147.63 KB |       60.18 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **1500** | **complete** |     **8,627.4 μs** |   **1,640.2 μs** |     **89.91 μs** |   **1.00** |    **0.01** |   **507.8125** |   **500.0000** |  **500.0000** |      **8925 KB** |        **1.00** |
-| Aglomera_GetClustering | 1500 | complete |   988,936.3 μs | 540,270.6 μs | 29,614.05 μs | 114.64 |    3.15 | 48000.0000 | 12000.0000 | 4000.0000 | 747351.66 KB |       83.74 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **1500** | **single**   |     **3,513.5 μs** |     **259.1 μs** |     **14.20 μs** |   **1.00** |    **0.00** |     **3.9063** |          **-** |         **-** |     **89.92 KB** |        **1.00** |
-| Aglomera_GetClustering | 1500 | single   | 1,822,690.4 μs | 788,600.0 μs | 43,225.83 μs | 518.77 |   10.81 | 47000.0000 | 12000.0000 | 4000.0000 |  732677.8 KB |    8,148.29 |
-|                        |      |          |                |              |              |        |         |            |            |           |              |             |
-| **Lodestar_Fit**           | **1500** | **ward**     |    **11,175.0 μs** |   **2,500.0 μs** |    **137.03 μs** |   **1.00** |    **0.01** |   **500.0000** |   **500.0000** |  **500.0000** |      **8925 KB** |        **1.00** |
-| Aglomera_GetClustering | 1500 | ward     |   985,492.0 μs | 635,878.7 μs | 34,854.66 μs |  88.20 |    2.86 | 38000.0000 | 11000.0000 | 4000.0000 | 573626.15 KB |       64.27 |
+| Method                 | Rows | Method   | Mean           | Error         | StdDev       | Ratio  | RatioSD | Gen0       | Gen1       | Gen2      | Allocated    | Alloc Ratio |
+|----------------------- |----- |--------- |---------------:|--------------:|-------------:|-------:|--------:|-----------:|-----------:|----------:|-------------:|------------:|
+| **Lodestar_Fit**           | **500**  | **average**  |     **2,011.0 μs** |     **718.75 μs** |     **39.40 μs** |   **1.00** |    **0.02** |   **248.0469** |   **248.0469** |  **248.0469** |   **1022.55 KB** |        **1.00** |
+| Aglomera_GetClustering | 500  | average  |   101,740.6 μs |   6,068.70 μs |    332.65 μs |  50.61 |    0.87 |  3666.6667 |  1500.0000 |  833.3333 |  59880.82 KB |       58.56 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **500**  | **complete** |     **1,888.0 μs** |      **66.25 μs** |      **3.63 μs** |   **1.00** |    **0.00** |   **248.0469** |   **248.0469** |  **248.0469** |    **1022.4 KB** |        **1.00** |
+| Aglomera_GetClustering | 500  | complete |    93,061.3 μs |  24,151.90 μs |  1,323.85 μs |  49.29 |    0.61 |  5000.0000 |  1800.0000 |  800.0000 |  83111.74 KB |       81.29 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **500**  | **single**   |       **773.0 μs** |      **49.62 μs** |      **2.72 μs** |   **1.00** |    **0.00** |     **0.9766** |          **-** |         **-** |     **30.34 KB** |        **1.00** |
+| Aglomera_GetClustering | 500  | single   |   138,407.8 μs |  95,687.14 μs |  5,244.93 μs | 179.06 |    5.90 |  4750.0000 |  1750.0000 |  750.0000 |  81289.96 KB |    2,678.88 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **500**  | **ward**     |     **2,272.3 μs** |      **94.66 μs** |      **5.19 μs** |   **1.00** |    **0.00** |   **246.0938** |   **246.0938** |  **246.0938** |    **1022.4 KB** |        **1.00** |
+| Aglomera_GetClustering | 500  | ward     |    70,493.5 μs |   8,232.07 μs |    451.23 μs |  31.02 |    0.18 |  3875.0000 |  1750.0000 |  875.0000 |  64191.22 KB |       62.78 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **1500** | **average**  |    **15,578.2 μs** |   **2,446.76 μs** |    **134.12 μs** |   **1.00** |    **0.01** |   **500.0000** |   **500.0000** |  **500.0000** |   **8925.15 KB** |        **1.00** |
+| Aglomera_GetClustering | 1500 | average  | 1,621,925.6 μs | 736,052.94 μs | 40,345.55 μs | 104.12 |    2.37 | 35000.0000 | 10000.0000 | 4000.0000 | 537149.55 KB |       60.18 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **1500** | **complete** |    **14,917.1 μs** |  **15,955.43 μs** |    **874.57 μs** |   **1.00** |    **0.07** |   **500.0000** |   **500.0000** |  **500.0000** |      **8925 KB** |        **1.00** |
+| Aglomera_GetClustering | 1500 | complete | 1,724,902.8 μs | 321,922.83 μs | 17,645.68 μs | 115.89 |    5.81 | 48000.0000 | 12000.0000 | 4000.0000 | 747353.12 KB |       83.74 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **1500** | **single**   |     **6,635.5 μs** |     **301.32 μs** |     **16.52 μs** |   **1.00** |    **0.00** |          **-** |          **-** |         **-** |     **89.92 KB** |        **1.00** |
+| Aglomera_GetClustering | 1500 | single   | 3,095,108.5 μs | 340,386.45 μs | 18,657.73 μs | 466.45 |    2.63 | 47000.0000 | 12000.0000 | 4000.0000 | 732672.84 KB |    8,147.88 |
+|                        |      |          |                |               |              |        |         |            |            |           |              |             |
+| **Lodestar_Fit**           | **1500** | **ward**     |    **17,544.8 μs** |   **1,161.32 μs** |     **63.66 μs** |   **1.00** |    **0.00** |   **500.0000** |   **500.0000** |  **500.0000** |   **8925.01 KB** |        **1.00** |
+| Aglomera_GetClustering | 1500 | ward     | 1,620,159.5 μs | 253,275.29 μs | 13,882.87 μs |  92.34 |    0.74 | 38000.0000 | 11000.0000 | 4000.0000 | 573621.47 KB |       64.27 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.ArtifactLoadOnlyBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1216,24 +1216,24 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method           | Mean     | Error    | StdDev   | Gen0      | Gen1      | Gen2     | Allocated |
-|----------------- |---------:|---------:|---------:|----------:|----------:|---------:|----------:|
-| CountLoadAsync2M | 14.68 ms | 25.89 ms | 1.419 ms |  875.0000 |  859.3750 | 453.1250 |  21.53 MB |
-| CountLoadAsync4M | 30.56 ms | 21.92 ms | 1.202 ms | 1500.0000 | 1437.5000 | 687.5000 |  43.93 MB |
-| CountLoad4M      | 30.84 ms | 11.01 ms | 0.604 ms | 1468.7500 | 1406.2500 | 656.2500 |  43.92 MB |
+| Method           | Mean     | Error     | StdDev   | Gen0      | Gen1      | Gen2     | Allocated |
+|----------------- |---------:|----------:|---------:|----------:|----------:|---------:|----------:|
+| CountLoadAsync2M | 26.12 ms |  3.781 ms | 0.207 ms |  718.7500 |  656.2500 | 312.5000 |  21.53 MB |
+| CountLoadAsync4M | 47.92 ms | 17.652 ms | 0.968 ms | 1454.5455 | 1363.6364 | 636.3636 |  43.93 MB |
+| CountLoad4M      | 45.95 ms |  7.807 ms | 0.428 ms | 1363.6364 | 1272.7273 | 545.4545 |  43.92 MB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.ArtifactTimeBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1241,31 +1241,31 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                | Mean          | Error         | StdDev     | Gen0      | Gen1      | Gen2     | Allocated   |
-|---------------------- |--------------:|--------------:|-----------:|----------:|----------:|---------:|------------:|
-| CountFitLongDocuments | 105,975.71 μs |  8,857.222 μs | 485.494 μs |  200.0000 |  200.0000 | 200.0000 | 54334.54 KB |
-| CountSave240K         |     222.41 μs |     69.552 μs |   3.812 μs |   10.0098 |    3.6621 |   3.4180 |   504.67 KB |
-| CountSaveAsync240K    |     248.43 μs |     77.875 μs |   4.269 μs |   11.2305 |    4.8828 |   4.8828 |   739.45 KB |
-| TfidfSave45K          |      26.87 μs |     13.863 μs |   0.760 μs |    8.3618 |    1.6479 |        - |   137.13 KB |
-| TfidfSaveAsync45K     |      27.86 μs |      7.391 μs |   0.405 μs |   11.1084 |         - |        - |   181.88 KB |
-| IndexSave942K         |     148.19 μs |    285.147 μs |  15.630 μs |    7.5684 |    1.4648 |   0.9766 |    243.5 KB |
-| IndexSaveAsync942K    |     137.76 μs |     55.152 μs |   3.023 μs |    7.8125 |    0.9766 |   0.9766 |   243.62 KB |
-| CountLoadAsync2M      |  16,411.38 μs | 18,016.557 μs | 987.548 μs |  593.7500 |  562.5000 | 187.5000 | 22048.79 KB |
-| CountLoadAsync4M      |  34,260.47 μs |  2,681.035 μs | 146.957 μs | 1187.5000 | 1125.0000 | 375.0000 | 44983.65 KB |
-| CountLoad4M           |  33,274.67 μs | 17,334.927 μs | 950.186 μs | 1187.5000 | 1125.0000 | 375.0000 |  44977.3 KB |
+| Method                | Mean          | Error         | StdDev       | Gen0      | Gen1      | Gen2     | Allocated   |
+|---------------------- |--------------:|--------------:|-------------:|----------:|----------:|---------:|------------:|
+| CountFitLongDocuments | 174,805.25 μs |  5,359.642 μs |   293.780 μs |         - |         - |        - | 54334.51 KB |
+| CountSave240K         |     397.18 μs |     53.964 μs |     2.958 μs |    9.2773 |    2.9297 |   2.9297 |   504.66 KB |
+| CountSaveAsync240K    |     449.87 μs |     45.718 μs |     2.506 μs |   10.7422 |    4.3945 |   4.3945 |   739.44 KB |
+| TfidfSave45K          |      52.88 μs |      7.345 μs |     0.403 μs |    8.3618 |    1.6479 |        - |   137.13 KB |
+| TfidfSaveAsync45K     |      56.20 μs |      4.054 μs |     0.222 μs |   11.1084 |         - |        - |   181.88 KB |
+| IndexSave942K         |     290.03 μs |     56.922 μs |     3.120 μs |    7.3242 |    0.9766 |   0.9766 |    243.5 KB |
+| IndexSaveAsync942K    |     291.24 μs |     24.475 μs |     1.342 μs |    7.8125 |    0.9766 |   0.9766 |   243.62 KB |
+| CountLoadAsync2M      |  27,368.98 μs | 20,248.214 μs | 1,109.873 μs |  593.7500 |  562.5000 | 187.5000 | 22049.03 KB |
+| CountLoadAsync4M      |  55,339.91 μs | 40,707.576 μs | 2,231.320 μs | 1100.0000 | 1000.0000 | 300.0000 | 44983.52 KB |
+| CountLoad4M           |  51,537.37 μs | 30,499.748 μs | 1,671.794 μs | 1100.0000 | 1000.0000 | 300.0000 |  44976.8 KB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.AsyncArtifactBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1273,31 +1273,31 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                 | Mean          | Error        | StdDev      | Gen0      | Gen1      | Gen2     | Allocated   |
-|----------------------- |--------------:|-------------:|------------:|----------:|----------:|---------:|------------:|
-| TfidfSaveAsyncSmall    |      9.078 μs |     1.211 μs |   0.0664 μs |    1.6785 |    0.0916 |        - |    27.43 KB |
-| CountSaveAsyncWide     |    323.296 μs |   382.142 μs |  20.9465 μs |   34.6680 |   28.3203 |  28.3203 |    740.1 KB |
-| HashingLoadUndeclared  |      2.574 μs |     2.596 μs |   0.1423 μs |    5.1003 |         - |        - |    83.87 KB |
-| TfidfLoadUndeclared    |     15.478 μs |     2.709 μs |   0.1485 μs |    7.4158 |    0.8240 |        - |   121.83 KB |
-| CountLoadUndeclared24K |     75.450 μs |    57.522 μs |   3.1530 μs |   16.1133 |    3.1738 |        - |   264.67 KB |
-| CountLoadUndeclared78K |    542.402 μs |   486.290 μs |  26.6552 μs |   38.0859 |   37.1094 |   8.7891 |   656.33 KB |
-| CountLoadUndeclared1M  |  6,656.242 μs | 1,684.206 μs |  92.3170 μs |  554.6875 |  546.8750 | 335.9375 | 10793.97 KB |
-| CountSaveAsync1M       |  1,299.949 μs |   674.885 μs |  36.9927 μs |  121.0938 |  113.2813 | 113.2813 |     3162 KB |
-| IndexSaveAsyncLongHead |  1,944.243 μs |   720.088 μs |  39.4704 μs |   82.0313 |   78.1250 |  78.1250 |  2124.09 KB |
-| CountLoadUndeclared2M  | 12,084.618 μs | 2,374.255 μs | 130.1410 μs | 1046.8750 | 1031.2500 | 625.0000 | 22045.19 KB |
+| Method                 | Mean          | Error         | StdDev      | Gen0      | Gen1     | Gen2     | Allocated   |
+|----------------------- |--------------:|--------------:|------------:|----------:|---------:|---------:|------------:|
+| TfidfSaveAsyncSmall    |     17.036 μs |     22.938 μs |   1.2573 μs |    1.6785 |   0.0916 |        - |    27.43 KB |
+| CountSaveAsyncWide     |    500.665 μs |     76.273 μs |   4.1808 μs |   34.1797 |  28.3203 |  28.3203 |   740.15 KB |
+| HashingLoadUndeclared  |      5.318 μs |      2.978 μs |   0.1632 μs |    5.0964 |        - |        - |    83.87 KB |
+| TfidfLoadUndeclared    |     28.745 μs |      5.849 μs |   0.3206 μs |    7.4158 |   0.8240 |        - |   121.83 KB |
+| CountLoadUndeclared24K |    129.107 μs |      7.726 μs |   0.4235 μs |   16.1133 |   3.1738 |        - |   264.67 KB |
+| CountLoadUndeclared78K |    846.189 μs |    349.690 μs |  19.1677 μs |   38.0859 |  37.1094 |   8.7891 |   656.33 KB |
+| CountLoadUndeclared1M  | 11,769.911 μs | 11,757.628 μs | 644.4752 μs |  515.6250 | 500.0000 | 296.8750 | 10793.89 KB |
+| CountSaveAsync1M       |  2,011.254 μs |     52.106 μs |   2.8561 μs |  132.8125 | 125.0000 | 125.0000 |  3162.17 KB |
+| IndexSaveAsyncLongHead |  3,403.559 μs |    680.746 μs |  37.3140 μs |   93.7500 |  89.8438 |  89.8438 |  2124.22 KB |
+| CountLoadUndeclared2M  | 19,325.516 μs |  1,433.826 μs |  78.5928 μs | 1000.0000 | 968.7500 | 593.7500 | 22045.13 KB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BatchEmbeddingBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1305,23 +1305,23 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method             | CorpusSize | Mean       | Error      | StdDev    | Ratio | RatioSD | Gen0    | Gen1   | Allocated | Alloc Ratio |
-|------------------- |----------- |-----------:|-----------:|----------:|------:|--------:|--------:|-------:|----------:|------------:|
-| **UnitLoop**           | **1**          |   **2.929 μs** |  **0.4625 μs** | **0.0254 μs** |  **1.00** |    **0.01** |  **0.1373** |      **-** |   **2.27 KB** |        **1.00** |
-| EmbedBatch         | 1          |   3.208 μs |  2.4710 μs | 0.1354 μs |  1.10 |    0.04 |  0.1640 |      - |    2.7 KB |        1.19 |
-| EmbedBatchBucketed | 1          |   3.222 μs |  1.0502 μs | 0.0576 μs |  1.10 |    0.02 |  0.1640 |      - |    2.7 KB |        1.19 |
-|                    |            |            |            |           |       |         |         |        |           |             |
-| **UnitLoop**           | **8**          |  **30.746 μs** | **16.0466 μs** | **0.8796 μs** |  **1.00** |    **0.03** |  **1.8005** |      **-** |  **29.48 KB** |        **1.00** |
-| EmbedBatch         | 8          |  10.415 μs |  2.9280 μs | 0.1605 μs |  0.34 |    0.01 |  1.3580 | 0.0153 |  22.27 KB |        0.76 |
-| EmbedBatchBucketed | 8          |  10.069 μs |  0.9579 μs | 0.0525 μs |  0.33 |    0.01 |  1.3580 | 0.0153 |  22.27 KB |        0.76 |
-|                    |            |            |            |           |       |         |         |        |           |             |
-| **UnitLoop**           | **32**         | **116.983 μs** |  **5.7831 μs** | **0.3170 μs** |  **1.00** |    **0.00** |  **6.7139** |      **-** | **110.99 KB** |        **1.00** |
-| EmbedBatch         | 32         |  37.987 μs |  6.4336 μs | 0.3526 μs |  0.32 |    0.00 |  5.0049 | 0.2441 |  82.64 KB |        0.74 |
-| EmbedBatchBucketed | 32         |  35.374 μs | 34.8992 μs | 1.9129 μs |  0.30 |    0.01 |  4.2114 | 0.1221 |  69.13 KB |        0.62 |
-|                    |            |            |            |           |       |         |         |        |           |             |
-| **UnitLoop**           | **128**        | **465.990 μs** | **79.9272 μs** | **4.3811 μs** |  **1.00** |    **0.01** | **26.8555** | **0.4883** |  **443.9 KB** |        **1.00** |
-| EmbedBatch         | 128        | 150.041 μs | 16.3969 μs | 0.8988 μs |  0.32 |    0.00 | 20.0195 | 2.6855 | 329.67 KB |        0.74 |
-| EmbedBatchBucketed | 128        | 132.734 μs | 17.6599 μs | 0.9680 μs |  0.28 |    0.00 | 15.8691 | 1.9531 | 262.16 KB |        0.59 |
+| Method             | CorpusSize | Mean       | Error      | StdDev    | Ratio | Gen0    | Gen1   | Allocated | Alloc Ratio |
+|------------------- |----------- |-----------:|-----------:|----------:|------:|--------:|-------:|----------:|------------:|
+| **UnitLoop**           | **1**          |   **5.890 μs** |  **0.4964 μs** | **0.0272 μs** |  **1.00** |  **0.1373** |      **-** |   **2.27 KB** |        **1.00** |
+| EmbedBatch         | 1          |   6.128 μs |  0.8539 μs | 0.0468 μs |  1.04 |  0.1602 |      - |    2.7 KB |        1.19 |
+| EmbedBatchBucketed | 1          |   6.061 μs |  0.2562 μs | 0.0140 μs |  1.03 |  0.1602 |      - |    2.7 KB |        1.19 |
+|                    |            |            |            |           |       |         |        |           |             |
+| **UnitLoop**           | **8**          |  **56.834 μs** |  **0.8676 μs** | **0.0476 μs** |  **1.00** |  **1.7700** |      **-** |  **29.48 KB** |        **1.00** |
+| EmbedBatch         | 8          |  22.323 μs |  3.0951 μs | 0.1697 μs |  0.39 |  1.3428 |      - |  22.27 KB |        0.76 |
+| EmbedBatchBucketed | 8          |  21.966 μs |  0.7815 μs | 0.0428 μs |  0.39 |  1.3428 |      - |  22.27 KB |        0.76 |
+|                    |            |            |            |           |       |         |        |           |             |
+| **UnitLoop**           | **32**         | **227.625 μs** | **26.6875 μs** | **1.4628 μs** |  **1.00** |  **6.5918** |      **-** | **110.99 KB** |        **1.00** |
+| EmbedBatch         | 32         |  83.005 μs |  7.2367 μs | 0.3967 μs |  0.36 |  5.0049 | 0.2441 |  82.64 KB |        0.74 |
+| EmbedBatchBucketed | 32         |  72.264 μs |  7.5433 μs | 0.4135 μs |  0.32 |  4.1504 | 0.1221 |  69.13 KB |        0.62 |
+|                    |            |            |            |           |       |         |        |           |             |
+| **UnitLoop**           | **128**        | **889.729 μs** | **25.4257 μs** | **1.3937 μs** |  **1.00** | **26.3672** |      **-** |  **443.9 KB** |        **1.00** |
+| EmbedBatch         | 128        | 332.142 μs | 30.6522 μs | 1.6802 μs |  0.37 | 20.0195 | 2.4414 | 329.67 KB |        0.74 |
+| EmbedBatchBucketed | 128        | 276.084 μs | 17.0914 μs | 0.9368 μs |  0.31 | 15.6250 | 1.9531 | 262.16 KB |        0.59 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -1355,14 +1355,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BkTreeBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1370,31 +1370,31 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method             | Radius | Shape     | Mean      | Error      | StdDev   | Ratio | RatioSD | Gen0     | Allocated  | Alloc Ratio |
-|------------------- |------- |---------- |----------:|-----------:|---------:|------:|--------:|---------:|-----------:|------------:|
-| **LengthFilteredScan** | **1**      | **clustered** |  **93.04 ms** |  **25.255 ms** | **1.384 ms** |  **1.00** |    **0.02** |        **-** |   **27.11 KB** |        **1.00** |
-| TreeWithinDistance | 1      | clustered |  45.35 ms |   2.732 ms | 0.150 ms |  0.49 |    0.01 |        - |  103.61 KB |        3.82 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **1**      | **uniform**   |  **99.85 ms** |   **8.736 ms** | **0.479 ms** |  **1.00** |    **0.01** |        **-** |   **23.72 KB** |        **1.00** |
-| TreeWithinDistance | 1      | uniform   |  43.78 ms |  33.027 ms | 1.810 ms |  0.44 |    0.02 |        - |  116.39 KB |        4.91 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **2**      | **clustered** | **141.33 ms** |  **14.819 ms** | **0.812 ms** |  **1.00** |    **0.01** |        **-** |   **103.3 KB** |        **1.00** |
-| TreeWithinDistance | 2      | clustered | 171.61 ms | 120.973 ms | 6.631 ms |  1.21 |    0.04 |        - |     259 KB |        2.51 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **2**      | **uniform**   | **143.83 ms** |  **34.888 ms** | **1.912 ms** |  **1.00** |    **0.02** |        **-** |   **54.44 KB** |        **1.00** |
-| TreeWithinDistance | 2      | uniform   | 147.59 ms |  18.791 ms | 1.030 ms |  1.03 |    0.01 |        - |  192.25 KB |        3.53 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **3**      | **clustered** | **182.00 ms** | **127.136 ms** | **6.969 ms** |  **1.00** |    **0.05** |        **-** |  **949.52 KB** |        **1.00** |
-| TreeWithinDistance | 3      | clustered | 241.22 ms |  74.545 ms | 4.086 ms |  1.33 |    0.05 |        - |  1365.5 KB |        1.44 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **3**      | **uniform**   | **184.66 ms** | **168.532 ms** | **9.238 ms** |  **1.00** |    **0.06** |        **-** |  **741.28 KB** |        **1.00** |
-| TreeWithinDistance | 3      | uniform   | 225.14 ms | 143.877 ms | 7.886 ms |  1.22 |    0.06 |        - | 1152.56 KB |        1.55 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **4**      | **clustered** | **205.09 ms** |  **30.935 ms** | **1.696 ms** |  **1.00** |    **0.01** |        **-** | **5113.18 KB** |        **1.00** |
-| TreeWithinDistance | 4      | clustered | 272.95 ms |  18.922 ms | 1.037 ms |  1.33 |    0.01 |        - | 7215.35 KB |        1.41 |
-|                    |        |           |           |            |          |       |         |          |            |             |
-| **LengthFilteredScan** | **4**      | **uniform**   | **204.46 ms** |  **41.333 ms** | **2.266 ms** |  **1.00** |    **0.01** | **333.3333** | **5513.85 KB** |        **1.00** |
-| TreeWithinDistance | 4      | uniform   | 271.39 ms |  64.451 ms | 3.533 ms |  1.33 |    0.02 |        - | 7963.65 KB |        1.44 |
+| Method             | Radius | Shape     | Mean      | Error      | StdDev   | Ratio | RatioSD | Allocated  | Alloc Ratio |
+|------------------- |------- |---------- |----------:|-----------:|---------:|------:|--------:|-----------:|------------:|
+| **LengthFilteredScan** | **1**      | **clustered** | **133.69 ms** |  **20.511 ms** | **1.124 ms** |  **1.00** |    **0.01** |   **27.25 KB** |        **1.00** |
+| TreeWithinDistance | 1      | clustered |  65.85 ms |  10.435 ms | 0.572 ms |  0.49 |    0.01 |  103.68 KB |        3.80 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **1**      | **uniform**   | **140.05 ms** |  **58.689 ms** | **3.217 ms** |  **1.00** |    **0.03** |   **23.86 KB** |        **1.00** |
+| TreeWithinDistance | 1      | uniform   |  62.47 ms |   5.521 ms | 0.303 ms |  0.45 |    0.01 |  116.49 KB |        4.88 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **2**      | **clustered** | **201.73 ms** |   **3.018 ms** | **0.165 ms** |  **1.00** |    **0.00** |  **103.44 KB** |        **1.00** |
+| TreeWithinDistance | 2      | clustered | 241.45 ms |  22.289 ms | 1.222 ms |  1.20 |    0.01 |     259 KB |        2.50 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **2**      | **uniform**   | **211.35 ms** | **129.144 ms** | **7.079 ms** |  **1.00** |    **0.04** |   **54.65 KB** |        **1.00** |
+| TreeWithinDistance | 2      | uniform   | 219.26 ms |  15.923 ms | 0.873 ms |  1.04 |    0.03 |   192.8 KB |        3.53 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **3**      | **clustered** | **256.15 ms** |  **36.259 ms** | **1.987 ms** |  **1.00** |    **0.01** |   **949.9 KB** |        **1.00** |
+| TreeWithinDistance | 3      | clustered | 349.68 ms | 132.386 ms | 7.257 ms |  1.37 |    0.03 | 1366.63 KB |        1.44 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **3**      | **uniform**   | **257.13 ms** |   **4.585 ms** | **0.251 ms** |  **1.00** |    **0.00** |  **741.56 KB** |        **1.00** |
+| TreeWithinDistance | 3      | uniform   | 320.41 ms |  72.974 ms | 4.000 ms |  1.25 |    0.01 | 1152.95 KB |        1.55 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **4**      | **clustered** | **294.65 ms** |  **20.474 ms** | **1.122 ms** |  **1.00** |    **0.00** | **5113.56 KB** |        **1.00** |
+| TreeWithinDistance | 4      | clustered | 398.32 ms |  21.178 ms | 1.161 ms |  1.35 |    0.01 |  7216.2 KB |        1.41 |
+|                    |        |           |           |            |          |       |         |            |             |
+| **LengthFilteredScan** | **4**      | **uniform**   | **301.68 ms** |  **23.701 ms** | **1.299 ms** |  **1.00** |    **0.01** | **5514.13 KB** |        **1.00** |
+| TreeWithinDistance | 4      | uniform   | 400.07 ms | 141.660 ms | 7.765 ms |  1.33 |    0.02 | 7964.22 KB |        1.44 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -1427,14 +1427,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BlockedTableBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1442,13 +1442,13 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method | length | Mean          | Error         | StdDev       | Allocated |
-|------- |------- |--------------:|--------------:|-------------:|----------:|
-| **Latin**  | **1000**   |      **28.19 μs** |      **1.721 μs** |     **0.094 μs** |         **-** |
-| Cjk    | 1000   |      34.64 μs |      8.473 μs |     0.464 μs |         - |
-| **Latin**  | **10000**  |   **2,631.46 μs** |    **177.142 μs** |     **9.710 μs** |         **-** |
-| Cjk    | 10000  |   3,509.45 μs |    447.228 μs |    24.514 μs |         - |
-| **Latin**  | **65536**  | **122,706.17 μs** | **96,816.727 μs** | **5,306.852 μs** |         **-** |
+| Method | length | Mean          | Error        | StdDev    | Allocated |
+|------- |------- |--------------:|-------------:|----------:|----------:|
+| **Latin**  | **1000**   |      **43.74 μs** |     **3.098 μs** |  **0.170 μs** |         **-** |
+| Cjk    | 1000   |      62.79 μs |     5.926 μs |  0.325 μs |         - |
+| **Latin**  | **10000**  |   **4,098.69 μs** |    **28.109 μs** |  **1.541 μs** |         **-** |
+| Cjk    | 10000  |   6,765.44 μs |   892.134 μs | 48.901 μs |         - |
+| **Latin**  | **65536**  | **184,487.71 μs** | **1,425.633 μs** | **78.144 μs** |         **-** |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -1481,14 +1481,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.Bm25Benchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1496,32 +1496,32 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                 | Documents | Mean            | Error            | StdDev          | Ratio    | RatioSD | Gen0      | Gen1      | Gen2      | Allocated  | Alloc Ratio |
-|----------------------- |---------- |----------------:|-----------------:|----------------:|---------:|--------:|----------:|----------:|----------:|-----------:|------------:|
-| **LodestarQuery**          | **1000**      |        **968.5 ns** |         **86.59 ns** |         **4.75 ns** |     **1.00** |    **0.01** |    **0.0248** |         **-** |         **-** |      **424 B** |        **1.00** |
-| LodestarQueryMultiTerm | 1000      |      1,495.9 ns |      1,237.51 ns |        67.83 ns |     1.54 |    0.06 |    0.0248 |         - |         - |      424 B |        1.00 |
-| LuceneQuery            | 1000      |      1,944.8 ns |        228.29 ns |        12.51 ns |     2.01 |    0.01 |    0.3128 |    0.0019 |         - |     5264 B |       12.42 |
-| LodestarFromText       | 1000      |  2,364,235.9 ns |    380,473.69 ns |    20,855.05 ns | 2,441.19 |   21.34 |  917.9688 |  898.4375 |  886.7188 |  3722770 B |    8,780.12 |
-| LuceneFromText         | 1000      |  4,735,821.0 ns |    269,991.19 ns |    14,799.13 ns | 4,889.97 |   24.64 |   85.9375 |   78.1250 |    7.8125 |  1375046 B |    3,243.03 |
-|                        |           |                 |                  |                 |          |         |           |           |           |            |             |
-| **LodestarQuery**          | **20000**     |     **12,884.6 ns** |      **2,356.37 ns** |       **129.16 ns** |     **1.00** |    **0.01** |    **0.0153** |         **-** |         **-** |      **424 B** |        **1.00** |
-| LodestarQueryMultiTerm | 20000     |     20,134.5 ns |      4,180.50 ns |       229.15 ns |     1.56 |    0.02 |         - |         - |         - |      424 B |        1.00 |
-| LuceneQuery            | 20000     |     10,927.3 ns |      5,413.82 ns |       296.75 ns |     0.85 |    0.02 |    0.5035 |         - |         - |     8648 B |       20.40 |
-| LodestarFromText       | 20000     | 42,480,183.7 ns | 36,795,169.08 ns | 2,016,867.39 ns | 3,297.19 |  138.53 | 1846.1538 | 1769.2308 | 1769.2308 | 61664446 B |  145,435.01 |
-| LuceneFromText         | 20000     | 83,510,138.4 ns |  5,359,089.19 ns |   293,749.76 ns | 6,481.81 |   59.34 | 1166.6667 | 1000.0000 |         - | 22416485 B |   52,869.07 |
+| Method                 | Documents | Mean          | Error          | StdDev        | Ratio    | RatioSD | Gen0      | Gen1      | Gen2      | Allocated  | Alloc Ratio |
+|----------------------- |---------- |--------------:|---------------:|--------------:|---------:|--------:|----------:|----------:|----------:|-----------:|------------:|
+| **LodestarQuery**          | **1000**      |      **1.005 μs** |      **0.9780 μs** |     **0.0536 μs** |     **1.00** |    **0.06** |    **0.0248** |         **-** |         **-** |      **424 B** |        **1.00** |
+| LodestarQueryMultiTerm | 1000      |      1.388 μs |      0.1291 μs |     0.0071 μs |     1.38 |    0.06 |    0.0248 |         - |         - |      424 B |        1.00 |
+| LuceneQuery            | 1000      |      2.019 μs |      2.2181 μs |     0.1216 μs |     2.01 |    0.14 |    0.3128 |         - |         - |     5264 B |       12.42 |
+| LodestarFromText       | 1000      |  2,374.589 μs |  2,167.5188 μs |   118.8090 μs | 2,368.26 |  148.16 |  921.8750 |  890.6250 |  886.7188 |  3723055 B |    8,780.79 |
+| LuceneFromText         | 1000      |  3,897.186 μs |  3,224.5363 μs |   176.7477 μs | 3,886.80 |  232.50 |   85.9375 |   78.1250 |    7.8125 |  1375101 B |    3,243.16 |
+|                        |           |               |                |               |          |         |           |           |           |            |             |
+| **LodestarQuery**          | **20000**     |     **12.589 μs** |      **3.7944 μs** |     **0.2080 μs** |     **1.00** |    **0.02** |    **0.0153** |         **-** |         **-** |      **424 B** |        **1.00** |
+| LodestarQueryMultiTerm | 20000     |     20.043 μs |      4.9759 μs |     0.2727 μs |     1.59 |    0.03 |         - |         - |         - |      424 B |        1.00 |
+| LuceneQuery            | 20000     |      9.960 μs |      2.3492 μs |     0.1288 μs |     0.79 |    0.01 |    0.5035 |         - |         - |     8648 B |       20.40 |
+| LodestarFromText       | 20000     | 45,545.372 μs | 48,562.0233 μs | 2,661.8484 μs | 3,618.39 |  190.38 | 1727.2727 | 1727.2727 | 1727.2727 | 61663337 B |  145,432.40 |
+| LuceneFromText         | 20000     | 79,818.246 μs | 32,263.5609 μs | 1,768.4747 μs | 6,341.23 |  151.95 | 1166.6667 | 1000.0000 |         - | 22417061 B |   52,870.43 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BpeBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1529,23 +1529,23 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method  | Mean     | Error    | StdDev   | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
-|-------- |---------:|---------:|---------:|------:|--------:|----------:|----------:|------------:|
-| Unigram | 14.65 ms | 17.03 ms | 0.934 ms |  1.00 |    0.08 |  500.0000 |   8.19 MB |        1.00 |
-| Bpe     | 49.34 ms | 18.13 ms | 0.994 ms |  3.38 |    0.19 | 1727.2727 |  28.47 MB |        3.48 |
+| Method  | Mean     | Error     | StdDev   | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
+|-------- |---------:|----------:|---------:|------:|--------:|----------:|----------:|------------:|
+| Unigram | 28.07 ms |  2.789 ms | 0.153 ms |  1.00 |    0.01 |  500.0000 |   8.19 MB |        1.00 |
+| Bpe     | 85.68 ms | 10.632 ms | 0.583 ms |  3.05 |    0.02 | 1666.6667 |  28.47 MB |        3.48 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BpeScalingBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1553,25 +1553,25 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                    | Length | Mean       | Error      | StdDev    | Gen0   | Gen1   | Allocated |
-|-------------------------- |------- |-----------:|-----------:|----------:|-------:|-------:|----------:|
-| **BpeOnOnePathologicalToken** | **512**    |   **8.661 μs** |   **4.280 μs** | **0.2346 μs** | **0.4578** |      **-** |   **7.48 KB** |
-| **BpeOnOnePathologicalToken** | **1024**   |  **18.985 μs** |   **5.473 μs** | **0.3000 μs** | **0.8850** |      **-** |  **14.53 KB** |
-| **BpeOnOnePathologicalToken** | **2048**   |  **37.812 μs** |   **3.227 μs** | **0.1769 μs** | **1.7090** | **0.0610** |  **28.58 KB** |
-| **BpeOnOnePathologicalToken** | **4096**   | **246.235 μs** | **128.636 μs** | **7.0510 μs** | **3.4180** |      **-** |  **56.63 KB** |
+| Method                    | Length | Mean      | Error     | StdDev   | Gen0   | Allocated |
+|-------------------------- |------- |----------:|----------:|---------:|-------:|----------:|
+| **BpeOnOnePathologicalToken** | **512**    |  **18.44 μs** |  **1.769 μs** | **0.097 μs** | **0.4578** |   **7.48 KB** |
+| **BpeOnOnePathologicalToken** | **1024**   |  **42.42 μs** | **14.061 μs** | **0.771 μs** | **0.8545** |  **14.53 KB** |
+| **BpeOnOnePathologicalToken** | **2048**   | **191.16 μs** | **10.952 μs** | **0.600 μs** | **1.7090** |  **28.58 KB** |
+| **BpeOnOnePathologicalToken** | **4096**   | **386.13 μs** | **24.227 μs** | **1.328 μs** | **3.4180** |  **56.63 KB** |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BpeWordCacheBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  InvocationCount=1  IterationCount=3  
 LaunchCount=1  UnrollFactor=1  WarmupCount=3
@@ -1579,22 +1579,22 @@ LaunchCount=1  UnrollFactor=1  WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method            | Mean     | Error     | StdDev    | Allocated |
-|------------------ |---------:|----------:|----------:|----------:|
-| EncodeUnseenProse | 4.021 ms | 0.6090 ms | 0.0334 ms |    1.7 MB |
+| Method            | Mean     | Error    | StdDev    | Allocated |
+|------------------ |---------:|---------:|----------:|----------:|
+| EncodeUnseenProse | 9.156 ms | 1.485 ms | 0.0814 ms |    1.7 MB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.BucketRouteDiagnostics-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1602,25 +1602,25 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method     | Alphabet | Mean      | Error      | StdDev    | Allocated |
-|----------- |--------- |----------:|-----------:|----------:|----------:|
-| **DpGroup**    | **cjk**      |  **9.342 μs** |  **0.7357 μs** | **0.0403 μs** |         **-** |
-| MyersGroup | cjk      | 86.852 μs |  0.7454 μs | 0.0409 μs |         - |
-| **DpGroup**    | **latin**    |  **5.231 μs** |  **0.6962 μs** | **0.0382 μs** |         **-** |
-| MyersGroup | latin    | 71.397 μs | 21.0102 μs | 1.1516 μs |         - |
+| Method     | Alphabet | Mean       | Error     | StdDev    | Allocated |
+|----------- |--------- |-----------:|----------:|----------:|----------:|
+| **DpGroup**    | **cjk**      |  **18.997 μs** |  **5.910 μs** | **0.3240 μs** |         **-** |
+| MyersGroup | cjk      | 242.279 μs |  7.347 μs | 0.4027 μs |         - |
+| **DpGroup**    | **latin**    |   **9.593 μs** |  **1.067 μs** | **0.0585 μs** |         **-** |
+| MyersGroup | latin    | 134.791 μs | 63.040 μs | 3.4554 μs |         - |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.CdistCutoffBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1630,42 +1630,42 @@ WarmupCount=3
 
 | Method                   | Cutoff | Widths | Mean      | Error      | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
 |------------------------- |------- |------- |----------:|-----------:|---------:|------:|--------:|-------:|----------:|------------:|
-| **Lodestar_Cdist_Bounded**   | **0**      | **False**  | **168.30 μs** |  **17.595 μs** | **0.964 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 0      | False  | 161.11 μs |  29.702 μs | 1.628 μs |  0.96 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **0**      | **False**  | **304.16 μs** |  **47.129 μs** | **2.583 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 0      | False  | 302.04 μs |  28.991 μs | 1.589 μs |  0.99 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **0**      | **True**   | **197.38 μs** | **104.504 μs** | **5.728 μs** |  **1.00** |    **0.04** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 0      | True   | 175.74 μs |  19.198 μs | 1.052 μs |  0.89 |    0.02 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **0**      | **True**   | **335.49 μs** |  **13.367 μs** | **0.733 μs** |  **1.00** |    **0.00** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 0      | True   | 326.97 μs |  12.249 μs | 0.671 μs |  0.97 |    0.00 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **60**     | **False**  | **177.25 μs** | **119.900 μs** | **6.572 μs** |  **1.00** |    **0.05** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 60     | False  | 167.63 μs |  19.710 μs | 1.080 μs |  0.95 |    0.03 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **60**     | **False**  | **319.24 μs** |  **24.703 μs** | **1.354 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 60     | False  | 308.67 μs |  66.787 μs | 3.661 μs |  0.97 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **60**     | **True**   | **152.58 μs** | **154.780 μs** | **8.484 μs** |  **1.00** |    **0.07** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 60     | True   | 184.85 μs | 174.229 μs | 9.550 μs |  1.21 |    0.08 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **60**     | **True**   | **269.01 μs** |  **49.948 μs** | **2.738 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 60     | True   | 319.48 μs |  35.765 μs | 1.960 μs |  1.19 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **80**     | **False**  | **162.27 μs** |  **14.713 μs** | **0.806 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 80     | False  | 163.46 μs |  42.382 μs | 2.323 μs |  1.01 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **80**     | **False**  | **306.84 μs** |   **6.293 μs** | **0.345 μs** |  **1.00** |    **0.00** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 80     | False  | 306.83 μs |  43.393 μs | 2.379 μs |  1.00 |    0.01 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **80**     | **True**   |  **88.86 μs** |  **64.874 μs** | **3.556 μs** |  **1.00** |    **0.05** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 80     | True   | 181.10 μs | 100.051 μs | 5.484 μs |  2.04 |    0.09 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **80**     | **True**   | **164.52 μs** |  **52.161 μs** | **2.859 μs** |  **1.00** |    **0.02** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 80     | True   | 306.43 μs |  17.168 μs | 0.941 μs |  1.86 |    0.03 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **90**     | **False**  | **126.83 μs** |  **68.623 μs** | **3.761 μs** |  **1.00** |    **0.04** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 90     | False  | 163.49 μs |  21.112 μs | 1.157 μs |  1.29 |    0.03 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **90**     | **False**  | **226.37 μs** | **116.734 μs** | **6.399 μs** |  **1.00** |    **0.03** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 90     | False  | 308.58 μs | 159.665 μs | 8.752 μs |  1.36 |    0.05 | 1.9531 |  32.02 KB |        1.00 |
 |                          |        |        |           |            |          |       |         |        |           |             |
-| **Lodestar_Cdist_Bounded**   | **90**     | **True**   |  **46.14 μs** |   **7.171 μs** | **0.393 μs** |  **1.00** |    **0.01** | **1.9531** |  **32.02 KB** |        **1.00** |
-| Lodestar_Cdist_EveryPair | 90     | True   | 177.44 μs |  18.016 μs | 0.988 μs |  3.85 |    0.03 | 1.9531 |  32.02 KB |        1.00 |
+| **Lodestar_Cdist_Bounded**   | **90**     | **True**   |  **89.17 μs** |   **4.738 μs** | **0.260 μs** |  **1.00** |    **0.00** | **1.9531** |  **32.02 KB** |        **1.00** |
+| Lodestar_Cdist_EveryPair | 90     | True   | 310.43 μs |  80.784 μs | 4.428 μs |  3.48 |    0.04 | 1.9531 |  32.02 KB |        1.00 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.CdistIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1673,15 +1673,15 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                        | Size | Mean        | Error       | StdDev    | Ratio | RatioSD | Gen0     | Gen1    | Gen2    | Allocated  | Alloc Ratio |
-|------------------------------ |----- |------------:|------------:|----------:|------:|--------:|---------:|--------:|--------:|-----------:|------------:|
-| **Lodestar_Cdist**                | **50**   |    **99.44 μs** |    **60.05 μs** |  **3.292 μs** |  **1.00** |    **0.04** |   **1.0986** |       **-** |       **-** |   **19.55 KB** |        **1.00** |
-| Lodestar_HandWrittenLoop      | 50   |    91.88 μs |    86.67 μs |  4.751 μs |  0.92 |    0.05 |   1.0986 |       - |       - |   19.55 KB |        1.00 |
-| FuzzySharp_ExtractAllPerQuery | 50   |   248.26 μs |   209.09 μs | 11.461 μs |  2.50 |    0.12 |  18.3105 |       - |       - |  301.95 KB |       15.44 |
-|                               |      |             |             |           |       |         |          |         |         |            |             |
-| **Lodestar_Cdist**                | **200**  | **2,152.50 μs** |   **254.57 μs** | **13.954 μs** |  **1.00** |    **0.01** |  **97.6563** | **97.6563** | **97.6563** |  **312.62 KB** |        **1.00** |
-| Lodestar_HandWrittenLoop      | 200  | 1,927.56 μs |   709.77 μs | 38.905 μs |  0.90 |    0.02 |  99.6094 | 99.6094 | 99.6094 |  312.62 KB |        1.00 |
-| FuzzySharp_ExtractAllPerQuery | 200  | 4,106.69 μs | 1,111.41 μs | 60.920 μs |  1.91 |    0.03 | 289.0625 |       - |       - | 4723.45 KB |       15.11 |
+| Method                        | Size | Mean       | Error     | StdDev   | Ratio | RatioSD | Gen0     | Gen1    | Gen2    | Allocated  | Alloc Ratio |
+|------------------------------ |----- |-----------:|----------:|---------:|------:|--------:|---------:|--------:|--------:|-----------:|------------:|
+| **Lodestar_Cdist**                | **50**   |   **183.1 μs** |  **61.43 μs** |  **3.37 μs** |  **1.00** |    **0.02** |   **0.9766** |       **-** |       **-** |   **19.55 KB** |        **1.00** |
+| Lodestar_HandWrittenLoop      | 50   |   178.6 μs |   5.43 μs |  0.30 μs |  0.98 |    0.02 |   0.9766 |       - |       - |   19.55 KB |        1.00 |
+| FuzzySharp_ExtractAllPerQuery | 50   |   473.0 μs |   6.00 μs |  0.33 μs |  2.58 |    0.04 |  18.0664 |       - |       - |  301.95 KB |       15.44 |
+|                               |      |            |           |          |       |         |          |         |         |            |             |
+| **Lodestar_Cdist**                | **200**  | **3,269.6 μs** | **193.48 μs** | **10.61 μs** |  **1.00** |    **0.00** |  **97.6563** | **97.6563** | **97.6563** |  **312.62 KB** |        **1.00** |
+| Lodestar_HandWrittenLoop      | 200  | 3,002.0 μs | 305.02 μs | 16.72 μs |  0.92 |    0.01 |  97.6563 | 97.6563 | 97.6563 |  312.62 KB |        1.00 |
+| FuzzySharp_ExtractAllPerQuery | 200  | 7,613.2 μs | 376.08 μs | 20.61 μs |  2.33 |    0.01 | 289.0625 |       - |       - | 4723.45 KB |       15.11 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -1793,14 +1793,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.DbscanDimensionBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1808,26 +1808,26 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method       | Shape     | Mean        | Error        | StdDev    | Ratio | RatioSD | Gen0       | Gen1      | Gen2      | Allocated | Alloc Ratio |
-|------------- |---------- |------------:|-------------:|----------:|------:|--------:|-----------:|----------:|----------:|----------:|------------:|
-| **Lodestar_Fit** | **10000x8x8** |   **103.21 ms** |    **27.660 ms** |  **1.516 ms** |  **1.00** |    **0.02** |  **1800.0000** | **1800.0000** | **1800.0000** |  **29.42 MB** |        **1.00** |
-| NumFlat_Fit  | 10000x8x8 | 1,242.52 ms |   711.131 ms | 38.980 ms | 12.04 |    0.36 | 14000.0000 | 8000.0000 | 7000.0000 | 156.31 MB |        5.31 |
-|              |           |             |              |           |       |         |            |           |           |           |             |
-| **Lodestar_Fit** | **5000x16x8** |    **33.81 ms** |     **7.317 ms** |  **0.401 ms** |  **1.00** |    **0.01** |  **1466.6667** | **1466.6667** | **1466.6667** |  **13.96 MB** |        **1.00** |
-| NumFlat_Fit  | 5000x16x8 |   485.64 ms | 1,389.688 ms | 76.173 ms | 14.37 |    1.96 |  5000.0000 | 3000.0000 | 3000.0000 |  59.77 MB |        4.28 |
+| Method       | Shape     | Mean        | Error      | StdDev   | Ratio | RatioSD | Gen0       | Gen1      | Gen2      | Allocated | Alloc Ratio |
+|------------- |---------- |------------:|-----------:|---------:|------:|--------:|-----------:|----------:|----------:|----------:|------------:|
+| **Lodestar_Fit** | **10000x8x8** |   **152.07 ms** |  **27.841 ms** | **1.526 ms** |  **1.00** |    **0.01** |  **1750.0000** | **1750.0000** | **1750.0000** |  **29.42 MB** |        **1.00** |
+| NumFlat_Fit  | 10000x8x8 | 2,317.32 ms | 140.301 ms | 7.690 ms | 15.24 |    0.14 | 14000.0000 | 8000.0000 | 7000.0000 | 156.31 MB |        5.31 |
+|              |           |             |            |          |       |         |            |           |           |           |             |
+| **Lodestar_Fit** | **5000x16x8** |    **53.86 ms** |   **4.063 ms** | **0.223 ms** |  **1.00** |    **0.01** |  **1400.0000** | **1400.0000** | **1400.0000** |  **13.96 MB** |        **1.00** |
+| NumFlat_Fit  | 5000x16x8 |   812.91 ms |  15.099 ms | 0.828 ms | 15.09 |    0.06 |  5000.0000 | 3000.0000 | 3000.0000 |  59.77 MB |        4.28 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.DbscanIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1837,26 +1837,26 @@ WarmupCount=3
 
 | Method                   | Shape      | Mean        | Error      | StdDev    | Ratio | RatioSD | Gen0       | Gen1       | Gen2       | Allocated | Alloc Ratio |
 |------------------------- |----------- |------------:|-----------:|----------:|------:|--------:|-----------:|-----------:|-----------:|----------:|------------:|
-| **Lodestar_Fit**             | **20000x2x10** |   **108.03 ms** |  **38.719 ms** |  **2.122 ms** |  **1.00** |    **0.02** |  **1200.0000** |  **1200.0000** |  **1200.0000** | **112.66 MB** |        **1.00** |
-| NumFlat_Fit              | 20000x2x10 | 3,736.84 ms | 389.149 ms | 21.331 ms | 34.60 |    0.61 | 38000.0000 | 14000.0000 | 11000.0000 | 531.88 MB |        4.72 |
-| Dbscan_CalculateClusters | 20000x2x10 | 2,150.62 ms | 980.024 ms | 53.718 ms | 19.91 |    0.55 | 22000.0000 | 12000.0000 | 10000.0000 | 372.13 MB |        3.30 |
+| **Lodestar_Fit**             | **20000x2x10** |   **160.53 ms** |  **16.880 ms** |  **0.925 ms** |  **1.00** |    **0.01** |  **1000.0000** |  **1000.0000** |  **1000.0000** | **112.66 MB** |        **1.00** |
+| NumFlat_Fit              | 20000x2x10 | 7,070.34 ms | 107.062 ms |  5.868 ms | 44.04 |    0.22 | 38000.0000 | 13000.0000 | 11000.0000 | 531.86 MB |        4.72 |
+| Dbscan_CalculateClusters | 20000x2x10 | 3,912.93 ms | 239.422 ms | 13.124 ms | 24.38 |    0.14 | 22000.0000 | 12000.0000 | 10000.0000 | 372.13 MB |        3.30 |
 |                          |            |             |            |           |       |         |            |            |            |           |             |
-| **Lodestar_Fit**             | **5000x2x5**   |    **12.75 ms** |   **2.858 ms** |  **0.157 ms** |  **1.00** |    **0.02** |  **1343.7500** |  **1343.7500** |  **1343.7500** |  **14.16 MB** |        **1.00** |
-| NumFlat_Fit              | 5000x2x5   |   254.80 ms |  92.852 ms |  5.090 ms | 19.99 |    0.41 |  5000.0000 |  3500.0000 |  3000.0000 |  66.59 MB |        4.70 |
-| Dbscan_CalculateClusters | 5000x2x5   |   177.62 ms |  18.693 ms |  1.025 ms | 13.94 |    0.16 |  3750.0000 |  3750.0000 |  3750.0000 |   40.4 MB |        2.85 |
+| **Lodestar_Fit**             | **5000x2x5**   |    **18.80 ms** |   **1.482 ms** |  **0.081 ms** |  **1.00** |    **0.01** |  **1312.5000** |  **1312.5000** |  **1312.5000** |  **14.16 MB** |        **1.00** |
+| NumFlat_Fit              | 5000x2x5   |   475.03 ms |  22.421 ms |  1.229 ms | 25.27 |    0.11 |  4000.0000 |  3000.0000 |  2000.0000 |  66.59 MB |        4.70 |
+| Dbscan_CalculateClusters | 5000x2x5   |   264.46 ms |  20.011 ms |  1.097 ms | 14.07 |    0.07 |  3500.0000 |  3500.0000 |  3500.0000 |   40.4 MB |        2.85 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.DecompositionBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -1864,12 +1864,12 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                                    | Mean      | Error      | StdDev    | Ratio | RatioSD |
-|------------------------------------------ |----------:|-----------:|----------:|------:|--------:|
-| TruncatedSvd_Rank20                       |  7.289 ms |  0.5765 ms | 0.0316 ms |  1.00 |    0.01 |
-| Nmf_Rank20                                | 65.951 ms | 74.8307 ms | 4.1017 ms |  9.05 |    0.49 |
-| Nmf_Transform                             |  1.806 ms |  0.5768 ms | 0.0316 ms |  0.25 |    0.00 |
-| MlNet_ProjectToPrincipalComponents_Rank20 | 12.284 ms |  5.9101 ms | 0.3240 ms |  1.69 |    0.04 |
+| Method                                    | Mean       | Error      | StdDev    | Ratio | RatioSD |
+|------------------------------------------ |-----------:|-----------:|----------:|------:|--------:|
+| TruncatedSvd_Rank20                       |  13.054 ms |  3.8054 ms | 0.2086 ms |  1.00 |    0.02 |
+| Nmf_Rank20                                | 102.045 ms | 15.9130 ms | 0.8722 ms |  7.82 |    0.12 |
+| Nmf_Transform                             |   2.833 ms |  0.2278 ms | 0.0125 ms |  0.22 |    0.00 |
+| MlNet_ProjectToPrincipalComponents_Rank20 |  24.434 ms |  1.6904 ms | 0.0927 ms |  1.87 |    0.03 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -2057,14 +2057,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.FuzzBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2072,26 +2072,26 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method         | Mean      | Error     | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|--------------- |----------:|----------:|----------:|------:|--------:|-------:|----------:|------------:|
-| Ratio          |  70.64 ns |  11.83 ns |  0.649 ns |  1.00 |    0.01 |      - |         - |          NA |
-| PartialRatio   | 434.02 ns |  53.24 ns |  2.918 ns |  6.14 |    0.06 |      - |         - |          NA |
-| TokenSortRatio | 460.11 ns | 259.78 ns | 14.239 ns |  6.51 |    0.18 | 0.0668 |    1120 B |          NA |
-| TokenSetRatio  | 515.85 ns | 129.60 ns |  7.104 ns |  7.30 |    0.10 | 0.0534 |     896 B |          NA |
-| WRatio         | 665.98 ns | 577.64 ns | 31.662 ns |  9.43 |    0.40 | 0.0668 |    1120 B |          NA |
+| Method         | Mean        | Error      | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|--------------- |------------:|-----------:|---------:|------:|--------:|-------:|----------:|------------:|
+| Ratio          |    97.30 ns |   9.250 ns | 0.507 ns |  1.00 |    0.01 |      - |         - |          NA |
+| PartialRatio   |   749.65 ns |  51.559 ns | 2.826 ns |  7.70 |    0.04 |      - |         - |          NA |
+| TokenSortRatio |   870.82 ns | 128.177 ns | 7.026 ns |  8.95 |    0.07 | 0.0668 |    1120 B |          NA |
+| TokenSetRatio  | 1,016.78 ns |  75.950 ns | 4.163 ns | 10.45 |    0.06 | 0.0534 |     896 B |          NA |
+| WRatio         | 1,279.52 ns |  85.666 ns | 4.696 ns | 13.15 |    0.07 | 0.0668 |    1120 B |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.FuzzCodePointBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2099,26 +2099,26 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                    | Mean               | Error              | StdDev          | Ratio  | RatioSD | Gen0    | Gen1    | Allocated | Alloc Ratio |
-|-------------------------- |-------------------:|-------------------:|----------------:|-------:|--------:|--------:|--------:|----------:|------------:|
-| Ratio_RepeatedEmoji       |  1,218,346.8776 ns |    124,726.5870 ns |   6,836.6851 ns |  1.000 |    0.01 |  7.8125 |       - |  160506 B |        1.00 |
-| TokenSortRatio_EmojiWords |    343,249.5693 ns |    136,181.5472 ns |   7,464.5702 ns |  0.282 |    0.01 | 35.6445 | 13.6719 |  602664 B |        3.75 |
-| WRatio_ProseAndOneEmoji   |    708,464.1951 ns |    130,585.7989 ns |   7,157.8483 ns |  0.582 |    0.01 | 42.9688 | 15.6250 |  720569 B |        4.49 |
-| Ratio_DistinctAstral      | 52,560,395.6000 ns | 13,441,046.2911 ns | 736,749.1050 ns | 43.142 |    0.56 |       - |       - |  510776 B |        3.18 |
-| WRatio_EmptyOperand       |          0.0000 ns |          0.0000 ns |       0.0000 ns |  0.000 |    0.00 |       - |       - |         - |        0.00 |
+| Method                    | Mean               | Error             | StdDev          | Ratio  | RatioSD | Gen0    | Gen1    | Allocated | Alloc Ratio |
+|-------------------------- |-------------------:|------------------:|----------------:|-------:|--------:|--------:|--------:|----------:|------------:|
+| Ratio_RepeatedEmoji       |  1,932,122.7611 ns |    20,673.1460 ns |   1,133.1649 ns |  1.000 |    0.00 |  7.8125 |       - |  160506 B |        1.00 |
+| TokenSortRatio_EmojiWords |    678,752.6729 ns |     8,882.2039 ns |     486.8636 ns |  0.351 |    0.00 | 35.1563 | 12.6953 |  602665 B |        3.75 |
+| WRatio_ProseAndOneEmoji   |  1,123,385.5651 ns |   110,235.8594 ns |   6,042.3995 ns |  0.581 |    0.00 | 42.9688 | 15.6250 |  720569 B |        4.49 |
+| Ratio_DistinctAstral      | 69,382,920.1250 ns | 6,957,406.3629 ns | 381,358.9210 ns | 35.910 |    0.17 |       - |       - |  510798 B |        3.18 |
+| WRatio_EmptyOperand       |          0.0000 ns |         0.0000 ns |       0.0000 ns |  0.000 |    0.00 |       - |       - |         - |        0.00 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.FuzzIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2126,19 +2126,19 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method     | Operation     | Mean        | Error        | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|----------- |-------------- |------------:|-------------:|----------:|------:|--------:|-------:|----------:|------------:|
-| **Lodestar**   | **Ratio**         |    **62.72 ns** |     **2.667 ns** |  **0.146 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
-| FuzzySharp | Ratio         |   131.31 ns |    46.067 ns |  2.525 ns |  2.09 |    0.04 | 0.0048 |      80 B |          NA |
-|            |               |             |              |           |       |         |        |           |             |
-| **Lodestar**   | **PartialRatio**  |   **428.56 ns** |    **37.811 ns** |  **2.073 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| FuzzySharp | PartialRatio  | 5,440.45 ns | 1,666.881 ns | 91.367 ns | 12.69 |    0.19 | 0.0076 |     160 B |          NA |
-|            |               |             |              |           |       |         |        |           |             |
-| **Lodestar**   | **TokenSetRatio** |   **563.54 ns** |   **316.024 ns** | **17.322 ns** |  **1.00** |    **0.04** | **0.0534** |     **896 B** |        **1.00** |
-| FuzzySharp | TokenSetRatio | 1,077.06 ns |   508.788 ns | 27.888 ns |  1.91 |    0.07 | 0.1144 |    1944 B |        2.17 |
-|            |               |             |              |           |       |         |        |           |             |
-| **Lodestar**   | **WRatio**        |   **647.47 ns** |   **227.676 ns** | **12.480 ns** |  **1.00** |    **0.02** | **0.0668** |    **1120 B** |        **1.00** |
-| FuzzySharp | WRatio        | 2,746.35 ns |   432.705 ns | 23.718 ns |  4.24 |    0.08 | 0.1831 |    3096 B |        2.76 |
+| Method     | Operation     | Mean        | Error     | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|----------- |-------------- |------------:|----------:|---------:|------:|--------:|-------:|----------:|------------:|
+| **Lodestar**   | **Ratio**         |    **100.2 ns** |   **6.33 ns** |  **0.35 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| FuzzySharp | Ratio         |    208.3 ns |   9.35 ns |  0.51 ns |  2.08 |    0.01 | 0.0048 |      80 B |          NA |
+|            |               |             |           |          |       |         |        |           |             |
+| **Lodestar**   | **PartialRatio**  |    **769.1 ns** |  **95.06 ns** |  **5.21 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
+| FuzzySharp | PartialRatio  | 10,010.8 ns | 397.85 ns | 21.81 ns | 13.02 |    0.08 |      - |     160 B |          NA |
+|            |               |             |           |          |       |         |        |           |             |
+| **Lodestar**   | **TokenSetRatio** |    **987.9 ns** |   **6.88 ns** |  **0.38 ns** |  **1.00** |    **0.00** | **0.0534** |     **896 B** |        **1.00** |
+| FuzzySharp | TokenSetRatio |  2,251.9 ns | 754.04 ns | 41.33 ns |  2.28 |    0.04 | 0.1144 |    1944 B |        2.17 |
+|            |               |             |           |          |       |         |        |           |             |
+| **Lodestar**   | **WRatio**        |  **1,307.0 ns** | **122.54 ns** |  **6.72 ns** |  **1.00** |    **0.01** | **0.0668** |    **1120 B** |        **1.00** |
+| FuzzySharp | WRatio        |  5,245.9 ns | 158.52 ns |  8.69 ns |  4.01 |    0.02 | 0.1831 |    3096 B |        2.76 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -2168,14 +2168,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.IndelBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2183,60 +2183,60 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                     | Length | Mean        | Error        | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
-|--------------------------- |------- |------------:|-------------:|----------:|------:|--------:|----------:|------------:|
-| **Distance_Utf16**             | **8**      |    **14.89 ns** |     **4.849 ns** |  **0.266 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_CodePoint         | 8      |    19.08 ns |     2.158 ns |  0.118 ns |  1.28 |    0.02 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 8      |    14.93 ns |     1.229 ns |  0.067 ns |  1.00 |    0.02 |         - |          NA |
-| SubsequenceLength_Utf16    | 8      |    14.66 ns |    15.263 ns |  0.837 ns |  0.98 |    0.05 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **12**     |    **15.44 ns** |    **11.948 ns** |  **0.655 ns** |  **1.00** |    **0.05** |         **-** |          **NA** |
-| Distance_CodePoint         | 12     |    20.07 ns |     7.085 ns |  0.388 ns |  1.30 |    0.05 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 12     |    15.37 ns |     1.176 ns |  0.064 ns |  1.00 |    0.04 |         - |          NA |
-| SubsequenceLength_Utf16    | 12     |    14.55 ns |     0.939 ns |  0.051 ns |  0.94 |    0.03 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **16**     |    **17.75 ns** |    **22.853 ns** |  **1.253 ns** |  **1.00** |    **0.09** |         **-** |          **NA** |
-| Distance_CodePoint         | 16     |    21.37 ns |     4.671 ns |  0.256 ns |  1.21 |    0.08 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 16     |    16.52 ns |     1.081 ns |  0.059 ns |  0.93 |    0.06 |         - |          NA |
-| SubsequenceLength_Utf16    | 16     |    16.11 ns |     0.984 ns |  0.054 ns |  0.91 |    0.06 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **20**     |    **21.48 ns** |    **12.475 ns** |  **0.684 ns** |  **1.00** |    **0.04** |         **-** |          **NA** |
-| Distance_CodePoint         | 20     |    24.53 ns |     9.397 ns |  0.515 ns |  1.14 |    0.04 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 20     |    23.83 ns |     5.768 ns |  0.316 ns |  1.11 |    0.03 |         - |          NA |
-| SubsequenceLength_Utf16    | 20     |    20.70 ns |     5.858 ns |  0.321 ns |  0.96 |    0.03 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **24**     |    **32.42 ns** |     **3.573 ns** |  **0.196 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_CodePoint         | 24     |    35.98 ns |     5.412 ns |  0.297 ns |  1.11 |    0.01 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 24     |    34.20 ns |     4.329 ns |  0.237 ns |  1.05 |    0.01 |         - |          NA |
-| SubsequenceLength_Utf16    | 24     |    31.37 ns |     2.507 ns |  0.137 ns |  0.97 |    0.01 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **32**     |    **37.79 ns** |     **7.274 ns** |  **0.399 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_CodePoint         | 32     |    41.57 ns |     7.965 ns |  0.437 ns |  1.10 |    0.01 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 32     |    39.86 ns |     7.081 ns |  0.388 ns |  1.05 |    0.01 |         - |          NA |
-| SubsequenceLength_Utf16    | 32     |    37.45 ns |    14.467 ns |  0.793 ns |  0.99 |    0.02 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **128**    |   **257.33 ns** |    **59.066 ns** |  **3.238 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_CodePoint         | 128    |   264.98 ns |    88.032 ns |  4.825 ns |  1.03 |    0.02 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 128    |   265.92 ns |   140.488 ns |  7.701 ns |  1.03 |    0.03 |         - |          NA |
-| SubsequenceLength_Utf16    | 128    |   264.52 ns |    95.576 ns |  5.239 ns |  1.03 |    0.02 |         - |          NA |
-|                            |        |             |              |           |       |         |           |             |
-| **Distance_Utf16**             | **512**    | **3,362.98 ns** | **1,186.543 ns** | **65.038 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_CodePoint         | 512    | 3,190.48 ns |   378.606 ns | 20.753 ns |  0.95 |    0.02 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 512    | 3,039.12 ns |   262.890 ns | 14.410 ns |  0.90 |    0.02 |         - |          NA |
-| SubsequenceLength_Utf16    | 512    | 3,187.33 ns |   489.105 ns | 26.809 ns |  0.95 |    0.02 |         - |          NA |
+| Method                     | Length | Mean        | Error      | StdDev    | Ratio | Allocated | Alloc Ratio |
+|--------------------------- |------- |------------:|-----------:|----------:|------:|----------:|------------:|
+| **Distance_Utf16**             | **8**      |    **26.48 ns** |   **1.263 ns** |  **0.069 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 8      |    41.07 ns |   0.299 ns |  0.016 ns |  1.55 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 8      |    27.33 ns |   0.298 ns |  0.016 ns |  1.03 |         - |          NA |
+| SubsequenceLength_Utf16    | 8      |    27.08 ns |   0.778 ns |  0.043 ns |  1.02 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **12**     |    **28.54 ns** |   **6.091 ns** |  **0.334 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 12     |    41.41 ns |   0.879 ns |  0.048 ns |  1.45 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 12     |    28.48 ns |   0.577 ns |  0.032 ns |  1.00 |         - |          NA |
+| SubsequenceLength_Utf16    | 12     |    27.93 ns |   0.287 ns |  0.016 ns |  0.98 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **16**     |    **29.95 ns** |   **1.053 ns** |  **0.058 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 16     |    45.50 ns |   0.478 ns |  0.026 ns |  1.52 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 16     |    32.13 ns |   1.157 ns |  0.063 ns |  1.07 |         - |          NA |
+| SubsequenceLength_Utf16    | 16     |    30.41 ns |   0.487 ns |  0.027 ns |  1.02 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **20**     |    **34.84 ns** |   **0.957 ns** |  **0.052 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 20     |    46.20 ns |   1.797 ns |  0.099 ns |  1.33 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 20     |    35.91 ns |  10.822 ns |  0.593 ns |  1.03 |         - |          NA |
+| SubsequenceLength_Utf16    | 20     |    33.39 ns |   0.187 ns |  0.010 ns |  0.96 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **24**     |    **57.53 ns** |   **2.807 ns** |  **0.154 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 24     |    60.83 ns |   2.701 ns |  0.148 ns |  1.06 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 24     |    57.11 ns |   0.958 ns |  0.053 ns |  0.99 |         - |          NA |
+| SubsequenceLength_Utf16    | 24     |    61.94 ns |   9.455 ns |  0.518 ns |  1.08 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **32**     |    **62.45 ns** |   **0.724 ns** |  **0.040 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 32     |    69.70 ns |   4.506 ns |  0.247 ns |  1.12 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 32     |    66.53 ns |   0.861 ns |  0.047 ns |  1.07 |         - |          NA |
+| SubsequenceLength_Utf16    | 32     |    61.59 ns |   0.876 ns |  0.048 ns |  0.99 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **128**    |   **406.67 ns** |  **16.077 ns** |  **0.881 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 128    |   417.34 ns |  14.067 ns |  0.771 ns |  1.03 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 128    |   413.82 ns |   1.058 ns |  0.058 ns |  1.02 |         - |          NA |
+| SubsequenceLength_Utf16    | 128    |   404.63 ns |   9.782 ns |  0.536 ns |  0.99 |         - |          NA |
+|                            |        |             |            |           |       |           |             |
+| **Distance_Utf16**             | **512**    | **4,678.21 ns** | **201.796 ns** | **11.061 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_CodePoint         | 512    | 4,766.32 ns | 770.743 ns | 42.247 ns |  1.02 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 512    | 4,668.84 ns |  39.612 ns |  2.171 ns |  1.00 |         - |          NA |
+| SubsequenceLength_Utf16    | 512    | 4,611.34 ns |  47.402 ns |  2.598 ns |  0.99 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.IndelCodePointBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2244,29 +2244,29 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method             | Length | Mean        | Error       | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------------------- |------- |------------:|------------:|---------:|------:|--------:|----------:|------------:|
-| **Distance_CodePoint** | **20**     |    **238.6 ns** |   **152.71 ns** |  **8.37 ns** |  **1.00** |    **0.04** |         **-** |          **NA** |
-| Distance_Utf16     | 20     |    106.8 ns |    69.99 ns |  3.84 ns |  0.45 |    0.02 |         - |          NA |
-|                    |        |             |             |          |       |         |           |             |
-| **Distance_CodePoint** | **128**    |  **1,449.1 ns** |   **686.71 ns** | **37.64 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Distance_Utf16     | 128    |  1,932.7 ns | 1,061.42 ns | 58.18 ns |  1.33 |    0.05 |         - |          NA |
-|                    |        |             |             |          |       |         |           |             |
-| **Distance_CodePoint** | **512**    |  **8,214.0 ns** |   **736.36 ns** | **40.36 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 512    | 19,785.3 ns |   729.35 ns | 39.98 ns |  2.41 |    0.01 |         - |          NA |
+| Method             | Length | Mean        | Error     | StdDev   | Ratio | Allocated | Alloc Ratio |
+|------------------- |------- |------------:|----------:|---------:|------:|----------:|------------:|
+| **Distance_CodePoint** | **20**     |    **388.2 ns** |   **5.40 ns** |  **0.30 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_Utf16     | 20     |    192.5 ns |   2.85 ns |  0.16 ns |  0.50 |         - |          NA |
+|                    |        |             |           |          |       |           |             |
+| **Distance_CodePoint** | **128**    |  **2,395.9 ns** |  **26.63 ns** |  **1.46 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_Utf16     | 128    |  3,094.8 ns |  15.13 ns |  0.83 ns |  1.29 |         - |          NA |
+|                    |        |             |           |          |       |           |             |
+| **Distance_CodePoint** | **512**    | **13,401.0 ns** | **337.06 ns** | **18.48 ns** |  **1.00** |         **-** |          **NA** |
+| Distance_Utf16     | 512    | 31,627.8 ns | 626.86 ns | 34.36 ns |  2.36 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.IndelPatternBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2274,92 +2274,92 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method               | Corpus       | Length | Mean       | Error       | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|--------------------- |------------- |------- |-----------:|------------:|----------:|------:|--------:|-------:|----------:|------------:|
-| **Lodestar_Pairwise**    | **beyondTable**  | **4**      | **4,154.6 ns** | **2,857.84 ns** | **156.65 ns** |  **1.00** |    **0.05** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | beyondTable  | 4      | 4,766.0 ns | 5,366.85 ns | 294.18 ns |  1.15 |    0.07 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | beyondTable  | 4      | 5,842.3 ns | 3,990.37 ns | 218.73 ns |  1.41 |    0.06 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **beyondTable**  | **16**     | **5,020.5 ns** |   **607.89 ns** |  **33.32 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | beyondTable  | 16     | 4,678.5 ns |   720.97 ns |  39.52 ns |  0.93 |    0.01 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | beyondTable  | 16     | 7,574.6 ns | 3,743.93 ns | 205.22 ns |  1.51 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **beyondTable**  | **32**     | **6,322.9 ns** | **2,446.91 ns** | **134.12 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | beyondTable  | 32     | 5,963.3 ns | 4,163.23 ns | 228.20 ns |  0.94 |    0.04 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | beyondTable  | 32     | 9,943.5 ns | 3,266.04 ns | 179.02 ns |  1.57 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **longAffix**    | **4**      | **2,710.3 ns** |   **292.62 ns** |  **16.04 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | longAffix    | 4      | 4,325.8 ns | 1,817.64 ns |  99.63 ns |  1.60 |    0.03 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | longAffix    | 4      | 4,689.6 ns |   126.27 ns |   6.92 ns |  1.73 |    0.01 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **longAffix**    | **16**     | **3,843.8 ns** | **1,945.22 ns** | **106.62 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | longAffix    | 16     | 5,215.7 ns |   169.88 ns |   9.31 ns |  1.36 |    0.03 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | longAffix    | 16     | 6,300.2 ns | 1,177.13 ns |  64.52 ns |  1.64 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **longAffix**    | **32**     | **5,182.5 ns** | **2,047.49 ns** | **112.23 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | longAffix    | 32     | 6,587.5 ns | 2,953.09 ns | 161.87 ns |  1.27 |    0.04 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | longAffix    | 32     | 8,560.8 ns | 1,992.76 ns | 109.23 ns |  1.65 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **oneWordAffix** | **4**      | **1,959.3 ns** |   **254.32 ns** |  **13.94 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | oneWordAffix | 4      | 2,728.5 ns |   377.00 ns |  20.66 ns |  1.39 |    0.01 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | oneWordAffix | 4      | 3,743.1 ns |   443.49 ns |  24.31 ns |  1.91 |    0.02 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **oneWordAffix** | **16**     | **2,999.2 ns** |   **548.34 ns** |  **30.06 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | oneWordAffix | 16     | 3,455.0 ns | 2,566.49 ns | 140.68 ns |  1.15 |    0.04 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | oneWordAffix | 16     | 5,663.6 ns | 2,394.29 ns | 131.24 ns |  1.89 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **oneWordAffix** | **32**     | **4,415.4 ns** | **2,168.93 ns** | **118.89 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | oneWordAffix | 32     | 5,076.7 ns |   574.27 ns |  31.48 ns |  1.15 |    0.03 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | oneWordAffix | 32     | 7,701.0 ns |   722.42 ns |  39.60 ns |  1.74 |    0.04 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **sharing24**    | **4**      | **1,212.9 ns** |   **250.32 ns** |  **13.72 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | sharing24    | 4      | 1,271.2 ns |   375.51 ns |  20.58 ns |  1.05 |    0.02 | 0.0019 |      40 B |          NA |
-| FuzzySharp_PerText   | sharing24    | 4      | 3,165.0 ns | 2,274.51 ns | 124.67 ns |  2.61 |    0.09 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **sharing24**    | **16**     | **2,359.8 ns** |   **546.34 ns** |  **29.95 ns** |  **1.00** |    **0.02** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | sharing24    | 16     | 1,758.5 ns |   285.81 ns |  15.67 ns |  0.75 |    0.01 | 0.0019 |      40 B |          NA |
-| FuzzySharp_PerText   | sharing24    | 16     | 4,805.2 ns |   110.66 ns |   6.07 ns |  2.04 |    0.02 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **sharing24**    | **32**     | **3,661.4 ns** |   **836.68 ns** |  **45.86 ns** |  **1.00** |    **0.02** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | sharing24    | 32     | 2,453.3 ns |   530.95 ns |  29.10 ns |  0.67 |    0.01 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | sharing24    | 32     | 7,355.6 ns | 5,412.50 ns | 296.68 ns |  2.01 |    0.07 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **suffixOnly**   | **4**      | **1,953.2 ns** | **1,165.59 ns** |  **63.89 ns** |  **1.00** |    **0.04** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | suffixOnly   | 4      | 2,177.0 ns |   543.75 ns |  29.80 ns |  1.12 |    0.03 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | suffixOnly   | 4      | 3,735.7 ns | 2,013.95 ns | 110.39 ns |  1.91 |    0.07 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **suffixOnly**   | **16**     | **2,917.4 ns** |   **302.07 ns** |  **16.56 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | suffixOnly   | 16     | 2,673.3 ns |   496.78 ns |  27.23 ns |  0.92 |    0.01 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | suffixOnly   | 16     | 5,336.8 ns |   271.93 ns |  14.91 ns |  1.83 |    0.01 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **suffixOnly**   | **32**     | **4,394.4 ns** |   **173.75 ns** |   **9.52 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | suffixOnly   | 32     | 4,306.7 ns |   395.96 ns |  21.70 ns |  0.98 |    0.00 |      - |      40 B |          NA |
-| FuzzySharp_PerText   | suffixOnly   | 32     | 7,508.4 ns | 1,065.50 ns |  58.40 ns |  1.71 |    0.01 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **unrelated**    | **4**      |   **819.0 ns** |   **308.47 ns** |  **16.91 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | unrelated    | 4      |   328.0 ns |    54.82 ns |   3.00 ns |  0.40 |    0.01 | 0.0024 |      40 B |          NA |
-| FuzzySharp_PerText   | unrelated    | 4      | 2,769.6 ns |   745.34 ns |  40.85 ns |  3.38 |    0.07 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **unrelated**    | **16**     | **1,766.8 ns** |   **211.33 ns** |  **11.58 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | unrelated    | 16     |   779.4 ns |    77.76 ns |   4.26 ns |  0.44 |    0.00 | 0.0019 |      40 B |          NA |
-| FuzzySharp_PerText   | unrelated    | 16     | 4,617.5 ns | 3,865.62 ns | 211.89 ns |  2.61 |    0.10 | 0.3052 |    5120 B |          NA |
-|                      |              |        |            |             |           |       |         |        |           |             |
-| **Lodestar_Pairwise**    | **unrelated**    | **32**     | **3,151.3 ns** | **1,504.18 ns** |  **82.45 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
-| Lodestar_HeldPattern | unrelated    | 32     | 1,495.5 ns |   867.66 ns |  47.56 ns |  0.47 |    0.02 | 0.0019 |      40 B |          NA |
-| FuzzySharp_PerText   | unrelated    | 32     | 6,749.3 ns | 3,267.37 ns | 179.10 ns |  2.14 |    0.07 | 0.3052 |    5120 B |          NA |
+| Method               | Corpus       | Length | Mean        | Error       | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|--------------------- |------------- |------- |------------:|------------:|----------:|------:|--------:|-------:|----------:|------------:|
+| **Lodestar_Pairwise**    | **beyondTable**  | **4**      |  **8,654.7 ns** |   **339.07 ns** |  **18.59 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | beyondTable  | 4      |  7,947.7 ns |   302.49 ns |  16.58 ns |  0.92 |    0.00 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | beyondTable  | 4      | 11,615.9 ns |   919.30 ns |  50.39 ns |  1.34 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **beyondTable**  | **16**     | **10,039.1 ns** | **5,052.72 ns** | **276.96 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | beyondTable  | 16     |  9,325.6 ns |   536.27 ns |  29.39 ns |  0.93 |    0.02 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | beyondTable  | 16     | 14,556.2 ns |   264.92 ns |  14.52 ns |  1.45 |    0.04 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **beyondTable**  | **32**     | **12,420.8 ns** | **3,464.19 ns** | **189.88 ns** |  **1.00** |    **0.02** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | beyondTable  | 32     | 12,115.9 ns |   392.69 ns |  21.52 ns |  0.98 |    0.01 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | beyondTable  | 32     | 18,180.1 ns |   912.67 ns |  50.03 ns |  1.46 |    0.02 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **longAffix**    | **4**      |  **5,146.7 ns** |   **113.37 ns** |   **6.21 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | longAffix    | 4      |  6,118.6 ns | 2,138.02 ns | 117.19 ns |  1.19 |    0.02 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | longAffix    | 4      |  9,304.0 ns |   150.23 ns |   8.23 ns |  1.81 |    0.00 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **longAffix**    | **16**     |  **7,246.1 ns** | **1,055.08 ns** |  **57.83 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | longAffix    | 16     |  6,925.8 ns | 2,694.50 ns | 147.69 ns |  0.96 |    0.02 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | longAffix    | 16     | 11,417.3 ns |   717.32 ns |  39.32 ns |  1.58 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **longAffix**    | **32**     |  **9,454.0 ns** | **2,802.66 ns** | **153.62 ns** |  **1.00** |    **0.02** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | longAffix    | 32     |  9,019.3 ns | 5,938.44 ns | 325.51 ns |  0.95 |    0.03 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | longAffix    | 32     | 15,457.5 ns | 3,580.93 ns | 196.28 ns |  1.64 |    0.03 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **oneWordAffix** | **4**      |  **4,598.9 ns** |   **687.64 ns** |  **37.69 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | oneWordAffix | 4      |  4,083.1 ns |   758.36 ns |  41.57 ns |  0.89 |    0.01 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | oneWordAffix | 4      |  7,410.4 ns | 2,424.32 ns | 132.89 ns |  1.61 |    0.03 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **oneWordAffix** | **16**     |  **5,503.7 ns** |   **216.05 ns** |  **11.84 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | oneWordAffix | 16     |  5,440.9 ns | 1,611.42 ns |  88.33 ns |  0.99 |    0.01 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | oneWordAffix | 16     |  9,859.8 ns |   842.05 ns |  46.16 ns |  1.79 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **oneWordAffix** | **32**     |  **7,751.3 ns** |   **834.80 ns** |  **45.76 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | oneWordAffix | 32     |  7,342.8 ns |   887.75 ns |  48.66 ns |  0.95 |    0.01 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | oneWordAffix | 32     | 13,730.9 ns | 1,933.04 ns | 105.96 ns |  1.77 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **sharing24**    | **4**      |  **2,369.7 ns** |   **924.86 ns** |  **50.69 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | sharing24    | 4      |  2,134.4 ns |   195.38 ns |  10.71 ns |  0.90 |    0.02 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | sharing24    | 4      |  5,935.4 ns |   289.95 ns |  15.89 ns |  2.51 |    0.05 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **sharing24**    | **16**     |  **4,049.0 ns** |    **19.79 ns** |   **1.08 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | sharing24    | 16     |  2,868.1 ns |   157.84 ns |   8.65 ns |  0.71 |    0.00 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | sharing24    | 16     |  8,645.1 ns |   665.91 ns |  36.50 ns |  2.14 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **sharing24**    | **32**     |  **6,456.1 ns** |   **115.38 ns** |   **6.32 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | sharing24    | 32     |  3,856.9 ns |   195.29 ns |  10.70 ns |  0.60 |    0.00 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | sharing24    | 32     | 12,316.5 ns |   625.88 ns |  34.31 ns |  1.91 |    0.00 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **suffixOnly**   | **4**      |  **3,618.2 ns** |   **655.32 ns** |  **35.92 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | suffixOnly   | 4      |  3,417.0 ns |   142.63 ns |   7.82 ns |  0.94 |    0.01 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | suffixOnly   | 4      |  7,313.0 ns |   501.02 ns |  27.46 ns |  2.02 |    0.02 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **suffixOnly**   | **16**     |  **5,232.1 ns** |    **52.59 ns** |   **2.88 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | suffixOnly   | 16     |  4,140.2 ns |   429.65 ns |  23.55 ns |  0.79 |    0.00 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | suffixOnly   | 16     | 10,219.2 ns |   738.51 ns |  40.48 ns |  1.95 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **suffixOnly**   | **32**     |  **7,554.3 ns** |   **407.91 ns** |  **22.36 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | suffixOnly   | 32     |  8,312.6 ns | 2,714.59 ns | 148.80 ns |  1.10 |    0.02 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | suffixOnly   | 32     | 14,349.2 ns | 1,685.26 ns |  92.37 ns |  1.90 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **unrelated**    | **4**      |  **1,314.2 ns** |    **42.01 ns** |   **2.30 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | unrelated    | 4      |    594.8 ns |    41.93 ns |   2.30 ns |  0.45 |    0.00 | 0.0019 |      40 B |          NA |
+| FuzzySharp_PerText   | unrelated    | 4      |  5,341.6 ns |   309.77 ns |  16.98 ns |  4.06 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **unrelated**    | **16**     |  **2,909.8 ns** |    **19.31 ns** |   **1.06 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | unrelated    | 16     |  1,420.0 ns |    79.04 ns |   4.33 ns |  0.49 |    0.00 | 0.0019 |      40 B |          NA |
+| FuzzySharp_PerText   | unrelated    | 16     |  7,774.2 ns |   372.54 ns |  20.42 ns |  2.67 |    0.01 | 0.3052 |    5120 B |          NA |
+|                      |              |        |             |             |           |       |         |        |           |             |
+| **Lodestar_Pairwise**    | **unrelated**    | **32**     |  **5,341.7 ns** |   **361.33 ns** |  **19.81 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Lodestar_HeldPattern | unrelated    | 32     |  2,386.2 ns |   283.43 ns |  15.54 ns |  0.45 |    0.00 |      - |      40 B |          NA |
+| FuzzySharp_PerText   | unrelated    | 32     | 12,245.2 ns | 8,366.98 ns | 458.62 ns |  2.29 |    0.07 | 0.3052 |    5120 B |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.KMeansFitIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2367,32 +2367,32 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method           | Shape       | Mean         | Error        | StdDev      | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
-|----------------- |------------ |-------------:|-------------:|------------:|------:|--------:|---------:|---------:|---------:|-----------:|------------:|
-| **Lodestar_Fit**     | **10000x16x16** |   **2,944.5 μs** |    **608.88 μs** |    **33.37 μs** |  **1.00** |    **0.01** | **257.8125** | **246.0938** | **246.0938** | **1495.92 KB** |       **1.000** |
-| NumFlat_Fit      | 10000x16x16 |  19,565.6 μs |  6,102.05 μs |   334.47 μs |  6.65 |    0.12 |        - |        - |        - |   10.33 KB |       0.007 |
-| MetaNumerics_Fit | 10000x16x16 |  48,406.6 μs |  1,966.95 μs |   107.82 μs | 16.44 |    0.16 |        - |        - |        - |   41.84 KB |       0.028 |
-|                  |             |              |              |             |       |         |          |          |          |            |             |
-| **Lodestar_Fit**     | **10000x2x8**   |     **429.5 μs** |     **83.95 μs** |     **4.60 μs** |  **1.00** |    **0.01** |  **49.8047** |  **49.8047** |  **49.8047** |  **391.94 KB** |       **1.000** |
-| NumFlat_Fit      | 10000x2x8   |   2,571.3 μs |    241.14 μs |    13.22 μs |  5.99 |    0.06 |        - |        - |        - |       3 KB |       0.008 |
-| MetaNumerics_Fit | 10000x2x8   |   1,521.8 μs |    549.05 μs |    30.10 μs |  3.54 |    0.07 |   1.9531 |        - |        - |   39.57 KB |       0.101 |
-|                  |             |              |              |             |       |         |          |          |          |            |             |
-| **Lodestar_Fit**     | **50000x8x32**  |  **13,253.3 μs** |  **2,282.40 μs** |   **125.11 μs** |  **1.00** |    **0.01** | **375.0000** | **375.0000** | **375.0000** | **4309.04 KB** |       **1.000** |
-| NumFlat_Fit      | 50000x8x32  | 232,758.3 μs | 26,595.91 μs | 1,457.81 μs | 17.56 |    0.17 |        - |        - |        - |   15.06 KB |       0.003 |
-| MetaNumerics_Fit | 50000x8x32  | 364,453.3 μs | 31,860.59 μs | 1,746.39 μs | 27.50 |    0.25 |        - |        - |        - |  199.91 KB |       0.046 |
+| Method           | Shape       | Mean         | Error      | StdDev    | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
+|----------------- |------------ |-------------:|-----------:|----------:|------:|--------:|---------:|---------:|---------:|-----------:|------------:|
+| **Lodestar_Fit**     | **10000x16x16** |   **5,409.3 μs** | **1,895.3 μs** | **103.89 μs** |  **1.00** |    **0.02** | **250.0000** | **242.1875** | **242.1875** | **1495.92 KB** |       **1.000** |
+| NumFlat_Fit      | 10000x16x16 |  38,763.3 μs | 4,547.6 μs | 249.27 μs |  7.17 |    0.12 |        - |        - |        - |   10.39 KB |       0.007 |
+| MetaNumerics_Fit | 10000x16x16 |  83,555.3 μs | 1,115.1 μs |  61.12 μs | 15.45 |    0.25 |        - |        - |        - |   41.95 KB |       0.028 |
+|                  |             |              |            |           |       |         |          |          |          |            |             |
+| **Lodestar_Fit**     | **10000x2x8**   |     **798.4 μs** |   **102.8 μs** |   **5.64 μs** |  **1.00** |    **0.01** |  **49.8047** |  **49.8047** |  **49.8047** |  **391.94 KB** |       **1.000** |
+| NumFlat_Fit      | 10000x2x8   |   4,770.6 μs |   178.9 μs |   9.81 μs |  5.98 |    0.04 |        - |        - |        - |       3 KB |       0.008 |
+| MetaNumerics_Fit | 10000x2x8   |   3,080.9 μs |   942.3 μs |  51.65 μs |  3.86 |    0.06 |        - |        - |        - |   39.57 KB |       0.101 |
+|                  |             |              |            |           |       |         |          |          |          |            |             |
+| **Lodestar_Fit**     | **50000x8x32**  |  **26,397.7 μs** | **2,055.0 μs** | **112.64 μs** |  **1.00** |    **0.01** | **343.7500** | **343.7500** | **343.7500** | **4309.02 KB** |       **1.000** |
+| NumFlat_Fit      | 50000x8x32  | 442,091.7 μs | 1,183.4 μs |  64.86 μs | 16.75 |    0.06 |        - |        - |        - |   16.29 KB |       0.004 |
+| MetaNumerics_Fit | 50000x8x32  | 735,659.1 μs | 9,775.2 μs | 535.81 μs | 27.87 |    0.10 |        - |        - |        - |  199.91 KB |       0.046 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.KMeansLloydIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2400,29 +2400,29 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method         | Shape       | Mean       | Error      | StdDev    | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
-|--------------- |------------ |-----------:|-----------:|----------:|------:|--------:|---------:|---------:|---------:|-----------:|------------:|
-| **Lodestar_Lloyd** | **10000x16x16** |   **2.647 ms** |  **0.3163 ms** | **0.0173 ms** |  **1.00** |    **0.01** | **253.9063** | **246.0938** | **246.0938** | **1426.34 KB** |       **1.000** |
-| NumFlat_Lloyd  | 10000x16x16 |   8.248 ms |  0.9398 ms | 0.0515 ms |  3.12 |    0.02 |        - |        - |        - |   13.58 KB |       0.010 |
-|                |             |            |            |           |       |         |          |          |          |            |             |
-| **Lodestar_Lloyd** | **10000x2x8**   |  **13.471 ms** |  **0.7811 ms** | **0.0428 ms** |  **1.00** |    **0.00** |  **46.8750** |  **46.8750** |  **46.8750** |   **360.4 KB** |        **1.00** |
-| NumFlat_Lloyd  | 10000x2x8   |  62.798 ms | 11.9878 ms | 0.6571 ms |  4.66 |    0.04 |        - |        - |        - |   96.38 KB |        0.27 |
-|                |             |            |            |           |       |         |          |          |          |            |             |
-| **Lodestar_Lloyd** | **50000x8x32**  |  **24.570 ms** |  **4.3112 ms** | **0.2363 ms** |  **1.00** |    **0.01** | **343.7500** | **343.7500** | **343.7500** | **3947.64 KB** |       **1.000** |
-| NumFlat_Lloyd  | 50000x8x32  | 104.303 ms |  3.4599 ms | 0.1897 ms |  4.25 |    0.04 |        - |        - |        - |   36.34 KB |       0.009 |
+| Method         | Shape       | Mean       | Error     | StdDev    | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
+|--------------- |------------ |-----------:|----------:|----------:|------:|--------:|---------:|---------:|---------:|-----------:|------------:|
+| **Lodestar_Lloyd** | **10000x16x16** |   **4.999 ms** | **0.4573 ms** | **0.0251 ms** |  **1.00** |    **0.01** | **250.0000** | **242.1875** | **242.1875** | **1426.34 KB** |       **1.000** |
+| NumFlat_Lloyd  | 10000x16x16 |  16.919 ms | 8.3355 ms | 0.4569 ms |  3.38 |    0.08 |        - |        - |        - |    13.6 KB |       0.010 |
+|                |             |            |           |           |       |         |          |          |          |            |             |
+| **Lodestar_Lloyd** | **10000x2x8**   |  **26.547 ms** | **9.6732 ms** | **0.5302 ms** |  **1.00** |    **0.02** |  **31.2500** |  **31.2500** |  **31.2500** |   **360.4 KB** |        **1.00** |
+| NumFlat_Lloyd  | 10000x2x8   | 113.035 ms | 5.1809 ms | 0.2840 ms |  4.26 |    0.07 |        - |        - |        - |   96.48 KB |        0.27 |
+|                |             |            |           |           |       |         |          |          |          |            |             |
+| **Lodestar_Lloyd** | **50000x8x32**  |  **46.026 ms** | **2.1590 ms** | **0.1183 ms** |  **1.00** |    **0.00** | **181.8182** | **181.8182** | **181.8182** | **3946.72 KB** |       **1.000** |
+| NumFlat_Lloyd  | 50000x8x32  | 206.851 ms | 3.6019 ms | 0.1974 ms |  4.49 |    0.01 |        - |        - |        - |   36.47 KB |       0.009 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.LcsGateBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2430,75 +2430,75 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method     | Band | Mean        | Error         | StdDev       | Ratio | RatioSD | Allocated | Alloc Ratio |
-|----------- |----- |------------:|--------------:|-------------:|------:|--------:|----------:|------------:|
-| **Dp**         | **8**    |    **65.76 ns** |     **66.104 ns** |     **3.623 ns** |  **1.00** |    **0.07** |         **-** |          **NA** |
-| Kernel     | 8    |    31.73 ns |      4.520 ns |     0.248 ns |  0.48 |    0.02 |         - |          NA |
-| Dp_Cjk     | 8    |    63.57 ns |      4.993 ns |     0.274 ns |  0.97 |    0.05 |         - |          NA |
-| Kernel_Cjk | 8    |    52.95 ns |      3.618 ns |     0.198 ns |  0.81 |    0.04 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **12**   |   **134.30 ns** |    **213.115 ns** |    **11.682 ns** |  **1.00** |    **0.11** |         **-** |          **NA** |
-| Kernel     | 12   |    36.97 ns |     21.330 ns |     1.169 ns |  0.28 |    0.02 |         - |          NA |
-| Dp_Cjk     | 12   |   121.39 ns |     34.746 ns |     1.905 ns |  0.91 |    0.07 |         - |          NA |
-| Kernel_Cjk | 12   |    65.83 ns |      7.569 ns |     0.415 ns |  0.49 |    0.04 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **14**   |   **147.04 ns** |     **31.709 ns** |     **1.738 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 14   |    38.58 ns |     11.071 ns |     0.607 ns |  0.26 |    0.00 |         - |          NA |
-| Dp_Cjk     | 14   |   147.32 ns |     92.529 ns |     5.072 ns |  1.00 |    0.03 |         - |          NA |
-| Kernel_Cjk | 14   |    62.03 ns |      8.503 ns |     0.466 ns |  0.42 |    0.01 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **16**   |   **444.32 ns** |    **264.537 ns** |    **14.500 ns** |  **1.00** |    **0.04** |         **-** |          **NA** |
-| Kernel     | 16   |    41.32 ns |     13.047 ns |     0.715 ns |  0.09 |    0.00 |         - |          NA |
-| Dp_Cjk     | 16   |   426.28 ns |    583.959 ns |    32.009 ns |  0.96 |    0.07 |         - |          NA |
-| Kernel_Cjk | 16   |    67.26 ns |     29.434 ns |     1.613 ns |  0.15 |    0.01 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **18**   |   **437.34 ns** |    **290.705 ns** |    **15.935 ns** |  **1.00** |    **0.05** |         **-** |          **NA** |
-| Kernel     | 18   |    44.14 ns |     23.640 ns |     1.296 ns |  0.10 |    0.00 |         - |          NA |
-| Dp_Cjk     | 18   |   435.21 ns |    168.631 ns |     9.243 ns |  1.00 |    0.04 |         - |          NA |
-| Kernel_Cjk | 18   |    67.86 ns |      6.344 ns |     0.348 ns |  0.16 |    0.01 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **20**   |   **498.00 ns** |     **38.379 ns** |     **2.104 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 20   |    47.91 ns |      7.565 ns |     0.415 ns |  0.10 |    0.00 |         - |          NA |
-| Dp_Cjk     | 20   |   497.12 ns |    129.331 ns |     7.089 ns |  1.00 |    0.01 |         - |          NA |
-| Kernel_Cjk | 20   |    72.61 ns |     62.624 ns |     3.433 ns |  0.15 |    0.01 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **24**   |   **787.94 ns** |     **24.262 ns** |     **1.330 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
-| Kernel     | 24   |    52.66 ns |     11.483 ns |     0.629 ns |  0.07 |    0.00 |         - |          NA |
-| Dp_Cjk     | 24   |   644.56 ns |    280.912 ns |    15.398 ns |  0.82 |    0.02 |         - |          NA |
-| Kernel_Cjk | 24   |    80.05 ns |     37.190 ns |     2.039 ns |  0.10 |    0.00 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **32**   |   **989.39 ns** |     **96.433 ns** |     **5.286 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 32   |    64.05 ns |      4.759 ns |     0.261 ns |  0.06 |    0.00 |         - |          NA |
-| Dp_Cjk     | 32   |   932.50 ns |    117.990 ns |     6.467 ns |  0.94 |    0.01 |         - |          NA |
-| Kernel_Cjk | 32   |    92.07 ns |      8.265 ns |     0.453 ns |  0.09 |    0.00 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **48**   | **1,950.15 ns** |    **721.644 ns** |    **39.556 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Kernel     | 48   |    78.45 ns |     36.547 ns |     2.003 ns |  0.04 |    0.00 |         - |          NA |
-| Dp_Cjk     | 48   | 1,871.26 ns |    300.587 ns |    16.476 ns |  0.96 |    0.02 |         - |          NA |
-| Kernel_Cjk | 48   |   132.72 ns |     15.630 ns |     0.857 ns |  0.07 |    0.00 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **64**   | **2,894.75 ns** |  **1,157.933 ns** |    **63.470 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Kernel     | 64   |   151.89 ns |    355.970 ns |    19.512 ns |  0.05 |    0.01 |         - |          NA |
-| Dp_Cjk     | 64   | 2,921.56 ns |  1,333.588 ns |    73.098 ns |  1.01 |    0.03 |         - |          NA |
-| Kernel_Cjk | 64   |   155.36 ns |     18.495 ns |     1.014 ns |  0.05 |    0.00 |         - |          NA |
-|            |      |             |               |              |       |         |           |             |
-| **Dp**         | **96**   | **6,631.53 ns** |    **731.813 ns** |    **40.113 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 96   |   232.88 ns |     70.914 ns |     3.887 ns |  0.04 |    0.00 |         - |          NA |
-| Dp_Cjk     | 96   | 7,688.86 ns | 37,186.348 ns | 2,038.309 ns |  1.16 |    0.27 |         - |          NA |
-| Kernel_Cjk | 96   |   588.66 ns |    360.317 ns |    19.750 ns |  0.09 |    0.00 |         - |          NA |
+| Method     | Band | Mean         | Error         | StdDev     | Ratio | RatioSD | Allocated | Alloc Ratio |
+|----------- |----- |-------------:|--------------:|-----------:|------:|--------:|----------:|------------:|
+| **Dp**         | **8**    |    **131.41 ns** |      **2.317 ns** |   **0.127 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 8    |     58.70 ns |      1.541 ns |   0.084 ns |  0.45 |    0.00 |         - |          NA |
+| Dp_Cjk     | 8    |    132.09 ns |      1.470 ns |   0.081 ns |  1.01 |    0.00 |         - |          NA |
+| Kernel_Cjk | 8    |     96.21 ns |      3.093 ns |   0.170 ns |  0.73 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **12**   |    **222.97 ns** |    **176.211 ns** |   **9.659 ns** |  **1.00** |    **0.05** |         **-** |          **NA** |
+| Kernel     | 12   |     62.17 ns |      0.766 ns |   0.042 ns |  0.28 |    0.01 |         - |          NA |
+| Dp_Cjk     | 12   |    226.22 ns |    113.286 ns |   6.210 ns |  1.02 |    0.04 |         - |          NA |
+| Kernel_Cjk | 12   |    112.14 ns |      2.168 ns |   0.119 ns |  0.50 |    0.02 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **14**   |    **277.46 ns** |    **165.390 ns** |   **9.066 ns** |  **1.00** |    **0.04** |         **-** |          **NA** |
+| Kernel     | 14   |     66.26 ns |      0.431 ns |   0.024 ns |  0.24 |    0.01 |         - |          NA |
+| Dp_Cjk     | 14   |    278.29 ns |    244.303 ns |  13.391 ns |  1.00 |    0.05 |         - |          NA |
+| Kernel_Cjk | 14   |    114.01 ns |     28.404 ns |   1.557 ns |  0.41 |    0.01 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **16**   |    **363.12 ns** |    **145.816 ns** |   **7.993 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
+| Kernel     | 16   |     71.26 ns |      5.441 ns |   0.298 ns |  0.20 |    0.00 |         - |          NA |
+| Dp_Cjk     | 16   |    361.65 ns |    215.354 ns |  11.804 ns |  1.00 |    0.03 |         - |          NA |
+| Kernel_Cjk | 16   |    123.35 ns |     76.148 ns |   4.174 ns |  0.34 |    0.01 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **18**   |    **436.86 ns** |     **40.728 ns** |   **2.232 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Kernel     | 18   |     73.72 ns |      0.471 ns |   0.026 ns |  0.17 |    0.00 |         - |          NA |
+| Dp_Cjk     | 18   |    435.36 ns |     21.043 ns |   1.153 ns |  1.00 |    0.00 |         - |          NA |
+| Kernel_Cjk | 18   |    128.89 ns |     63.482 ns |   3.480 ns |  0.30 |    0.01 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **20**   |    **773.83 ns** |     **14.005 ns** |   **0.768 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 20   |     78.10 ns |      0.946 ns |   0.052 ns |  0.10 |    0.00 |         - |          NA |
+| Dp_Cjk     | 20   |    774.92 ns |     22.759 ns |   1.247 ns |  1.00 |    0.00 |         - |          NA |
+| Kernel_Cjk | 20   |    127.76 ns |      0.761 ns |   0.042 ns |  0.17 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **24**   |  **1,002.38 ns** |     **21.361 ns** |   **1.171 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 24   |     86.46 ns |      4.232 ns |   0.232 ns |  0.09 |    0.00 |         - |          NA |
+| Dp_Cjk     | 24   |    997.38 ns |     68.851 ns |   3.774 ns |  1.00 |    0.00 |         - |          NA |
+| Kernel_Cjk | 24   |    141.34 ns |      6.206 ns |   0.340 ns |  0.14 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **32**   |  **1,545.86 ns** |    **510.540 ns** |  **27.984 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
+| Kernel     | 32   |    105.97 ns |      5.710 ns |   0.313 ns |  0.07 |    0.00 |         - |          NA |
+| Dp_Cjk     | 32   |  1,522.33 ns |     85.284 ns |   4.675 ns |  0.98 |    0.02 |         - |          NA |
+| Kernel_Cjk | 32   |    169.49 ns |     46.152 ns |   2.530 ns |  0.11 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **48**   |  **3,286.68 ns** |  **4,476.907 ns** | **245.394 ns** |  **1.00** |    **0.09** |         **-** |          **NA** |
+| Kernel     | 48   |    132.86 ns |      0.752 ns |   0.041 ns |  0.04 |    0.00 |         - |          NA |
+| Dp_Cjk     | 48   |  3,626.32 ns |    906.060 ns |  49.664 ns |  1.11 |    0.07 |         - |          NA |
+| Kernel_Cjk | 48   |    241.69 ns |      1.718 ns |   0.094 ns |  0.07 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **64**   |  **5,910.43 ns** |    **364.086 ns** |  **19.957 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 64   |    165.32 ns |      0.704 ns |   0.039 ns |  0.03 |    0.00 |         - |          NA |
+| Dp_Cjk     | 64   |  5,497.01 ns |     60.403 ns |   3.311 ns |  0.93 |    0.00 |         - |          NA |
+| Kernel_Cjk | 64   |    291.30 ns |      2.120 ns |   0.116 ns |  0.05 |    0.00 |         - |          NA |
+|            |      |              |               |            |       |         |           |             |
+| **Dp**         | **96**   | **11,979.62 ns** |    **657.405 ns** |  **36.035 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 96   |    351.80 ns |      8.316 ns |   0.456 ns |  0.03 |    0.00 |         - |          NA |
+| Dp_Cjk     | 96   | 12,039.09 ns | 14,054.602 ns | 770.380 ns |  1.00 |    0.06 |         - |          NA |
+| Kernel_Cjk | 96   |    954.28 ns |     18.653 ns |   1.022 ns |  0.08 |    0.00 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.LevenshteinBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2506,40 +2506,40 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                     | Length | Mean         | Error        | StdDev     | Ratio | RatioSD | Allocated | Alloc Ratio |
-|--------------------------- |------- |-------------:|-------------:|-----------:|------:|--------:|----------:|------------:|
-| **Distance_Utf16**             | **8**      |     **14.36 ns** |     **1.877 ns** |   **0.103 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16_Cjk         | 8      |     14.18 ns |     2.903 ns |   0.159 ns |  0.99 |    0.01 |         - |          NA |
-| Distance_CodePoint         | 8      |     93.80 ns |    25.790 ns |   1.414 ns |  6.53 |    0.09 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 8      |     14.58 ns |     1.297 ns |   0.071 ns |  1.02 |    0.01 |         - |          NA |
-|                            |        |              |              |            |       |         |           |             |
-| **Distance_Utf16**             | **64**     |    **208.75 ns** |     **8.259 ns** |   **0.453 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
-| Distance_Utf16_Cjk         | 64     |    236.55 ns |    28.325 ns |   1.553 ns |  1.13 |    0.01 |         - |          NA |
-| Distance_CodePoint         | 64     |    440.46 ns |    45.919 ns |   2.517 ns |  2.11 |    0.01 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 64     |    206.67 ns |    28.446 ns |   1.559 ns |  0.99 |    0.01 |         - |          NA |
-|                            |        |              |              |            |       |         |           |             |
-| **Distance_Utf16**             | **128**    |    **587.75 ns** |   **277.943 ns** |  **15.235 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Distance_Utf16_Cjk         | 128    |  1,194.15 ns |   819.356 ns |  44.912 ns |  2.03 |    0.08 |         - |          NA |
-| Distance_CodePoint         | 128    |    993.26 ns |    53.617 ns |   2.939 ns |  1.69 |    0.04 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 128    |    578.38 ns |    23.183 ns |   1.271 ns |  0.98 |    0.02 |         - |          NA |
-|                            |        |              |              |            |       |         |           |             |
-| **Distance_Utf16**             | **512**    |  **7,534.69 ns** | **3,463.635 ns** | **189.854 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Distance_Utf16_Cjk         | 512    | 10,635.53 ns |   770.871 ns |  42.254 ns |  1.41 |    0.03 |         - |          NA |
-| Distance_CodePoint         | 512    |  8,834.24 ns | 1,960.874 ns | 107.482 ns |  1.17 |    0.03 |         - |          NA |
-| NormalizedSimilarity_Utf16 | 512    |  7,414.32 ns | 4,968.016 ns | 272.314 ns |  0.98 |    0.04 |         - |          NA |
+| Method                     | Length | Mean         | Error      | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|--------------------------- |------- |-------------:|-----------:|----------:|------:|--------:|----------:|------------:|
+| **Distance_Utf16**             | **8**      |     **24.85 ns** |   **6.029 ns** |  **0.330 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
+| Distance_Utf16_Cjk         | 8      |     24.64 ns |   0.652 ns |  0.036 ns |  0.99 |    0.01 |         - |          NA |
+| Distance_CodePoint         | 8      |    119.65 ns |   2.718 ns |  0.149 ns |  4.82 |    0.06 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 8      |     25.25 ns |   1.746 ns |  0.096 ns |  1.02 |    0.01 |         - |          NA |
+|                            |        |              |            |           |       |         |           |             |
+| **Distance_Utf16**             | **64**     |    **284.20 ns** |  **28.321 ns** |  **1.552 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Distance_Utf16_Cjk         | 64     |    369.73 ns | 104.799 ns |  5.744 ns |  1.30 |    0.02 |         - |          NA |
+| Distance_CodePoint         | 64     |    668.61 ns |  11.732 ns |  0.643 ns |  2.35 |    0.01 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 64     |    278.36 ns |  42.118 ns |  2.309 ns |  0.98 |    0.01 |         - |          NA |
+|                            |        |              |            |           |       |         |           |             |
+| **Distance_Utf16**             | **128**    |    **900.73 ns** |   **5.791 ns** |  **0.317 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16_Cjk         | 128    |  1,894.79 ns |  51.690 ns |  2.833 ns |  2.10 |    0.00 |         - |          NA |
+| Distance_CodePoint         | 128    |  1,664.94 ns | 488.963 ns | 26.802 ns |  1.85 |    0.03 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 128    |    920.43 ns |   7.540 ns |  0.413 ns |  1.02 |    0.00 |         - |          NA |
+|                            |        |              |            |           |       |         |           |             |
+| **Distance_Utf16**             | **512**    | **11,078.14 ns** | **681.683 ns** | **37.365 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16_Cjk         | 512    | 16,403.05 ns | 354.430 ns | 19.427 ns |  1.48 |    0.00 |         - |          NA |
+| Distance_CodePoint         | 512    | 13,529.13 ns | 866.409 ns | 47.491 ns |  1.22 |    0.01 |         - |          NA |
+| NormalizedSimilarity_Utf16 | 512    | 10,987.25 ns | 177.507 ns |  9.730 ns |  0.99 |    0.00 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.LevenshteinCodePointBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2547,56 +2547,56 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method             | Length | Distinct | Mean         | Error        | StdDev      | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------------------- |------- |--------- |-------------:|-------------:|------------:|------:|--------:|----------:|------------:|
-| **Distance_CodePoint** | **16**     | **32**       |     **217.6 ns** |     **46.03 ns** |     **2.52 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 16     | 32       |     146.1 ns |     19.39 ns |     1.06 ns |  0.67 |    0.01 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **16**     | **512**      |     **216.5 ns** |     **17.61 ns** |     **0.97 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 16     | 512      |     150.3 ns |     61.02 ns |     3.34 ns |  0.69 |    0.01 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **24**     | **32**       |     **267.3 ns** |     **40.18 ns** |     **2.20 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 24     | 32       |     201.4 ns |      7.88 ns |     0.43 ns |  0.75 |    0.01 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **24**     | **512**      |     **267.8 ns** |     **78.54 ns** |     **4.31 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_Utf16     | 24     | 512      |     201.5 ns |      7.74 ns |     0.42 ns |  0.75 |    0.01 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **32**     | **32**       |     **319.2 ns** |     **28.74 ns** |     **1.58 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 32     | 32       |     263.1 ns |     50.71 ns |     2.78 ns |  0.82 |    0.01 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **32**     | **512**      |     **319.5 ns** |    **176.07 ns** |     **9.65 ns** |  **1.00** |    **0.04** |         **-** |          **NA** |
-| Distance_Utf16     | 32     | 512      |     263.7 ns |    141.08 ns |     7.73 ns |  0.83 |    0.03 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **40**     | **32**       |     **372.1 ns** |     **29.40 ns** |     **1.61 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 40     | 32       |     713.5 ns |    110.40 ns |     6.05 ns |  1.92 |    0.02 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **40**     | **512**      |     **375.6 ns** |     **53.98 ns** |     **2.96 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 40     | 512      |     774.9 ns |     65.70 ns |     3.60 ns |  2.06 |    0.02 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **128**    | **32**       |   **1,256.8 ns** |    **520.50 ns** |    **28.53 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Distance_Utf16     | 128    | 32       |   3,581.4 ns |  1,020.17 ns |    55.92 ns |  2.85 |    0.07 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **128**    | **512**      |   **1,256.6 ns** |    **430.72 ns** |    **23.61 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_Utf16     | 128    | 512      |   3,638.7 ns |  1,107.50 ns |    60.71 ns |  2.90 |    0.06 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **512**    | **32**       |   **9,580.2 ns** |    **908.76 ns** |    **49.81 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Distance_Utf16     | 512    | 32       |  37,389.2 ns |  2,809.49 ns |   154.00 ns |  3.90 |    0.02 |         - |          NA |
-|                    |        |          |              |              |             |       |         |           |             |
-| **Distance_CodePoint** | **512**    | **512**      | **325,335.2 ns** | **90,220.89 ns** | **4,945.31 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Distance_Utf16     | 512    | 512      |  38,287.4 ns |  4,301.69 ns |   235.79 ns |  0.12 |    0.00 |         - |          NA |
+| Method             | Length | Distinct | Mean         | Error       | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------- |------- |--------- |-------------:|------------:|----------:|------:|--------:|----------:|------------:|
+| **Distance_CodePoint** | **16**     | **32**       |     **337.0 ns** |    **48.03 ns** |   **2.63 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Distance_Utf16     | 16     | 32       |     239.6 ns |     3.28 ns |   0.18 ns |  0.71 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **16**     | **512**      |     **352.1 ns** |    **12.27 ns** |   **0.67 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 16     | 512      |     237.9 ns |    23.13 ns |   1.27 ns |  0.68 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **24**     | **32**       |     **424.5 ns** |    **32.58 ns** |   **1.79 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Distance_Utf16     | 24     | 32       |     318.9 ns |    11.44 ns |   0.63 ns |  0.75 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **24**     | **512**      |     **422.8 ns** |     **9.48 ns** |   **0.52 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 24     | 512      |     325.4 ns |     1.01 ns |   0.06 ns |  0.77 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **32**     | **32**       |     **521.3 ns** |     **9.43 ns** |   **0.52 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 32     | 32       |     406.6 ns |    23.42 ns |   1.28 ns |  0.78 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **32**     | **512**      |     **537.7 ns** |    **16.21 ns** |   **0.89 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 32     | 512      |     416.0 ns |     9.58 ns |   0.53 ns |  0.77 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **40**     | **32**       |     **598.6 ns** |    **45.88 ns** |   **2.51 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Distance_Utf16     | 40     | 32       |   1,359.5 ns |   105.87 ns |   5.80 ns |  2.27 |    0.01 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **40**     | **512**      |     **601.7 ns** |     **8.67 ns** |   **0.48 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 40     | 512      |   1,313.2 ns |    55.18 ns |   3.02 ns |  2.18 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **128**    | **32**       |   **1,875.6 ns** |    **19.71 ns** |   **1.08 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 128    | 32       |   5,393.8 ns |   160.36 ns |   8.79 ns |  2.88 |    0.00 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **128**    | **512**      |   **1,938.9 ns** |    **28.66 ns** |   **1.57 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 128    | 512      |   5,548.6 ns | 1,939.28 ns | 106.30 ns |  2.86 |    0.05 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **512**    | **32**       |  **14,728.1 ns** |   **459.37 ns** |  **25.18 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 512    | 32       |  57,861.5 ns | 6,330.44 ns | 346.99 ns |  3.93 |    0.02 |         - |          NA |
+|                    |        |          |              |             |           |       |         |           |             |
+| **Distance_CodePoint** | **512**    | **512**      | **431,775.0 ns** | **3,082.75 ns** | **168.98 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Distance_Utf16     | 512    | 512      |  58,709.7 ns |   950.96 ns |  52.13 ns |  0.14 |    0.00 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.LevenshteinIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2604,35 +2604,35 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method               | Length | Mean          | Error          | StdDev        | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|--------------------- |------- |--------------:|---------------:|--------------:|------:|--------:|-------:|----------:|------------:|
-| **Lodestar**             | **8**      |      **14.13 ns** |       **0.581 ns** |      **0.032 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
-| Fastenshtein         | 8      |      52.23 ns |      17.285 ns |      0.947 ns |  3.70 |    0.06 | 0.0033 |      56 B |          NA |
-| Quickenshtein        | 8      |      47.98 ns |       5.650 ns |      0.310 ns |  3.40 |    0.02 |      - |         - |          NA |
-| F23_StringSimilarity | 8      |      93.92 ns |      38.006 ns |      2.083 ns |  6.65 |    0.13 | 0.0076 |     128 B |          NA |
-|                      |        |               |                |               |       |         |        |           |             |
-| **Lodestar**             | **64**     |     **204.19 ns** |      **18.666 ns** |      **1.023 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Fastenshtein         | 64     |   3,253.25 ns |   3,567.401 ns |    195.541 ns | 15.93 |    0.83 | 0.0153 |     280 B |          NA |
-| Quickenshtein        | 64     |     738.88 ns |     195.362 ns |     10.708 ns |  3.62 |    0.05 |      - |         - |          NA |
-| F23_StringSimilarity | 64     |   5,811.43 ns |   1,875.537 ns |    102.804 ns | 28.46 |    0.45 | 0.0305 |     576 B |          NA |
-|                      |        |               |                |               |       |         |        |           |             |
-| **Lodestar**             | **512**    |   **7,190.58 ns** |     **652.280 ns** |     **35.754 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| Fastenshtein         | 512    | 239,314.94 ns | 215,577.489 ns | 11,816.530 ns | 33.28 |    1.43 |      - |    2072 B |          NA |
-| Quickenshtein        | 512    |  21,080.09 ns |  24,159.398 ns |  1,324.258 ns |  2.93 |    0.16 |      - |         - |          NA |
-| F23_StringSimilarity | 512    | 394,680.33 ns |  84,123.863 ns |  4,611.113 ns | 54.89 |    0.60 |      - |    4160 B |          NA |
+| Method               | Length | Mean          | Error         | StdDev       | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|--------------------- |------- |--------------:|--------------:|-------------:|------:|--------:|-------:|----------:|------------:|
+| **Lodestar**             | **8**      |      **24.91 ns** |      **6.502 ns** |     **0.356 ns** |  **1.00** |    **0.02** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 8      |      82.81 ns |      6.583 ns |     0.361 ns |  3.32 |    0.04 | 0.0033 |      56 B |          NA |
+| Quickenshtein        | 8      |      85.85 ns |      2.136 ns |     0.117 ns |  3.45 |    0.04 |      - |         - |          NA |
+| F23_StringSimilarity | 8      |     167.95 ns |     57.963 ns |     3.177 ns |  6.74 |    0.14 | 0.0076 |     128 B |          NA |
+|                      |        |               |               |              |       |         |        |           |             |
+| **Lodestar**             | **64**     |     **276.99 ns** |     **17.442 ns** |     **0.956 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 64     |   5,943.36 ns |  3,288.274 ns |   180.241 ns | 21.46 |    0.57 | 0.0153 |     280 B |          NA |
+| Quickenshtein        | 64     |   1,438.75 ns |     33.702 ns |     1.847 ns |  5.19 |    0.02 |      - |         - |          NA |
+| F23_StringSimilarity | 64     |  10,552.27 ns |  3,359.154 ns |   184.127 ns | 38.10 |    0.59 | 0.0305 |     576 B |          NA |
+|                      |        |               |               |              |       |         |        |           |             |
+| **Lodestar**             | **512**    |  **11,053.47 ns** |     **52.682 ns** |     **2.888 ns** |  **1.00** |    **0.00** |      **-** |         **-** |          **NA** |
+| Fastenshtein         | 512    | 433,165.70 ns | 24,476.915 ns | 1,341.662 ns | 39.19 |    0.11 |      - |    2072 B |          NA |
+| Quickenshtein        | 512    |  38,389.34 ns |  1,339.992 ns |    73.449 ns |  3.47 |    0.01 |      - |         - |          NA |
+| F23_StringSimilarity | 512    | 715,146.96 ns | 56,403.084 ns | 3,091.643 ns | 64.70 |    0.24 |      - |    4161 B |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.ManyLabelsMetricsBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2640,27 +2640,27 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method            | Labels | Mean     | Error     | StdDev   | Gen0    | Gen1    | Allocated |
-|------------------ |------- |---------:|----------:|---------:|--------:|--------:|----------:|
-| **F1Macro**           | **1000**   | **269.3 μs** |  **31.44 μs** |  **1.72 μs** |  **3.9063** |       **-** |  **67.71 KB** |
-| PrecisionWeighted | 1000   | 271.2 μs |  19.68 μs |  1.08 μs |  3.9063 |       - |  67.71 KB |
-| ReportRows        | 1000   | 296.4 μs |  37.31 μs |  2.05 μs |  9.2773 |  2.9297 | 153.98 KB |
-| **F1Macro**           | **5000**   | **348.9 μs** | **216.33 μs** | **11.86 μs** | **20.5078** |  **6.3477** | **337.24 KB** |
-| PrecisionWeighted | 5000   | 361.5 μs |  29.94 μs |  1.64 μs | 20.5078 |  6.3477 | 337.24 KB |
-| ReportRows        | 5000   | 504.5 μs | 158.05 μs |  8.66 μs | 46.8750 | 18.5547 | 767.27 KB |
+| Method            | Labels | Mean     | Error    | StdDev  | Gen0    | Gen1    | Allocated |
+|------------------ |------- |---------:|---------:|--------:|--------:|--------:|----------:|
+| **F1Macro**           | **1000**   | **601.7 μs** | **39.19 μs** | **2.15 μs** |  **3.9063** |       **-** |  **67.71 KB** |
+| PrecisionWeighted | 1000   | 632.3 μs | 66.86 μs | 3.66 μs |  3.9063 |       - |  67.71 KB |
+| ReportRows        | 1000   | 600.2 μs | 27.63 μs | 1.51 μs |  8.7891 |  1.9531 | 153.99 KB |
+| **F1Macro**           | **5000**   | **780.5 μs** | **20.26 μs** | **1.11 μs** | **20.5078** |  **5.8594** | **337.24 KB** |
+| PrecisionWeighted | 5000   | 782.4 μs | 25.71 μs | 1.41 μs | 20.5078 |  5.8594 | 337.24 KB |
+| ReportRows        | 5000   | 937.1 μs | 67.60 μs | 3.71 μs | 46.8750 | 18.5547 | 767.27 KB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.MetaNumericsPcaBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2670,27 +2670,27 @@ WarmupCount=3
 
 | Method                          | Shape   | Mean          | Error         | StdDev       | Ratio  | RatioSD | Gen0     | Gen1     | Gen2     | Allocated   | Alloc Ratio |
 |-------------------------------- |-------- |--------------:|--------------:|-------------:|-------:|--------:|---------:|---------:|---------:|------------:|------------:|
-| **Lodestar_ExplainedVarianceRatio** | **2000x10** |      **81.19 μs** |     **51.349 μs** |     **2.815 μs** |   **1.00** |    **0.04** |   **0.1221** |        **-** |        **-** |     **2.45 KB** |        **1.00** |
-| MetaNumerics_VarianceFraction   | 2000x10 |  53,105.53 μs | 22,286.712 μs | 1,221.610 μs | 654.59 |   23.28 | 900.0000 | 900.0000 | 900.0000 | 31413.68 KB |   12,805.58 |
+| **Lodestar_ExplainedVarianceRatio** | **2000x10** |     **133.14 μs** |     **19.407 μs** |     **1.064 μs** |   **1.00** |    **0.01** |        **-** |        **-** |        **-** |     **2.45 KB** |        **1.00** |
+| MetaNumerics_VarianceFraction   | 2000x10 | 100,114.16 μs |  4,203.098 μs |   230.386 μs | 751.97 |    5.39 | 833.3333 | 833.3333 | 833.3333 | 31414.69 KB |   12,805.99 |
 |                                 |         |               |               |              |        |         |          |          |          |             |             |
-| **Lodestar_ExplainedVarianceRatio** | **2000x50** |   **1,723.47 μs** |    **243.002 μs** |    **13.320 μs** |   **1.00** |    **0.01** |   **1.9531** |        **-** |        **-** |    **42.14 KB** |        **1.00** |
-| MetaNumerics_VarianceFraction   | 2000x50 | 262,421.47 μs | 97,048.736 μs | 5,319.569 μs | 152.27 |    2.86 | 500.0000 | 500.0000 | 500.0000 | 32058.39 KB |      760.73 |
+| **Lodestar_ExplainedVarianceRatio** | **2000x50** |   **2,790.21 μs** |    **326.306 μs** |    **17.886 μs** |   **1.00** |    **0.01** |        **-** |        **-** |        **-** |    **42.14 KB** |        **1.00** |
+| MetaNumerics_VarianceFraction   | 2000x50 | 477,911.70 μs | 50,469.690 μs | 2,766.414 μs | 171.29 |    1.28 |        - |        - |        - | 32054.48 KB |      760.60 |
 |                                 |         |               |               |              |        |         |          |          |          |             |             |
-| **Lodestar_ExplainedVarianceRatio** | **200x10**  |      **13.55 μs** |      **1.381 μs** |     **0.076 μs** |   **1.00** |    **0.01** |   **0.1373** |        **-** |        **-** |     **2.45 KB** |        **1.00** |
-| MetaNumerics_VarianceFraction   | 200x10  |     484.78 μs |    105.941 μs |     5.807 μs |  35.77 |    0.41 |  99.6094 |  99.6094 |  99.6094 |   329.71 KB |      134.40 |
+| **Lodestar_ExplainedVarianceRatio** | **200x10**  |      **22.74 μs** |      **6.435 μs** |     **0.353 μs** |   **1.00** |    **0.02** |   **0.1221** |        **-** |        **-** |     **2.45 KB** |        **1.00** |
+| MetaNumerics_VarianceFraction   | 200x10  |     891.97 μs |     71.786 μs |     3.935 μs |  39.24 |    0.54 |  99.6094 |  99.6094 |  99.6094 |   329.71 KB |      134.40 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.MetricsBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2698,51 +2698,51 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method         | Samples | Classes | Mean           | Error           | StdDev        | Gen0   | Gen1   | Allocated |
-|--------------- |-------- |-------- |---------------:|----------------:|--------------:|-------:|-------:|----------:|
-| **Matrix**         | **1000**    | **2**       |     **2,435.4 ns** |       **192.27 ns** |      **10.54 ns** | **0.0229** |      **-** |     **400 B** |
-| MatrixWeighted | 1000    | 2       |     4,098.5 ns |       191.40 ns |      10.49 ns | 0.0229 |      - |     400 B |
-| AccuracyScore  | 1000    | 2       |       119.4 ns |        10.95 ns |       0.60 ns |      - |      - |         - |
-| F1Macro        | 1000    | 2       |     2,577.0 ns |     1,471.00 ns |      80.63 ns | 0.0381 |      - |     656 B |
-| Report         | 1000    | 2       |     3,817.8 ns |       867.52 ns |      47.55 ns | 0.3204 |      - |    5464 B |
-| **Matrix**         | **1000**    | **10**      |     **2,221.2 ns** |       **423.52 ns** |      **23.21 ns** | **0.0763** |      **-** |    **1336 B** |
-| MatrixWeighted | 1000    | 10      |     4,392.8 ns |     1,066.44 ns |      58.46 ns | 0.0763 |      - |    1336 B |
-| AccuracyScore  | 1000    | 10      |       121.9 ns |        11.87 ns |       0.65 ns |      - |      - |         - |
-| F1Macro        | 1000    | 10      |     2,465.7 ns |     1,856.30 ns |     101.75 ns | 0.1106 |      - |    1880 B |
-| Report         | 1000    | 10      |     5,908.2 ns |       360.69 ns |      19.77 ns | 0.7401 | 0.0076 |   12488 B |
-| **Matrix**         | **100000**  | **2**       |   **233,750.3 ns** |   **128,668.12 ns** |   **7,052.73 ns** |      **-** |      **-** |     **400 B** |
-| MatrixWeighted | 100000  | 2       |   412,239.4 ns |   172,590.70 ns |   9,460.28 ns |      - |      - |     400 B |
-| AccuracyScore  | 100000  | 2       |    11,902.0 ns |       991.59 ns |      54.35 ns |      - |      - |         - |
-| F1Macro        | 100000  | 2       |   231,372.7 ns |    17,549.69 ns |     961.96 ns |      - |      - |     656 B |
-| Report         | 100000  | 2       |   238,731.4 ns |   121,332.92 ns |   6,650.67 ns | 0.2441 |      - |    5488 B |
-| **Matrix**         | **100000**  | **10**      |   **200,914.4 ns** |   **152,067.15 ns** |   **8,335.31 ns** |      **-** |      **-** |    **1336 B** |
-| MatrixWeighted | 100000  | 10      |   542,695.8 ns |   100,257.63 ns |   5,495.46 ns |      - |      - |    1337 B |
-| AccuracyScore  | 100000  | 10      |     6,218.8 ns |       829.61 ns |      45.47 ns |      - |      - |         - |
-| F1Macro        | 100000  | 10      |   200,269.7 ns |    93,198.96 ns |   5,108.55 ns |      - |      - |    1880 B |
-| Report         | 100000  | 10      |   198,795.8 ns |    29,503.24 ns |   1,617.17 ns | 0.7324 |      - |   12832 B |
-| **Matrix**         | **1000000** | **2**       | **2,344,515.9 ns** |   **209,534.89 ns** |  **11,485.31 ns** |      **-** |      **-** |     **403 B** |
-| MatrixWeighted | 1000000 | 2       | 4,772,989.2 ns |   588,064.10 ns |  32,233.78 ns |      - |      - |     406 B |
-| AccuracyScore  | 1000000 | 2       |    83,466.0 ns |    65,498.65 ns |   3,590.20 ns |      - |      - |         - |
-| F1Macro        | 1000000 | 2       | 2,366,036.3 ns |   627,751.71 ns |  34,409.19 ns |      - |      - |     659 B |
-| Report         | 1000000 | 2       | 2,372,954.9 ns |   348,671.47 ns |  19,111.86 ns |      - |      - |    5507 B |
-| **Matrix**         | **1000000** | **10**      | **1,886,587.6 ns** |   **426,980.28 ns** |  **23,404.23 ns** |      **-** |      **-** |    **1339 B** |
-| MatrixWeighted | 1000000 | 10      | 5,758,749.4 ns | 1,722,002.39 ns |  94,388.76 ns |      - |      - |    1342 B |
-| AccuracyScore  | 1000000 | 10      |    68,462.0 ns |     4,803.19 ns |     263.28 ns |      - |      - |         - |
-| F1Macro        | 1000000 | 10      | 2,072,345.9 ns | 2,000,118.30 ns | 109,633.23 ns |      - |      - |    1883 B |
-| Report         | 1000000 | 10      | 2,189,416.1 ns | 1,554,754.38 ns |  85,221.33 ns |      - |      - |   12875 B |
+| Method         | Samples | Classes | Mean           | Error           | StdDev       | Gen0   | Allocated |
+|--------------- |-------- |-------- |---------------:|----------------:|-------------:|-------:|----------:|
+| **Matrix**         | **1000**    | **2**       |     **4,280.5 ns** |       **242.17 ns** |     **13.27 ns** | **0.0229** |     **400 B** |
+| MatrixWeighted | 1000    | 2       |     7,121.7 ns |       370.73 ns |     20.32 ns | 0.0229 |     400 B |
+| AccuracyScore  | 1000    | 2       |       110.2 ns |         7.80 ns |      0.43 ns |      - |         - |
+| F1Macro        | 1000    | 2       |     4,465.9 ns |       442.21 ns |     24.24 ns | 0.0381 |     656 B |
+| Report         | 1000    | 2       |     7,401.2 ns |       443.00 ns |     24.28 ns | 0.3204 |    5464 B |
+| **Matrix**         | **1000**    | **10**      |     **4,850.6 ns** |     **1,649.49 ns** |     **90.41 ns** | **0.0763** |    **1336 B** |
+| MatrixWeighted | 1000    | 10      |     7,615.2 ns |       301.03 ns |     16.50 ns | 0.0763 |    1336 B |
+| AccuracyScore  | 1000    | 10      |       110.0 ns |        29.17 ns |      1.60 ns |      - |         - |
+| F1Macro        | 1000    | 10      |     5,524.6 ns |     1,633.34 ns |     89.53 ns | 0.1068 |    1880 B |
+| Report         | 1000    | 10      |    11,899.9 ns |       472.49 ns |     25.90 ns | 0.7324 |   12488 B |
+| **Matrix**         | **100000**  | **2**       |   **449,376.9 ns** |    **96,380.64 ns** |  **5,282.95 ns** |      **-** |     **400 B** |
+| MatrixWeighted | 100000  | 2       |   835,049.8 ns |    24,700.43 ns |  1,353.91 ns |      - |     401 B |
+| AccuracyScore  | 100000  | 2       |    12,251.0 ns |     1,069.77 ns |     58.64 ns |      - |         - |
+| F1Macro        | 100000  | 2       |   477,153.1 ns |     7,737.84 ns |    424.14 ns |      - |     656 B |
+| Report         | 100000  | 2       |   465,023.2 ns |    23,898.63 ns |  1,309.96 ns |      - |    5488 B |
+| **Matrix**         | **100000**  | **10**      |   **509,081.7 ns** |    **30,207.88 ns** |  **1,655.80 ns** |      **-** |    **1337 B** |
+| MatrixWeighted | 100000  | 10      |   929,816.1 ns |    10,342.17 ns |    566.89 ns |      - |    1337 B |
+| AccuracyScore  | 100000  | 10      |    12,692.6 ns |     1,079.86 ns |     59.19 ns |      - |         - |
+| F1Macro        | 100000  | 10      |   493,910.3 ns |    27,930.42 ns |  1,530.96 ns |      - |    1881 B |
+| Report         | 100000  | 10      |   502,877.2 ns |    22,139.99 ns |  1,213.57 ns |      - |   12833 B |
+| **Matrix**         | **1000000** | **2**       | **4,754,136.8 ns** |    **55,344.68 ns** |  **3,033.63 ns** |      **-** |     **406 B** |
+| MatrixWeighted | 1000000 | 2       | 8,703,428.4 ns |   927,513.52 ns | 50,840.15 ns |      - |     412 B |
+| AccuracyScore  | 1000000 | 2       |   120,831.8 ns |     3,923.41 ns |    215.06 ns |      - |         - |
+| F1Macro        | 1000000 | 2       | 4,764,158.7 ns |    46,303.21 ns |  2,538.04 ns |      - |     662 B |
+| Report         | 1000000 | 2       | 4,762,768.8 ns |   173,814.77 ns |  9,527.37 ns |      - |    5510 B |
+| **Matrix**         | **1000000** | **10**      | **4,863,213.5 ns** |   **260,599.36 ns** | **14,284.33 ns** |      **-** |    **1342 B** |
+| MatrixWeighted | 1000000 | 10      | 9,488,478.1 ns |   506,055.75 ns | 27,738.62 ns |      - |    1348 B |
+| AccuracyScore  | 1000000 | 10      |   120,385.4 ns |     3,309.82 ns |    181.42 ns |      - |         - |
+| F1Macro        | 1000000 | 10      | 5,065,115.6 ns |   116,027.65 ns |  6,359.87 ns |      - |    1886 B |
+| Report         | 1000000 | 10      | 5,063,904.7 ns | 1,627,746.89 ns | 89,222.30 ns |      - |   12878 B |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.MetricsIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2750,19 +2750,19 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method   | Samples | Request       | Mean           | Error          | StdDev        | Ratio    | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
-|--------- |-------- |-------------- |---------------:|---------------:|--------------:|---------:|--------:|---------:|---------:|---------:|-----------:|------------:|
-| **Lodestar** | **100000**  | **Bundle**        |   **5,214.103 μs** |  **1,018.1966 μs** |    **55.8108 μs** |     **1.00** |    **0.01** |        **-** |        **-** |        **-** |     **1280 B** |        **1.00** |
-| MlNet    | 100000  | Bundle        |  25,041.613 μs |  4,844.7353 μs |   265.5563 μs |     4.80 |    0.06 | 593.7500 | 593.7500 | 593.7500 |  5090172 B |    3,976.70 |
-|          |         |               |                |                |               |          |         |          |          |          |            |             |
-| **Lodestar** | **100000**  | **AccuracyAlone** |       **6.253 μs** |      **0.5507 μs** |     **0.0302 μs** |     **1.00** |    **0.01** |        **-** |        **-** |        **-** |          **-** |          **NA** |
-| MlNet    | 100000  | AccuracyAlone |  25,036.423 μs |  8,677.2769 μs |   475.6308 μs | 4,003.72 |   67.95 | 593.7500 | 593.7500 | 593.7500 |  5089534 B |          NA |
-|          |         |               |                |                |               |          |         |          |          |          |            |             |
-| **Lodestar** | **1000000** | **Bundle**        | **105,987.700 μs** | **30,739.2969 μs** | **1,684.9246 μs** |     **1.00** |    **0.02** |        **-** |        **-** |        **-** |          **-** |          **NA** |
-| MlNet    | 1000000 | Bundle        | 151,242.237 μs | 18,771.8945 μs | 1,028.9509 μs |     1.43 |    0.02 | 250.0000 | 250.0000 | 250.0000 | 23229826 B |          NA |
-|          |         |               |                |                |               |          |         |          |          |          |            |             |
-| **Lodestar** | **1000000** | **AccuracyAlone** |      **69.147 μs** |     **25.5638 μs** |     **1.4012 μs** |     **1.00** |    **0.02** |        **-** |        **-** |        **-** |          **-** |          **NA** |
-| MlNet    | 1000000 | AccuracyAlone | 149,934.051 μs | 47,036.3950 μs | 2,578.2235 μs | 2,168.92 |   50.01 | 250.0000 | 250.0000 | 250.0000 | 23229826 B |          NA |
+| Method   | Samples | Request       | Mean          | Error         | StdDev       | Ratio    | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
+|--------- |-------- |-------------- |--------------:|--------------:|-------------:|---------:|--------:|---------:|---------:|---------:|-----------:|------------:|
+| **Lodestar** | **100000**  | **Bundle**        |  **10,460.64 μs** |  **2,211.157 μs** |   **121.201 μs** |     **1.00** |    **0.01** |        **-** |        **-** |        **-** |     **1296 B** |        **1.00** |
+| MlNet    | 100000  | Bundle        |  35,275.88 μs |  2,721.521 μs |   149.176 μs |     3.37 |    0.04 | 600.0000 | 600.0000 | 600.0000 |  5089622 B |    3,927.18 |
+|          |         |               |               |               |              |          |         |          |          |          |            |             |
+| **Lodestar** | **100000**  | **AccuracyAlone** |      **11.20 μs** |      **3.062 μs** |     **0.168 μs** |     **1.00** |    **0.02** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 100000  | AccuracyAlone |  34,732.86 μs |  3,223.773 μs |   176.706 μs | 3,101.35 |   42.64 | 600.0000 | 600.0000 | 600.0000 |  5090157 B |          NA |
+|          |         |               |               |               |              |          |         |          |          |          |            |             |
+| **Lodestar** | **1000000** | **Bundle**        | **140,970.95 μs** | **65,200.731 μs** | **3,573.872 μs** |     **1.00** |    **0.03** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 1000000 | Bundle        | 251,702.72 μs | 29,010.955 μs | 1,590.188 μs |     1.79 |    0.04 |        - |        - |        - | 23228948 B |          NA |
+|          |         |               |               |               |              |          |         |          |          |          |            |             |
+| **Lodestar** | **1000000** | **AccuracyAlone** |     **108.19 μs** |     **16.368 μs** |     **0.897 μs** |     **1.00** |    **0.01** |        **-** |        **-** |        **-** |          **-** |          **NA** |
+| MlNet    | 1000000 | AccuracyAlone | 229,029.64 μs | 10,616.000 μs |   581.899 μs | 2,116.97 |   15.86 |        - |        - |        - | 23228008 B |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -2820,14 +2820,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.MyersGateBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2835,62 +2835,62 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method     | Band | Mean        | Error        | StdDev     | Ratio | RatioSD | Allocated | Alloc Ratio |
-|----------- |----- |------------:|-------------:|-----------:|------:|--------:|----------:|------------:|
-| **Dp**         | **4**    |    **41.14 ns** |     **9.278 ns** |   **0.509 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Kernel     | 4    |    43.69 ns |    15.061 ns |   0.826 ns |  1.06 |    0.02 |         - |          NA |
-| Dp_Cjk     | 4    |    42.73 ns |    15.999 ns |   0.877 ns |  1.04 |    0.02 |         - |          NA |
-| Kernel_Cjk | 4    |    41.16 ns |     4.940 ns |   0.271 ns |  1.00 |    0.01 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **6**    |    **60.00 ns** |    **23.186 ns** |   **1.271 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| Kernel     | 6    |    41.40 ns |     2.478 ns |   0.136 ns |  0.69 |    0.01 |         - |          NA |
-| Dp_Cjk     | 6    |    58.32 ns |    10.785 ns |   0.591 ns |  0.97 |    0.02 |         - |          NA |
-| Kernel_Cjk | 6    |    71.15 ns |     8.193 ns |   0.449 ns |  1.19 |    0.02 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **8**    |    **77.42 ns** |     **7.232 ns** |   **0.396 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 8    |    50.69 ns |     7.167 ns |   0.393 ns |  0.65 |    0.01 |         - |          NA |
-| Dp_Cjk     | 8    |    80.71 ns |     6.291 ns |   0.345 ns |  1.04 |    0.01 |         - |          NA |
-| Kernel_Cjk | 8    |    90.58 ns |     7.495 ns |   0.411 ns |  1.17 |    0.01 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **10**   |   **105.12 ns** |    **20.601 ns** |   **1.129 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 10   |    54.07 ns |     1.320 ns |   0.072 ns |  0.51 |    0.00 |         - |          NA |
-| Dp_Cjk     | 10   |   118.39 ns |    84.668 ns |   4.641 ns |  1.13 |    0.04 |         - |          NA |
-| Kernel_Cjk | 10   |    78.02 ns |     6.369 ns |   0.349 ns |  0.74 |    0.01 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **12**   |   **167.76 ns** |    **13.517 ns** |   **0.741 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 12   |    63.21 ns |     9.693 ns |   0.531 ns |  0.38 |    0.00 |         - |          NA |
-| Dp_Cjk     | 12   |   168.12 ns |     5.833 ns |   0.320 ns |  1.00 |    0.00 |         - |          NA |
-| Kernel_Cjk | 12   |    85.67 ns |    11.170 ns |   0.612 ns |  0.51 |    0.00 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **16**   |   **237.53 ns** |    **31.112 ns** |   **1.705 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 16   |    75.82 ns |     5.722 ns |   0.314 ns |  0.32 |    0.00 |         - |          NA |
-| Dp_Cjk     | 16   |   232.12 ns |    19.976 ns |   1.095 ns |  0.98 |    0.01 |         - |          NA |
-| Kernel_Cjk | 16   |    99.11 ns |     8.397 ns |   0.460 ns |  0.42 |    0.00 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **24**   |   **474.62 ns** |   **120.058 ns** |   **6.581 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| Kernel     | 24   |    99.47 ns |     8.557 ns |   0.469 ns |  0.21 |    0.00 |         - |          NA |
-| Dp_Cjk     | 24   |   479.18 ns |    14.398 ns |   0.789 ns |  1.01 |    0.01 |         - |          NA |
-| Kernel_Cjk | 24   |   131.74 ns |    73.128 ns |   4.008 ns |  0.28 |    0.01 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **32**   | **1,140.45 ns** | **1,774.045 ns** |  **97.241 ns** |  **1.01** |    **0.11** |         **-** |          **NA** |
-| Kernel     | 32   |   128.11 ns |     7.372 ns |   0.404 ns |  0.11 |    0.01 |         - |          NA |
-| Dp_Cjk     | 32   | 1,084.79 ns |   608.780 ns |  33.369 ns |  0.96 |    0.08 |         - |          NA |
-| Kernel_Cjk | 32   |   164.56 ns |    17.321 ns |   0.949 ns |  0.15 |    0.01 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **48**   | **1,927.35 ns** |   **405.738 ns** |  **22.240 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 48   |   178.41 ns |    30.082 ns |   1.649 ns |  0.09 |    0.00 |         - |          NA |
-| Dp_Cjk     | 48   | 1,994.19 ns | 2,862.678 ns | 156.913 ns |  1.03 |    0.07 |         - |          NA |
-| Kernel_Cjk | 48   |   218.47 ns |    60.396 ns |   3.310 ns |  0.11 |    0.00 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **64**   | **3,254.51 ns** |   **247.015 ns** |  **13.540 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 64   |   233.29 ns |    63.943 ns |   3.505 ns |  0.07 |    0.00 |         - |          NA |
-| Dp_Cjk     | 64   | 3,291.01 ns |   229.521 ns |  12.581 ns |  1.01 |    0.00 |         - |          NA |
-| Kernel_Cjk | 64   |   272.17 ns |    35.158 ns |   1.927 ns |  0.08 |    0.00 |         - |          NA |
-|            |      |             |              |            |       |         |           |             |
-| **Dp**         | **96**   | **7,550.84 ns** | **1,302.789 ns** |  **71.410 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| Kernel     | 96   |   455.12 ns |    79.185 ns |   4.340 ns |  0.06 |    0.00 |         - |          NA |
-| Dp_Cjk     | 96   | 7,638.21 ns | 2,796.261 ns | 153.273 ns |  1.01 |    0.02 |         - |          NA |
-| Kernel_Cjk | 96   |   893.64 ns |   163.543 ns |   8.964 ns |  0.12 |    0.00 |         - |          NA |
+| Method     | Band | Mean         | Error        | StdDev     | Ratio | RatioSD | Allocated | Alloc Ratio |
+|----------- |----- |-------------:|-------------:|-----------:|------:|--------:|----------:|------------:|
+| **Dp**         | **4**    |     **73.44 ns** |     **1.266 ns** |   **0.069 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 4    |     73.43 ns |     1.473 ns |   0.081 ns |  1.00 |    0.00 |         - |          NA |
+| Dp_Cjk     | 4    |     74.83 ns |    25.876 ns |   1.418 ns |  1.02 |    0.02 |         - |          NA |
+| Kernel_Cjk | 4    |     73.39 ns |     0.476 ns |   0.026 ns |  1.00 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **6**    |    **106.23 ns** |    **53.077 ns** |   **2.909 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
+| Kernel     | 6    |     90.20 ns |    23.785 ns |   1.304 ns |  0.85 |    0.02 |         - |          NA |
+| Dp_Cjk     | 6    |    105.70 ns |     2.239 ns |   0.123 ns |  1.00 |    0.02 |         - |          NA |
+| Kernel_Cjk | 6    |    130.17 ns |     0.822 ns |   0.045 ns |  1.23 |    0.03 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **8**    |    **156.74 ns** |     **1.916 ns** |   **0.105 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 8    |    102.82 ns |     2.205 ns |   0.121 ns |  0.66 |    0.00 |         - |          NA |
+| Dp_Cjk     | 8    |    157.08 ns |     7.267 ns |   0.398 ns |  1.00 |    0.00 |         - |          NA |
+| Kernel_Cjk | 8    |    181.26 ns |    17.036 ns |   0.934 ns |  1.16 |    0.01 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **10**   |    **202.42 ns** |    **28.722 ns** |   **1.574 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Kernel     | 10   |    109.53 ns |     8.421 ns |   0.462 ns |  0.54 |    0.00 |         - |          NA |
+| Dp_Cjk     | 10   |    198.44 ns |    43.335 ns |   2.375 ns |  0.98 |    0.01 |         - |          NA |
+| Kernel_Cjk | 10   |    149.96 ns |     1.511 ns |   0.083 ns |  0.74 |    0.01 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **12**   |    **244.85 ns** |     **5.111 ns** |   **0.280 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 12   |    121.20 ns |     0.511 ns |   0.028 ns |  0.49 |    0.00 |         - |          NA |
+| Dp_Cjk     | 12   |    245.67 ns |    30.207 ns |   1.656 ns |  1.00 |    0.01 |         - |          NA |
+| Kernel_Cjk | 12   |    162.56 ns |     4.488 ns |   0.246 ns |  0.66 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **16**   |    **409.78 ns** |    **10.037 ns** |   **0.550 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 16   |    132.80 ns |     3.562 ns |   0.195 ns |  0.32 |    0.00 |         - |          NA |
+| Dp_Cjk     | 16   |    411.69 ns |    13.265 ns |   0.727 ns |  1.00 |    0.00 |         - |          NA |
+| Kernel_Cjk | 16   |    179.37 ns |     3.997 ns |   0.219 ns |  0.44 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **24**   |    **847.19 ns** |   **156.392 ns** |   **8.572 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
+| Kernel     | 24   |    169.26 ns |    10.756 ns |   0.590 ns |  0.20 |    0.00 |         - |          NA |
+| Dp_Cjk     | 24   |    842.04 ns |    10.644 ns |   0.583 ns |  0.99 |    0.01 |         - |          NA |
+| Kernel_Cjk | 24   |    223.87 ns |     6.092 ns |   0.334 ns |  0.26 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **32**   |  **1,451.33 ns** |    **56.414 ns** |   **3.092 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 32   |    205.53 ns |     5.970 ns |   0.327 ns |  0.14 |    0.00 |         - |          NA |
+| Dp_Cjk     | 32   |  1,427.36 ns |   178.792 ns |   9.800 ns |  0.98 |    0.01 |         - |          NA |
+| Kernel_Cjk | 32   |    273.65 ns |     6.646 ns |   0.364 ns |  0.19 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **48**   |  **3,352.38 ns** |   **175.475 ns** |   **9.618 ns** |  **1.00** |    **0.00** |         **-** |          **NA** |
+| Kernel     | 48   |    278.81 ns |    24.064 ns |   1.319 ns |  0.08 |    0.00 |         - |          NA |
+| Dp_Cjk     | 48   |  3,406.53 ns |   196.684 ns |  10.781 ns |  1.02 |    0.00 |         - |          NA |
+| Kernel_Cjk | 48   |    355.66 ns |     7.115 ns |   0.390 ns |  0.11 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **64**   |  **6,349.97 ns** | **4,984.504 ns** | **273.217 ns** |  **1.00** |    **0.05** |         **-** |          **NA** |
+| Kernel     | 64   |    345.61 ns |     2.667 ns |   0.146 ns |  0.05 |    0.00 |         - |          NA |
+| Dp_Cjk     | 64   |  7,067.59 ns |   577.383 ns |  31.648 ns |  1.11 |    0.04 |         - |          NA |
+| Kernel_Cjk | 64   |    449.02 ns |     9.021 ns |   0.494 ns |  0.07 |    0.00 |         - |          NA |
+|            |      |              |              |            |       |         |           |             |
+| **Dp**         | **96**   | **14,227.11 ns** | **6,192.859 ns** | **339.452 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
+| Kernel     | 96   |    740.59 ns |    52.677 ns |   2.887 ns |  0.05 |    0.00 |         - |          NA |
+| Dp_Cjk     | 96   | 14,191.88 ns | 5,208.618 ns | 285.502 ns |  1.00 |    0.03 |         - |          NA |
+| Kernel_Cjk | 96   |  1,558.13 ns |   173.044 ns |   9.485 ns |  0.11 |    0.00 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -2929,14 +2929,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.PartialFitBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2946,38 +2946,38 @@ WarmupCount=3
 
 | Method                | RowCount | BatchCount | Mean        | Error      | StdDev    | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
 |---------------------- |--------- |----------- |------------:|-----------:|----------:|------:|--------:|-------:|----------:|------------:|
-| **WholeFit**              | **10000**    | **10**         |   **145.45 μs** |  **14.236 μs** |  **0.780 μs** |  **1.00** |    **0.01** |      **-** |     **800 B** |        **1.00** |
-| BatchedFit            | 10000    | 10         |   151.72 μs |  33.899 μs |  1.858 μs |  1.04 |    0.01 | 0.2441 |    7784 B |        9.73 |
-| SparseFit             | 10000    | 10         |    32.71 μs |   4.840 μs |  0.265 μs |  0.22 |    0.00 |      - |     800 B |        1.00 |
-| DenseFitOfTheSameData | 10000    | 10         |   162.26 μs |   7.229 μs |  0.396 μs |  1.12 |    0.01 |      - |     800 B |        1.00 |
+| **WholeFit**              | **10000**    | **10**         |   **206.34 μs** |  **43.103 μs** |  **2.363 μs** |  **1.00** |    **0.01** |      **-** |     **800 B** |        **1.00** |
+| BatchedFit            | 10000    | 10         |   229.38 μs |  20.121 μs |  1.103 μs |  1.11 |    0.01 | 0.2441 |    7784 B |        9.73 |
+| SparseFit             | 10000    | 10         |    58.81 μs |   5.703 μs |  0.313 μs |  0.29 |    0.00 |      - |     800 B |        1.00 |
+| DenseFitOfTheSameData | 10000    | 10         |   197.48 μs |  10.556 μs |  0.579 μs |  0.96 |    0.01 |      - |     800 B |        1.00 |
 |                       |          |            |             |            |           |       |         |        |           |             |
-| **WholeFit**              | **10000**    | **100**        |   **146.25 μs** |  **26.644 μs** |  **1.460 μs** |  **1.00** |    **0.01** |      **-** |     **800 B** |        **1.00** |
-| BatchedFit            | 10000    | 100        |   167.42 μs |  32.769 μs |  1.796 μs |  1.14 |    0.01 | 4.6387 |   77624 B |       97.03 |
-| SparseFit             | 10000    | 100        |    32.92 μs |   3.358 μs |  0.184 μs |  0.23 |    0.00 |      - |     800 B |        1.00 |
-| DenseFitOfTheSameData | 10000    | 100        |   153.06 μs |  20.560 μs |  1.127 μs |  1.05 |    0.01 |      - |     800 B |        1.00 |
+| **WholeFit**              | **10000**    | **100**        |   **204.99 μs** |  **20.342 μs** |  **1.115 μs** |  **1.00** |    **0.01** |      **-** |     **800 B** |        **1.00** |
+| BatchedFit            | 10000    | 100        |   232.12 μs |   7.224 μs |  0.396 μs |  1.13 |    0.01 | 4.6387 |   77624 B |       97.03 |
+| SparseFit             | 10000    | 100        |    58.81 μs |   1.944 μs |  0.107 μs |  0.29 |    0.00 |      - |     800 B |        1.00 |
+| DenseFitOfTheSameData | 10000    | 100        |   199.21 μs |  60.448 μs |  3.313 μs |  0.97 |    0.01 |      - |     800 B |        1.00 |
 |                       |          |            |             |            |           |       |         |        |           |             |
-| **WholeFit**              | **100000**   | **10**         | **1,451.99 μs** |  **22.699 μs** |  **1.244 μs** |  **1.00** |    **0.00** |      **-** |     **801 B** |        **1.00** |
-| BatchedFit            | 100000   | 10         | 1,501.07 μs | 252.545 μs | 13.843 μs |  1.03 |    0.01 |      - |    7785 B |        9.72 |
-| SparseFit             | 100000   | 10         |   830.96 μs | 109.757 μs |  6.016 μs |  0.57 |    0.00 |      - |     800 B |        1.00 |
-| DenseFitOfTheSameData | 100000   | 10         | 1,591.87 μs | 207.846 μs | 11.393 μs |  1.10 |    0.01 |      - |     801 B |        1.00 |
+| **WholeFit**              | **100000**   | **10**         | **1,979.80 μs** | **178.060 μs** |  **9.760 μs** |  **1.00** |    **0.01** |      **-** |     **803 B** |        **1.00** |
+| BatchedFit            | 100000   | 10         | 2,042.52 μs | 195.398 μs | 10.710 μs |  1.03 |    0.01 |      - |    7787 B |        9.70 |
+| SparseFit             | 100000   | 10         | 1,088.19 μs |  43.907 μs |  2.407 μs |  0.55 |    0.00 |      - |     801 B |        1.00 |
+| DenseFitOfTheSameData | 100000   | 10         | 1,969.54 μs |  17.917 μs |  0.982 μs |  0.99 |    0.00 |      - |     803 B |        1.00 |
 |                       |          |            |             |            |           |       |         |        |           |             |
-| **WholeFit**              | **100000**   | **100**        | **1,462.09 μs** | **654.152 μs** | **35.856 μs** |  **1.00** |    **0.03** |      **-** |     **801 B** |        **1.00** |
-| BatchedFit            | 100000   | 100        | 1,519.11 μs | 164.444 μs |  9.014 μs |  1.04 |    0.02 | 3.9063 |   77625 B |       96.91 |
-| SparseFit             | 100000   | 100        |   794.56 μs |  72.157 μs |  3.955 μs |  0.54 |    0.01 |      - |     801 B |        1.00 |
-| DenseFitOfTheSameData | 100000   | 100        | 1,543.76 μs |  45.893 μs |  2.516 μs |  1.06 |    0.02 |      - |     801 B |        1.00 |
+| **WholeFit**              | **100000**   | **100**        | **2,037.82 μs** |  **50.779 μs** |  **2.783 μs** |  **1.00** |    **0.00** |      **-** |     **803 B** |        **1.00** |
+| BatchedFit            | 100000   | 100        | 2,127.82 μs | 788.511 μs | 43.221 μs |  1.04 |    0.02 | 3.9063 |   77627 B |       96.67 |
+| SparseFit             | 100000   | 100        | 1,093.00 μs |  52.478 μs |  2.877 μs |  0.54 |    0.00 |      - |     801 B |        1.00 |
+| DenseFitOfTheSameData | 100000   | 100        | 1,967.80 μs |  60.215 μs |  3.301 μs |  0.97 |    0.00 |      - |     803 B |        1.00 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.PartialRatioLongNeedleBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -2985,14 +2985,14 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method      | NeedleLength | Mean       | Error       | StdDev     | Allocated |
-|------------ |------------- |-----------:|------------:|-----------:|----------:|
-| **Embedded**    | **65**           |   **6.261 μs** |   **0.6407 μs** |  **0.0351 μs** |         **-** |
-| EqualLength | 65           |   1.617 μs |   0.1954 μs |  0.0107 μs |         - |
-| **Embedded**    | **128**          |  **24.001 μs** |  **10.6158 μs** |  **0.5819 μs** |         **-** |
-| EqualLength | 128          |   3.166 μs |   0.4942 μs |  0.0271 μs |         - |
-| **Embedded**    | **512**          | **869.329 μs** | **265.1636 μs** | **14.5345 μs** |         **-** |
-| EqualLength | 512          |  26.164 μs |  14.7456 μs |  0.8083 μs |         - |
+| Method      | NeedleLength | Mean         | Error      | StdDev    | Allocated |
+|------------ |------------- |-------------:|-----------:|----------:|----------:|
+| **Embedded**    | **65**           |    **10.558 μs** |  **0.5178 μs** | **0.0284 μs** |         **-** |
+| EqualLength | 65           |     2.989 μs |  0.0072 μs | 0.0004 μs |         - |
+| **Embedded**    | **128**          |    **39.271 μs** |  **1.8581 μs** | **0.1018 μs** |         **-** |
+| EqualLength | 128          |     5.418 μs |  0.0447 μs | 0.0025 μs |         - |
+| **Embedded**    | **512**          | **1,356.692 μs** | **38.0978 μs** | **2.0883 μs** |         **-** |
+| EqualLength | 512          |    44.586 μs |  1.1312 μs | 0.0620 μs |         - |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3022,14 +3022,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.PersistenceBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3037,18 +3037,18 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                 | Mean        | Error        | StdDev      | Gen0     | Gen1     | Gen2     | Allocated  |
-|----------------------- |------------:|-------------:|------------:|---------:|---------:|---------:|-----------:|
-| VocabTxt               |  2,799.5 μs |   5,658.7 μs |   310.17 μs | 117.1875 | 113.2813 |  35.1563 | 3711.63 KB |
-| TokenizerJsonWordPiece |  7,327.8 μs |   4,951.6 μs |   271.41 μs | 187.5000 | 171.8750 |  46.8750 | 5852.31 KB |
-| TokenizerJsonUnigram   |  6,633.6 μs |   3,952.7 μs |   216.66 μs | 109.3750 | 101.5625 |  39.0625 |    4749 KB |
-| SpieceModel            |  3,661.4 μs |   4,018.7 μs |   220.28 μs | 144.5313 | 140.6250 |  46.8750 | 4807.72 KB |
-| TfidfSave              |    929.4 μs |     474.5 μs |    26.01 μs |  27.3438 |  21.4844 |  21.4844 | 2137.07 KB |
-| TfidfLoad              |  2,787.0 μs |   1,187.9 μs |    65.11 μs |  89.8438 |  85.9375 |  27.3438 | 2921.38 KB |
-| EmbeddingIndexSave     |  1,668.4 μs |     572.4 μs |    31.38 μs | 181.6406 | 175.7813 | 175.7813 | 20350.6 KB |
-| EmbeddingIndexLoad     |  3,513.7 μs |   5,855.0 μs |   320.93 μs | 175.7813 | 140.6250 | 109.3750 | 16094.6 KB |
-| EmbeddingIndexSaveFile | 74,092.7 μs |  26,280.4 μs | 1,440.52 μs |        - |        - |        - |  323.53 KB |
-| EmbeddingIndexLoadGzip | 52,339.3 μs | 138,195.4 μs | 7,574.95 μs |        - |        - |        - | 16095.2 KB |
+| Method                 | Mean      | Error      | StdDev    | Gen0     | Gen1     | Gen2     | Allocated   |
+|----------------------- |----------:|-----------:|----------:|---------:|---------:|---------:|------------:|
+| VocabTxt               |  3.902 ms |  2.3917 ms | 0.1311 ms | 109.3750 | 101.5625 |  31.2500 |  3711.58 KB |
+| TokenizerJsonWordPiece | 11.238 ms |  2.9354 ms | 0.1609 ms | 187.5000 | 171.8750 |  46.8750 |  5852.41 KB |
+| TokenizerJsonUnigram   | 12.448 ms |  1.1742 ms | 0.0644 ms |  78.1250 |  62.5000 |  15.6250 |  4748.83 KB |
+| SpieceModel            |  6.092 ms |  1.9460 ms | 0.1067 ms | 132.8125 | 125.0000 |  39.0625 |  4807.66 KB |
+| TfidfSave              |  1.541 ms |  0.1897 ms | 0.0104 ms |  23.4375 |  17.5781 |  17.5781 |  2137.06 KB |
+| TfidfLoad              |  4.214 ms |  0.3069 ms | 0.0168 ms |  85.9375 |  78.1250 |  23.4375 |  2921.38 KB |
+| EmbeddingIndexSave     |  4.143 ms |  0.3663 ms | 0.0201 ms | 187.5000 | 187.5000 | 187.5000 | 20349.83 KB |
+| EmbeddingIndexLoad     |  5.296 ms |  0.1249 ms | 0.0068 ms | 179.6875 | 148.4375 | 117.1875 | 16094.41 KB |
+| EmbeddingIndexSaveFile | 49.516 ms | 12.3163 ms | 0.6751 ms |        - |        - |        - |   323.43 KB |
+| EmbeddingIndexLoadGzip | 70.833 ms |  2.0688 ms | 0.1134 ms |        - |        - |        - | 16095.25 KB |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3078,14 +3078,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.PrincipalComponentVarianceBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3093,19 +3093,19 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                     | Shape   | Mean        | Error        | StdDev    | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated | Alloc Ratio |
-|--------------------------- |-------- |------------:|-------------:|----------:|------:|--------:|---------:|---------:|---------:|----------:|------------:|
-| **Lodestar_ExplainedVariance** | **100x200** | **5,204.46 μs** |   **361.552 μs** | **19.818 μs** |  **1.00** |    **0.00** |  **46.8750** |  **46.8750** |  **46.8750** | **318.35 KB** |        **1.00** |
-| NumFlat_Pca                | 100x200 | 9,752.82 μs |   714.976 μs | 39.190 μs |  1.87 |    0.01 | 187.5000 | 187.5000 | 187.5000 | 628.54 KB |        1.97 |
-|                            |         |             |              |           |       |         |          |          |          |           |             |
-| **Lodestar_ExplainedVariance** | **2000x10** |    **79.66 μs** |     **7.723 μs** |  **0.423 μs** |  **1.00** |    **0.01** |   **0.1221** |        **-** |        **-** |   **2.45 KB** |        **1.00** |
-| NumFlat_Pca                | 2000x10 |   109.12 μs |     8.840 μs |  0.485 μs |  1.37 |    0.01 |        - |        - |        - |   1.94 KB |        0.79 |
-|                            |         |             |              |           |       |         |          |          |          |           |             |
-| **Lodestar_ExplainedVariance** | **2000x50** | **1,718.31 μs** |    **97.031 μs** |  **5.319 μs** |  **1.00** |    **0.00** |   **1.9531** |        **-** |        **-** |  **42.14 KB** |        **1.00** |
-| NumFlat_Pca                | 2000x50 | 1,644.12 μs | 1,100.906 μs | 60.344 μs |  0.96 |    0.03 |   1.9531 |        - |        - |  40.06 KB |        0.95 |
-|                            |         |             |              |           |       |         |          |          |          |           |             |
-| **Lodestar_ExplainedVariance** | **200x10**  |    **13.92 μs** |     **1.099 μs** |  **0.060 μs** |  **1.00** |    **0.01** |   **0.1373** |        **-** |        **-** |   **2.45 KB** |        **1.00** |
-| NumFlat_Pca                | 200x10  |    15.57 μs |     1.487 μs |  0.082 μs |  1.12 |    0.01 |   0.0916 |        - |        - |   1.94 KB |        0.79 |
+| Method                     | Shape   | Mean         | Error        | StdDev     | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated | Alloc Ratio |
+|--------------------------- |-------- |-------------:|-------------:|-----------:|------:|--------:|---------:|---------:|---------:|----------:|------------:|
+| **Lodestar_ExplainedVariance** | **100x200** |  **9,518.10 μs** | **1,242.481 μs** |  **68.105 μs** |  **1.00** |    **0.01** |  **46.8750** |  **46.8750** |  **46.8750** | **318.35 KB** |        **1.00** |
+| NumFlat_Pca                | 100x200 | 15,290.66 μs | 3,044.766 μs | 166.894 μs |  1.61 |    0.02 | 187.5000 | 187.5000 | 187.5000 | 628.54 KB |        1.97 |
+|                            |         |              |              |            |       |         |          |          |          |           |             |
+| **Lodestar_ExplainedVariance** | **2000x10** |    **130.83 μs** |    **12.877 μs** |   **0.706 μs** |  **1.00** |    **0.01** |        **-** |        **-** |        **-** |   **2.45 KB** |        **1.00** |
+| NumFlat_Pca                | 2000x10 |    184.50 μs |    15.829 μs |   0.868 μs |  1.41 |    0.01 |        - |        - |        - |   1.94 KB |        0.79 |
+|                            |         |              |              |            |       |         |          |          |          |           |             |
+| **Lodestar_ExplainedVariance** | **2000x50** |  **2,917.59 μs** |   **357.864 μs** |  **19.616 μs** |  **1.00** |    **0.01** |        **-** |        **-** |        **-** |  **42.14 KB** |        **1.00** |
+| NumFlat_Pca                | 2000x50 |  2,614.34 μs |   121.279 μs |   6.648 μs |  0.90 |    0.01 |        - |        - |        - |  40.07 KB |        0.95 |
+|                            |         |              |              |            |       |         |          |          |          |           |             |
+| **Lodestar_ExplainedVariance** | **200x10**  |     **22.57 μs** |     **1.235 μs** |   **0.068 μs** |  **1.00** |    **0.00** |   **0.1221** |        **-** |        **-** |   **2.45 KB** |        **1.00** |
+| NumFlat_Pca                | 200x10  |     25.81 μs |     4.834 μs |   0.265 μs |  1.14 |    0.01 |   0.0916 |        - |        - |   1.94 KB |        0.79 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3219,14 +3219,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.RegressionMetricsBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3236,14 +3236,14 @@ WarmupCount=3
 
 | Method   | Samples | Mean        | Error      | StdDev    | Gen0     | Gen1     | Gen2     | Allocated |
 |--------- |-------- |------------:|-----------:|----------:|---------:|---------:|---------:|----------:|
-| **Mse**      | **100000**  |    **31.68 μs** |   **2.602 μs** |  **0.143 μs** |        **-** |        **-** |        **-** |         **-** |
-| Mae      | 100000  |    31.48 μs |   7.184 μs |  0.394 μs |        - |        - |        - |         - |
-| R2Score  | 100000  |    79.16 μs |   3.581 μs |  0.196 μs |        - |        - |        - |      64 B |
-| MedianAe | 100000  |   313.08 μs | 100.016 μs |  5.482 μs | 199.2188 | 199.2188 | 199.2188 |  800193 B |
-| **Mse**      | **1000000** |   **329.07 μs** | **111.896 μs** |  **6.133 μs** |        **-** |        **-** |        **-** |         **-** |
-| Mae      | 1000000 |   313.14 μs | 107.946 μs |  5.917 μs |        - |        - |        - |         - |
-| R2Score  | 1000000 |   796.69 μs |  24.928 μs |  1.366 μs |        - |        - |        - |      65 B |
-| MedianAe | 1000000 | 4,117.63 μs | 671.596 μs | 36.812 μs | 320.3125 | 320.3125 | 320.3125 | 8000269 B |
+| **Mse**      | **100000**  |    **45.40 μs** |   **4.750 μs** |  **0.260 μs** |        **-** |        **-** |        **-** |         **-** |
+| Mae      | 100000  |    44.96 μs |   3.401 μs |  0.186 μs |        - |        - |        - |         - |
+| R2Score  | 100000  |   110.01 μs |   5.719 μs |  0.313 μs |        - |        - |        - |      64 B |
+| MedianAe | 100000  |   570.16 μs |  65.596 μs |  3.596 μs | 199.2188 | 199.2188 | 199.2188 |  800186 B |
+| **Mse**      | **1000000** |   **462.41 μs** | **179.148 μs** |  **9.820 μs** |        **-** |        **-** |        **-** |         **-** |
+| Mae      | 1000000 |   466.19 μs |  10.635 μs |  0.583 μs |        - |        - |        - |         - |
+| R2Score  | 1000000 | 1,132.16 μs |  98.141 μs |  5.379 μs |        - |        - |        - |      65 B |
+| MedianAe | 1000000 | 6,226.51 μs | 314.729 μs | 17.251 μs | 320.3125 | 320.3125 | 320.3125 | 8000269 B |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3386,14 +3386,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.SimilaritySketchBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3401,44 +3401,44 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method               | Documents | Permutations | Mean       | Error       | StdDev    | Ratio | RatioSD | Gen0      | Gen1      | Gen2     | Allocated    | Alloc Ratio |
-|--------------------- |---------- |------------- |-----------:|------------:|----------:|------:|--------:|----------:|----------:|---------:|-------------:|------------:|
-| **ExactPairwise**        | **500**       | **64**           |  **36.732 ms** |   **1.8033 ms** | **0.0988 ms** |  **1.00** |    **0.00** |  **428.5714** |         **-** |        **-** |    **8152.4 KB** |        **1.00** |
-| SketchThenVerify     | 500       | 64           |   7.519 ms |   1.4707 ms | 0.0806 ms |  0.20 |    0.00 |  171.8750 |  164.0625 |  85.9375 |   2533.15 KB |        0.31 |
-| SignaturesOnly       | 500       | 64           |   5.556 ms |   3.2493 ms | 0.1781 ms |  0.15 |    0.00 |   15.6250 |         - |        - |    304.73 KB |        0.04 |
-| AffineSignaturesOnly | 500       | 64           |   3.930 ms |   0.2696 ms | 0.0148 ms |  0.11 |    0.00 |   15.6250 |         - |        - |    305.28 KB |        0.04 |
-| FingerprintsOnly     | 500       | 64           |   7.245 ms |   0.4451 ms | 0.0244 ms |  0.20 |    0.00 |   23.4375 |         - |        - |    429.69 KB |        0.05 |
-|                      |           |              |            |             |           |       |         |           |           |          |              |             |
-| **ExactPairwise**        | **500**       | **128**          |  **37.270 ms** |   **2.5960 ms** | **0.1423 ms** |  **1.00** |    **0.00** |  **428.5714** |         **-** |        **-** |    **8152.4 KB** |        **1.00** |
-| SketchThenVerify     | 500       | 128          |   9.681 ms |   8.0996 ms | 0.4440 ms |  0.26 |    0.01 |  328.1250 |  312.5000 | 218.7500 |   4578.87 KB |        0.56 |
-| SignaturesOnly       | 500       | 128          |   6.684 ms |   3.1103 ms | 0.1705 ms |  0.18 |    0.00 |   23.4375 |         - |        - |    429.73 KB |        0.05 |
-| AffineSignaturesOnly | 500       | 128          |   4.242 ms |   3.5838 ms | 0.1964 ms |  0.11 |    0.00 |   23.4375 |         - |        - |    430.78 KB |        0.05 |
-| FingerprintsOnly     | 500       | 128          |   7.121 ms |   3.1267 ms | 0.1714 ms |  0.19 |    0.00 |   23.4375 |         - |        - |    429.69 KB |        0.05 |
-|                      |           |              |            |             |           |       |         |           |           |          |              |             |
-| **ExactPairwise**        | **2000**      | **64**           | **664.606 ms** | **154.3776 ms** | **8.4620 ms** |  **1.00** |    **0.02** | **7000.0000** |         **-** |        **-** | **126359.48 KB** |       **1.000** |
-| SketchThenVerify     | 2000      | 64           |  30.490 ms |   9.8405 ms | 0.5394 ms |  0.05 |    0.00 | 1000.0000 | 1000.0000 | 500.0000 |  10335.26 KB |       0.082 |
-| SignaturesOnly       | 2000      | 64           |  21.494 ms |   2.0640 ms | 0.1131 ms |  0.03 |    0.00 |   62.5000 |         - |        - |   1218.81 KB |       0.010 |
-| AffineSignaturesOnly | 2000      | 64           |  15.664 ms |   1.0743 ms | 0.0589 ms |  0.02 |    0.00 |   62.5000 |         - |        - |   1219.36 KB |       0.010 |
-| FingerprintsOnly     | 2000      | 64           |  28.176 ms |   7.0290 ms | 0.3853 ms |  0.04 |    0.00 |   93.7500 |         - |        - |   1718.77 KB |       0.014 |
-|                      |           |              |            |             |           |       |         |           |           |          |              |             |
-| **ExactPairwise**        | **2000**      | **128**          | **661.294 ms** |  **89.3918 ms** | **4.8999 ms** |  **1.00** |    **0.01** | **7000.0000** |         **-** |        **-** | **126360.09 KB** |        **1.00** |
-| SketchThenVerify     | 2000      | 128          |  46.155 ms |  19.0266 ms | 1.0429 ms |  0.07 |    0.00 | 1636.3636 | 1636.3636 | 909.0909 |  18666.49 KB |        0.15 |
-| SignaturesOnly       | 2000      | 128          |  27.379 ms |  19.0088 ms | 1.0419 ms |  0.04 |    0.00 |   93.7500 |         - |        - |   1718.81 KB |        0.01 |
-| AffineSignaturesOnly | 2000      | 128          |  15.978 ms |   3.1165 ms | 0.1708 ms |  0.02 |    0.00 |   93.7500 |         - |        - |   1719.86 KB |        0.01 |
-| FingerprintsOnly     | 2000      | 128          |  29.936 ms |   3.0172 ms | 0.1654 ms |  0.05 |    0.00 |   93.7500 |         - |        - |   1718.77 KB |        0.01 |
+| Method               | Documents | Permutations | Mean       | Error       | StdDev     | Ratio | RatioSD | Gen0      | Gen1      | Gen2     | Allocated    | Alloc Ratio |
+|--------------------- |---------- |------------- |-----------:|------------:|-----------:|------:|--------:|----------:|----------:|---------:|-------------:|------------:|
+| **ExactPairwise**        | **500**       | **64**           |  **40.018 ms** |  **21.4617 ms** |  **1.1764 ms** |  **1.00** |    **0.04** |  **428.5714** |         **-** |        **-** |    **8152.4 KB** |        **1.00** |
+| SketchThenVerify     | 500       | 64           |   6.743 ms |   3.0061 ms |  0.1648 ms |  0.17 |    0.01 |  171.8750 |  164.0625 |  85.9375 |   2533.15 KB |        0.31 |
+| SignaturesOnly       | 500       | 64           |   5.389 ms |   2.0494 ms |  0.1123 ms |  0.13 |    0.00 |   15.6250 |         - |        - |    304.73 KB |        0.04 |
+| AffineSignaturesOnly | 500       | 64           |   4.029 ms |   0.6487 ms |  0.0356 ms |  0.10 |    0.00 |   15.6250 |         - |        - |    305.28 KB |        0.04 |
+| FingerprintsOnly     | 500       | 64           |   7.200 ms |   1.8343 ms |  0.1005 ms |  0.18 |    0.01 |   23.4375 |         - |        - |    429.69 KB |        0.05 |
+|                      |           |              |            |             |            |       |         |           |           |          |              |             |
+| **ExactPairwise**        | **500**       | **128**          |  **40.720 ms** |  **27.0491 ms** |  **1.4827 ms** |  **1.00** |    **0.04** |  **461.5385** |         **-** |        **-** |    **8152.4 KB** |        **1.00** |
+| SketchThenVerify     | 500       | 128          |   9.131 ms |   1.7796 ms |  0.0975 ms |  0.22 |    0.01 |  328.1250 |  312.5000 | 218.7500 |   4578.87 KB |        0.56 |
+| SignaturesOnly       | 500       | 128          |   6.751 ms |   3.8074 ms |  0.2087 ms |  0.17 |    0.01 |   23.4375 |         - |        - |    429.73 KB |        0.05 |
+| AffineSignaturesOnly | 500       | 128          |   3.980 ms |   0.6570 ms |  0.0360 ms |  0.10 |    0.00 |   23.4375 |         - |        - |    430.78 KB |        0.05 |
+| FingerprintsOnly     | 500       | 128          |   7.182 ms |   1.3783 ms |  0.0755 ms |  0.18 |    0.01 |   23.4375 |         - |        - |    429.69 KB |        0.05 |
+|                      |           |              |            |             |            |       |         |           |           |          |              |             |
+| **ExactPairwise**        | **2000**      | **64**           | **664.929 ms** | **324.2083 ms** | **17.7710 ms** |  **1.00** |    **0.03** | **7000.0000** |         **-** |        **-** | **126360.09 KB** |       **1.000** |
+| SketchThenVerify     | 2000      | 64           |  30.384 ms |  30.4950 ms |  1.6715 ms |  0.05 |    0.00 |  937.5000 |  937.5000 | 500.0000 |  10334.83 KB |       0.082 |
+| SignaturesOnly       | 2000      | 64           |  21.611 ms |   4.6818 ms |  0.2566 ms |  0.03 |    0.00 |   62.5000 |         - |        - |   1218.81 KB |       0.010 |
+| AffineSignaturesOnly | 2000      | 64           |  15.728 ms |   1.3011 ms |  0.0713 ms |  0.02 |    0.00 |   62.5000 |         - |        - |   1219.36 KB |       0.010 |
+| FingerprintsOnly     | 2000      | 64           |  30.100 ms |   4.2942 ms |  0.2354 ms |  0.05 |    0.00 |   93.7500 |         - |        - |   1718.77 KB |       0.014 |
+|                      |           |              |            |             |            |       |         |           |           |          |              |             |
+| **ExactPairwise**        | **2000**      | **128**          | **675.849 ms** | **131.8438 ms** |  **7.2268 ms** |  **1.00** |    **0.01** | **7000.0000** |         **-** |        **-** | **126360.09 KB** |        **1.00** |
+| SketchThenVerify     | 2000      | 128          |  42.332 ms |  22.4793 ms |  1.2322 ms |  0.06 |    0.00 | 1636.3636 | 1636.3636 | 909.0909 |  18665.71 KB |        0.15 |
+| SignaturesOnly       | 2000      | 128          |  26.381 ms |   9.2133 ms |  0.5050 ms |  0.04 |    0.00 |   93.7500 |         - |        - |   1718.81 KB |        0.01 |
+| AffineSignaturesOnly | 2000      | 128          |  16.282 ms |   0.8344 ms |  0.0457 ms |  0.02 |    0.00 |   93.7500 |         - |        - |   1719.86 KB |        0.01 |
+| FingerprintsOnly     | 2000      | 128          |  29.671 ms |   5.0452 ms |  0.2765 ms |  0.04 |    0.00 |   93.7500 |         - |        - |   1718.77 KB |        0.01 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.SmallArtifactBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3446,13 +3446,13 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                 | Mean           | Error           | StdDev        | Gen0     | Gen1     | Gen2     | Allocated  |
-|----------------------- |---------------:|----------------:|--------------:|---------:|---------:|---------:|-----------:|
-| CountSaveAsync         |       623.2 ns |        64.27 ns |       3.52 ns |   0.3262 |   0.0057 |        - |     5464 B |
-| TfidfSaveAsync         |       763.2 ns |        46.53 ns |       2.55 ns |   0.3338 |        - |        - |     5592 B |
-| HashingSaveAsync       |       626.2 ns |       169.30 ns |       9.28 ns |   0.3281 |   0.0057 |        - |     5496 B |
-| IndexSaveAsync         |       217.9 ns |        32.30 ns |       1.77 ns |   0.0386 |        - |        - |      648 B |
-| CountLoadSeekable1400K | 7,677,232.8 ns | 1,913,353.64 ns | 104,877.37 ns | 890.6250 | 859.3750 | 625.0000 | 12227088 B |
+| Method                 | Mean            | Error           | StdDev       | Gen0     | Gen1     | Gen2     | Allocated  |
+|----------------------- |----------------:|----------------:|-------------:|---------:|---------:|---------:|-----------:|
+| CountSaveAsync         |      1,154.0 ns |       203.26 ns |     11.14 ns |   0.3262 |   0.0057 |        - |     5464 B |
+| TfidfSaveAsync         |      1,390.4 ns |       744.21 ns |     40.79 ns |   0.3338 |        - |        - |     5592 B |
+| HashingSaveAsync       |      1,209.4 ns |       725.92 ns |     39.79 ns |   0.3281 |   0.0057 |        - |     5496 B |
+| IndexSaveAsync         |        461.0 ns |        72.58 ns |      3.98 ns |   0.0386 |        - |        - |      648 B |
+| CountLoadSeekable1400K | 11,285,814.4 ns | 1,711,152.89 ns | 93,794.06 ns | 875.0000 | 843.7500 | 609.3750 | 12227071 B |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3495,14 +3495,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.StopWordBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3510,17 +3510,17 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method               | Documents | Mean       | Error       | StdDev    | Ratio | RatioSD | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
-|--------------------- |---------- |-----------:|------------:|----------:|------:|--------:|---------:|---------:|---------:|-----------:|------------:|
-| **Count**                | **200**       | **1,393.5 μs** |   **524.92 μs** |  **28.77 μs** |  **1.00** |    **0.03** | **115.2344** | **115.2344** | **115.2344** |  **869.91 KB** |        **1.00** |
-| CountWithStopWords   | 200       |   960.5 μs |    56.72 μs |   3.11 μs |  0.69 |    0.01 |  23.4375 |   7.8125 |        - |   407.6 KB |        0.47 |
-| Hashing              | 200       | 1,417.3 μs |    78.93 μs |   4.33 μs |  1.02 |    0.02 |  72.2656 |  72.2656 |  72.2656 |  554.26 KB |        0.64 |
-| HashingWithStopWords | 200       | 1,133.6 μs |    65.87 μs |   3.61 μs |  0.81 |    0.01 |  15.6250 |   3.9063 |        - |  273.65 KB |        0.31 |
-|                      |           |            |             |           |       |         |          |          |          |            |             |
-| **Count**                | **1000**      | **6,615.7 μs** | **2,107.29 μs** | **115.51 μs** |  **1.00** |    **0.02** | **867.1875** | **867.1875** | **867.1875** | **3436.57 KB** |        **1.00** |
-| CountWithStopWords   | 1000      | 4,967.4 μs | 2,318.12 μs | 127.06 μs |  0.75 |    0.02 | 382.8125 | 382.8125 | 382.8125 | 1660.72 KB |        0.48 |
-| Hashing              | 1000      | 6,966.5 μs | 2,076.92 μs | 113.84 μs |  1.05 |    0.02 | 515.6250 | 500.0000 | 500.0000 | 2349.75 KB |        0.68 |
-| HashingWithStopWords | 1000      | 5,919.5 μs | 4,030.15 μs | 220.91 μs |  0.89 |    0.03 | 265.6250 | 265.6250 | 265.6250 | 1139.45 KB |        0.33 |
+| Method               | Documents | Mean     | Error     | StdDev    | Ratio | Gen0     | Gen1     | Gen2     | Allocated  | Alloc Ratio |
+|--------------------- |---------- |---------:|----------:|----------:|------:|---------:|---------:|---------:|-----------:|------------:|
+| **Count**                | **200**       | **1.886 ms** | **0.1688 ms** | **0.0093 ms** |  **1.00** | **115.2344** | **115.2344** | **115.2344** |  **869.91 KB** |        **1.00** |
+| CountWithStopWords   | 200       | 1.376 ms | 0.0661 ms | 0.0036 ms |  0.73 |  23.4375 |   7.8125 |        - |   407.6 KB |        0.47 |
+| Hashing              | 200       | 2.018 ms | 0.1224 ms | 0.0067 ms |  1.07 |  70.3125 |  70.3125 |  70.3125 |  554.26 KB |        0.64 |
+| HashingWithStopWords | 200       | 1.667 ms | 0.0368 ms | 0.0020 ms |  0.88 |  15.6250 |   3.9063 |        - |  273.65 KB |        0.31 |
+|                      |           |          |           |           |       |          |          |          |            |             |
+| **Count**                | **1000**      | **9.179 ms** | **1.4995 ms** | **0.0822 ms** |  **1.00** | **859.3750** | **859.3750** | **859.3750** |  **3436.5 KB** |        **1.00** |
+| CountWithStopWords   | 1000      | 7.172 ms | 0.5946 ms | 0.0326 ms |  0.78 | 382.8125 | 382.8125 | 382.8125 | 1660.72 KB |        0.48 |
+| Hashing              | 1000      | 9.650 ms | 1.2916 ms | 0.0708 ms |  1.05 | 515.6250 | 500.0000 | 500.0000 | 2349.22 KB |        0.68 |
+| HashingWithStopWords | 1000      | 8.655 ms | 0.3191 ms | 0.0175 ms |  0.94 | 265.6250 | 265.6250 | 265.6250 | 1139.46 KB |        0.33 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3551,14 +3551,14 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.TokenPatternBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3566,36 +3566,36 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                     | Pattern       | Mean            | Error           | StdDev        | Gen0     | Gen1     | Gen2    | Allocated  |
-|--------------------------- |-------------- |----------------:|----------------:|--------------:|---------:|---------:|--------:|-----------:|
-| **Fit**                        | **[^ ]+**         | **21,110,705.8 ns** |  **2,666,792.5 ns** | **146,175.90 ns** |  **62.5000** |  **31.2500** |       **-** | **1554.58 KB** |
-| Construct                  | [^ ]+         |      1,249.6 ns |        112.5 ns |       6.17 ns |   0.3319 |   0.0019 |       - |    5.43 KB |
-| ConstructAndFitOneDocument | [^ ]+         |      1,972.4 ns |        412.8 ns |      22.62 ns |   0.4539 |   0.0038 |       - |    7.43 KB |
-| **Fit**                        | **[a-z]+**        | **17,817,297.7 ns** |  **1,359,217.5 ns** |  **74,503.30 ns** |        **-** |        **-** |       **-** |     **7.2 KB** |
-| Construct                  | [a-z]+        |      1,197.7 ns |        178.9 ns |       9.81 ns |   0.3300 |   0.0019 |       - |     5.4 KB |
-| ConstructAndFitOneDocument | [a-z]+        |      1,787.1 ns |      1,694.6 ns |      92.89 ns |   0.4387 |   0.0038 |       - |    7.18 KB |
-| **Fit**                        | **[A-Za-z]\\w+**  | **23,951,196.3 ns** | **12,047,567.0 ns** | **660,367.81 ns** |  **62.5000** |  **31.2500** |       **-** | **1555.96 KB** |
-| Construct                  | [A-Za-z]\\w+  |      2,077.0 ns |        308.0 ns |      16.88 ns |   0.4158 |   0.0038 |       - |    6.81 KB |
-| ConstructAndFitOneDocument | [A-Za-z]\\w+  |      2,866.0 ns |        531.3 ns |      29.12 ns |   0.5341 |        - |       - |    8.81 KB |
-| **Fit**                        | **\\b\\w\\w+\\b** | **12,647,526.4 ns** |    **467,177.3 ns** |  **25,607.56 ns** | **156.2500** | **140.6250** | **93.7500** | **9743.47 KB** |
-| Construct                  | \\b\\w\\w+\\b |        664.3 ns |        389.9 ns |      21.37 ns |   0.1135 |        - |       - |    1.87 KB |
-| ConstructAndFitOneDocument | \\b\\w\\w+\\b |      1,287.8 ns |      1,898.7 ns |     104.08 ns |   0.2346 |        - |       - |    3.84 KB |
-| **Fit**                        | **\\S+**          | **21,542,300.6 ns** |  **2,521,996.3 ns** | **138,239.13 ns** |  **62.5000** |  **31.2500** |       **-** | **1554.45 KB** |
-| Construct                  | \\S+          |      1,334.2 ns |        783.0 ns |      42.92 ns |   0.3223 |   0.0019 |       - |    5.29 KB |
-| ConstructAndFitOneDocument | \\S+          |      2,125.2 ns |        233.1 ns |      12.77 ns |   0.4425 |   0.0038 |       - |    7.29 KB |
+| Method                     | Pattern       | Mean            | Error            | StdDev        | Gen0     | Gen1     | Gen2    | Allocated  |
+|--------------------------- |-------------- |----------------:|-----------------:|--------------:|---------:|---------:|--------:|-----------:|
+| **Fit**                        | **[^ ]+**         | **22,357,935.8 ns** | **14,453,515.25 ns** | **792,245.95 ns** |  **62.5000** |  **31.2500** |       **-** | **1554.56 KB** |
+| Construct                  | [^ ]+         |      1,300.8 ns |        110.06 ns |       6.03 ns |   0.3319 |   0.0019 |       - |    5.43 KB |
+| ConstructAndFitOneDocument | [^ ]+         |      2,070.0 ns |        299.02 ns |      16.39 ns |   0.4539 |   0.0038 |       - |    7.43 KB |
+| **Fit**                        | **[a-z]+**        | **18,614,126.0 ns** |  **5,232,545.77 ns** | **286,813.49 ns** |        **-** |        **-** |       **-** |     **7.2 KB** |
+| Construct                  | [a-z]+        |      1,234.8 ns |        204.44 ns |      11.21 ns |   0.3300 |   0.0019 |       - |     5.4 KB |
+| ConstructAndFitOneDocument | [a-z]+        |      1,802.0 ns |        349.23 ns |      19.14 ns |   0.4387 |   0.0038 |       - |    7.18 KB |
+| **Fit**                        | **[A-Za-z]\\w+**  | **24,636,277.7 ns** |  **2,347,350.70 ns** | **128,666.21 ns** |  **62.5000** |  **31.2500** |       **-** | **1555.96 KB** |
+| Construct                  | [A-Za-z]\\w+  |      2,254.9 ns |      1,993.39 ns |     109.26 ns |   0.4158 |   0.0038 |       - |    6.81 KB |
+| ConstructAndFitOneDocument | [A-Za-z]\\w+  |      2,946.9 ns |        255.42 ns |      14.00 ns |   0.5341 |        - |       - |    8.81 KB |
+| **Fit**                        | **\\b\\w\\w+\\b** | **13,663,621.8 ns** |  **2,219,930.76 ns** | **121,681.90 ns** | **156.2500** | **140.6250** | **93.7500** | **9743.56 KB** |
+| Construct                  | \\b\\w\\w+\\b |        706.3 ns |         72.83 ns |       3.99 ns |   0.1135 |        - |       - |    1.87 KB |
+| ConstructAndFitOneDocument | \\b\\w\\w+\\b |      1,269.3 ns |        289.83 ns |      15.89 ns |   0.2346 |        - |       - |    3.84 KB |
+| **Fit**                        | **\\S+**          | **22,071,303.1 ns** | **16,697,853.32 ns** | **915,265.69 ns** |  **62.5000** |  **31.2500** |       **-** | **1554.42 KB** |
+| Construct                  | \\S+          |      1,390.1 ns |        100.30 ns |       5.50 ns |   0.3223 |   0.0019 |       - |    5.29 KB |
+| ConstructAndFitOneDocument | \\S+          |      2,178.1 ns |        267.39 ns |      14.66 ns |   0.4425 |   0.0038 |       - |    7.29 KB |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.TokenizerIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3603,16 +3603,16 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method       | Model         | Mean      | Error      | StdDev    | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
-|------------- |-------------- |----------:|-----------:|----------:|------:|--------:|----------:|----------:|------------:|
-| **Lodestar**     | **WordPiece**     |  **11.05 ms** |   **5.546 ms** |  **0.304 ms** |  **1.00** |    **0.03** |  **531.2500** |   **8.71 MB** |        **1.00** |
-| MlTokenizers | WordPiece     |  32.09 ms |   1.070 ms |  0.059 ms |  2.91 |    0.07 |  218.7500 |   3.55 MB |        0.41 |
-|              |               |           |            |           |       |         |           |           |             |
-| **Lodestar**     | **SentencePiece** |  **27.37 ms** |   **9.369 ms** |  **0.514 ms** |  **1.00** |    **0.02** |  **312.5000** |   **5.44 MB** |        **1.00** |
-| MlTokenizers | SentencePiece |  34.78 ms |   3.464 ms |  0.190 ms |  1.27 |    0.02 |  133.3333 |   3.09 MB |        0.57 |
-|              |               |           |            |           |       |         |           |           |             |
-| **Lodestar**     | **ByteLevelBpe**  |  **56.70 ms** |  **28.469 ms** |  **1.560 ms** |  **1.00** |    **0.03** | **1777.7778** |  **28.47 MB** |        **1.00** |
-| MlTokenizers | ByteLevelBpe  | 202.03 ms | 270.874 ms | 14.848 ms |  3.56 |    0.24 | 3666.6667 |  59.08 MB |        2.08 |
+| Method       | Model         | Mean      | Error      | StdDev   | Ratio | RatioSD | Gen0      | Allocated | Alloc Ratio |
+|------------- |-------------- |----------:|-----------:|---------:|------:|--------:|----------:|----------:|------------:|
+| **Lodestar**     | **WordPiece**     |  **21.79 ms** |   **1.233 ms** | **0.068 ms** |  **1.00** |    **0.00** |  **531.2500** |   **8.71 MB** |        **1.00** |
+| MlTokenizers | WordPiece     |  55.24 ms |  10.169 ms | 0.557 ms |  2.53 |    0.02 |  200.0000 |   3.55 MB |        0.41 |
+|              |               |           |            |          |       |         |           |           |             |
+| **Lodestar**     | **SentencePiece** |  **47.04 ms** |   **1.862 ms** | **0.102 ms** |  **1.00** |    **0.00** |  **272.7273** |   **5.44 MB** |        **1.00** |
+| MlTokenizers | SentencePiece |  56.58 ms |   1.232 ms | 0.068 ms |  1.20 |    0.00 |  100.0000 |   3.09 MB |        0.57 |
+|              |               |           |            |          |       |         |           |           |             |
+| **Lodestar**     | **ByteLevelBpe**  |  **87.13 ms** |  **17.819 ms** | **0.977 ms** |  **1.00** |    **0.01** | **1666.6667** |  **28.47 MB** |        **1.00** |
+| MlTokenizers | ByteLevelBpe  | 281.26 ms | 111.259 ms | 6.098 ms |  3.23 |    0.07 | 3500.0000 |  59.08 MB |        2.08 |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3715,14 +3715,14 @@ LaunchCount=1
 
 ### Lodestar.Text.Benchmarks.VectorMathBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3730,16 +3730,16 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method | Dim  | Mean     | Error     | StdDev   | Ratio | RatioSD | Allocated | Alloc Ratio |
-|------- |----- |---------:|----------:|---------:|------:|--------:|----------:|------------:|
-| **Dot**    | **384**  | **33.35 ns** |  **4.495 ns** | **0.246 ns** |  **1.00** |    **0.01** |         **-** |          **NA** |
-| L2Norm | 384  | 23.65 ns |  3.356 ns | 0.184 ns |  0.71 |    0.01 |         - |          NA |
-|        |      |          |           |          |       |         |           |             |
-| **Dot**    | **768**  | **68.65 ns** | **32.450 ns** | **1.779 ns** |  **1.00** |    **0.03** |         **-** |          **NA** |
-| L2Norm | 768  | 47.30 ns |  2.579 ns | 0.141 ns |  0.69 |    0.02 |         - |          NA |
-|        |      |          |           |          |       |         |           |             |
-| **Dot**    | **1024** | **89.79 ns** | **21.259 ns** | **1.165 ns** |  **1.00** |    **0.02** |         **-** |          **NA** |
-| L2Norm | 1024 | 63.96 ns | 13.601 ns | 0.745 ns |  0.71 |    0.01 |         - |          NA |
+| Method | Dim  | Mean     | Error     | StdDev   | Ratio | Allocated | Alloc Ratio |
+|------- |----- |---------:|----------:|---------:|------:|----------:|------------:|
+| **Dot**    | **384**  | **34.79 ns** |  **0.990 ns** | **0.054 ns** |  **1.00** |         **-** |          **NA** |
+| L2Norm | 384  | 24.66 ns |  3.933 ns | 0.216 ns |  0.71 |         - |          NA |
+|        |      |          |           |          |       |           |             |
+| **Dot**    | **768**  | **69.72 ns** |  **5.657 ns** | **0.310 ns** |  **1.00** |         **-** |          **NA** |
+| L2Norm | 768  | 48.01 ns |  1.305 ns | 0.072 ns |  0.69 |         - |          NA |
+|        |      |          |           |          |       |           |             |
+| **Dot**    | **1024** | **93.42 ns** | **10.337 ns** | **0.567 ns** |  **1.00** |         **-** |          **NA** |
+| L2Norm | 1024 | 65.57 ns |  6.102 ns | 0.334 ns |  0.70 |         - |          NA |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -3785,14 +3785,14 @@ LaunchCount=1
 
 ### Lodestar.Text.Benchmarks.VectorizerBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-21, measured at commit `c4a19d86a5f8c9899f169f26ac7e107de05eedd1`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
 AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3800,32 +3800,32 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method                | Documents | Mean       | Error     | StdDev   | Ratio | RatioSD | Gen0      | Gen1      | Gen2      | Allocated   | Alloc Ratio |
-|---------------------- |---------- |-----------:|----------:|---------:|------:|--------:|----------:|----------:|----------:|------------:|------------:|
-| **Count**                 | **200**       |   **112.4 μs** |  **42.46 μs** |  **2.33 μs** |  **1.00** |    **0.03** |   **12.4512** |    **2.1973** |         **-** |    **205.5 KB** |        **1.00** |
-| Tfidf                 | 200       |   118.9 μs |  12.19 μs |  0.67 μs |  1.06 |    0.02 |   14.2822 |    3.5400 |         - |   234.64 KB |        1.14 |
-| CountBigrams          | 200       |   405.2 μs |  24.48 μs |  1.34 μs |  3.60 |    0.07 |   35.6445 |   13.1836 |         - |   586.98 KB |        2.86 |
-| CountCharWordBoundary | 200       | 1,342.9 μs | 778.14 μs | 42.65 μs | 11.95 |    0.39 |  382.8125 |  382.8125 |  382.8125 |  1676.53 KB |        8.16 |
-| Hashing               | 200       |   103.3 μs |  16.98 μs |  0.93 μs |  0.92 |    0.02 |    8.3008 |    1.0986 |         - |   136.13 KB |        0.66 |
-|                       |           |            |           |          |       |         |           |           |           |             |             |
-| **Count**                 | **1000**      | **1,041.2 μs** | **173.84 μs** |  **9.53 μs** |  **1.00** |    **0.01** |  **109.3750** |  **109.3750** |  **109.3750** |   **835.34 KB** |        **1.00** |
-| Tfidf                 | 1000      | 1,160.2 μs |  61.07 μs |  3.35 μs |  1.11 |    0.01 |  142.5781 |  142.5781 |  142.5781 |   979.75 KB |        1.17 |
-| CountBigrams          | 1000      | 2,609.0 μs | 974.22 μs | 53.40 μs |  2.51 |    0.05 |  398.4375 |  398.4375 |  398.4375 |   2319.8 KB |        2.78 |
-| CountCharWordBoundary | 1000      | 9,352.0 μs | 293.45 μs | 16.09 μs |  8.98 |    0.07 | 1046.8750 | 1015.6250 | 1015.6250 | 12013.04 KB |       14.38 |
-| Hashing               | 1000      | 1,089.4 μs |  46.77 μs |  2.56 μs |  1.05 |    0.01 |   70.3125 |   70.3125 |   70.3125 |   570.77 KB |        0.68 |
+| Method                | Documents | Mean       | Error       | StdDev    | Ratio | RatioSD | Gen0      | Gen1      | Gen2      | Allocated   | Alloc Ratio |
+|---------------------- |---------- |-----------:|------------:|----------:|------:|--------:|----------:|----------:|----------:|------------:|------------:|
+| **Count**                 | **200**       |   **117.0 μs** |    **12.43 μs** |   **0.68 μs** |  **1.00** |    **0.01** |   **12.4512** |    **2.1973** |         **-** |    **205.5 KB** |        **1.00** |
+| Tfidf                 | 200       |   123.2 μs |     7.13 μs |   0.39 μs |  1.05 |    0.01 |   14.1602 |    3.4180 |         - |   234.64 KB |        1.14 |
+| CountBigrams          | 200       |   415.0 μs |    52.31 μs |   2.87 μs |  3.55 |    0.03 |   35.6445 |   13.1836 |         - |   586.98 KB |        2.86 |
+| CountCharWordBoundary | 200       | 1,437.8 μs |   413.12 μs |  22.64 μs | 12.29 |    0.18 |  382.8125 |  382.8125 |  382.8125 |  1676.52 KB |        8.16 |
+| Hashing               | 200       |   109.3 μs |    20.82 μs |   1.14 μs |  0.93 |    0.01 |    8.3008 |    1.0986 |         - |   136.13 KB |        0.66 |
+|                       |           |            |             |           |       |         |           |           |           |             |             |
+| **Count**                 | **1000**      | **1,153.6 μs** | **1,181.53 μs** |  **64.76 μs** |  **1.00** |    **0.07** |  **109.3750** |  **109.3750** |  **109.3750** |   **835.34 KB** |        **1.00** |
+| Tfidf                 | 1000      | 1,215.6 μs |    62.74 μs |   3.44 μs |  1.06 |    0.05 |  142.5781 |  142.5781 |  142.5781 |   979.75 KB |        1.17 |
+| CountBigrams          | 1000      | 2,778.9 μs |   695.51 μs |  38.12 μs |  2.41 |    0.12 |  398.4375 |  398.4375 |  398.4375 |   2319.8 KB |        2.78 |
+| CountCharWordBoundary | 1000      | 9,902.9 μs | 6,448.82 μs | 353.48 μs |  8.60 |    0.49 | 1046.8750 | 1015.6250 | 1015.6250 | 12013.04 KB |       14.38 |
+| Hashing               | 1000      | 1,124.3 μs |   712.58 μs |  39.06 μs |  0.98 |    0.05 |   70.3125 |   70.3125 |   70.3125 |   570.77 KB |        0.68 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### Lodestar.Text.Benchmarks.VectorizerIncumbentBenchmarks-report-github
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 BenchmarkDotNet v0.14.0, Ubuntu 24.04.5 LTS (Noble Numbat)
-AMD EPYC 9V45, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
-  ShortRun : .NET 10.0.14 (10.0.1426.52326), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
+  ShortRun : .NET 10.0.13 (10.0.1326.50504), X64 RyuJIT AVX2
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3
@@ -3833,41 +3833,41 @@ WarmupCount=3
 
 <!-- markdownlint-disable MD060 -->
 
-| Method   | Documents | Mean       | Error      | StdDev    | Ratio | RatioSD | Gen0       | Gen1       | Gen2       | Allocated | Alloc Ratio |
-|--------- |---------- |-----------:|-----------:|----------:|------:|--------:|-----------:|-----------:|-----------:|----------:|------------:|
-| **Lodestar** | **200**       |   **2.602 ms** |   **2.535 ms** | **0.1390 ms** |  **1.00** |    **0.06** |   **152.3438** |   **152.3438** |   **152.3438** |   **1.78 MB** |        **1.00** |
-| MlNet    | 200       |  25.638 ms |  15.622 ms | 0.8563 ms |  9.87 |    0.53 |  3968.7500 |  3875.0000 |  3687.5000 |  28.44 MB |       15.94 |
-|          |           |            |            |           |       |         |            |            |            |           |             |
-| **Lodestar** | **1000**      |  **12.378 ms** |   **9.919 ms** | **0.5437 ms** |  **1.00** |    **0.05** |  **1500.0000** |  **1500.0000** |  **1500.0000** |   **8.11 MB** |        **1.00** |
-| MlNet    | 1000      | 230.377 ms | 162.679 ms | 8.9170 ms | 18.64 |    0.94 | 75000.0000 | 75000.0000 | 75000.0000 | 324.33 MB |       40.00 |
+| Method   | Documents | Mean       | Error       | StdDev    | Ratio | RatioSD | Gen0       | Gen1       | Gen2       | Allocated | Alloc Ratio |
+|--------- |---------- |-----------:|------------:|----------:|------:|--------:|-----------:|-----------:|-----------:|----------:|------------:|
+| **Lodestar** | **200**       |   **3.776 ms** |   **0.3529 ms** | **0.0193 ms** |  **1.00** |    **0.01** |   **148.4375** |   **148.4375** |   **148.4375** |   **1.78 MB** |        **1.00** |
+| MlNet    | 200       |  58.549 ms | 119.8265 ms | 6.5681 ms | 15.51 |    1.51 |  7500.0000 |  7500.0000 |  7500.0000 |  28.27 MB |       15.84 |
+|          |           |            |             |           |       |         |            |            |            |           |             |
+| **Lodestar** | **1000**      |  **17.227 ms** |   **1.0022 ms** | **0.0549 ms** |  **1.00** |    **0.00** |  **1500.0000** |  **1500.0000** |  **1500.0000** |   **8.11 MB** |        **1.00** |
+| MlNet    | 1000      | 413.859 ms | 141.0443 ms | 7.7311 ms | 24.02 |    0.39 | 75000.0000 | 75000.0000 | 75000.0000 | 324.64 MB |       40.03 |
 
 <!-- markdownlint-enable MD060 -->
 
 ### compare-cdist
 
-_As of 2026-10-26, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'rapidfuzz': '3.14.6', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu |
 |:---|---:|---:|---:|---:|---:|---:|
-| cdist_ratio_n50 | 0.166 | 0.036 | 0.21x | 0.166 | 0.036 | 0.21x |
-| cdist_wratio_n50 | 2.221 | 2.484 | 1.12x | 2.221 | 2.483 | 1.12x |
-| cdist_ratio_varied_n50 | 0.137 | 0.031 | 0.23x | 0.137 | 0.031 | 0.23x |
-| cdist_ratio_varied_cutoff90_n50 | 0.058 | 0.031 | 0.54x | 0.058 | 0.031 | 0.54x |
-| cdist_ratio_n200 | 2.782 | 0.439 | 0.16x | 2.784 | 0.439 | 0.16x |
-| cdist_wratio_n200 | 33.941 | 37.618 | 1.11x | 33.940 | 37.616 | 1.11x |
-| cdist_ratio_varied_n200 | 2.320 | 0.386 | 0.17x | 2.323 | 0.386 | 0.17x |
-| cdist_ratio_varied_cutoff90_n200 | 0.990 | 0.386 | 0.39x | 0.992 | 0.386 | 0.39x |
-| cdist_ratio_n500 | 16.634 | 2.651 | 0.16x | 16.648 | 2.651 | 0.16x |
-| cdist_wratio_n500 | 204.162 | 228.844 | 1.12x | 204.317 | 228.837 | 1.12x |
-| cdist_ratio_varied_n500 | 13.997 | 2.297 | 0.16x | 14.090 | 2.297 | 0.16x |
-| cdist_ratio_varied_cutoff90_n500 | 5.452 | 2.297 | 0.42x | 5.539 | 2.297 | 0.41x |
+| cdist_ratio_n50 | 0.169 | 0.036 | 0.21x | 0.169 | 0.036 | 0.21x |
+| cdist_wratio_n50 | 2.241 | 2.487 | 1.11x | 2.241 | 2.486 | 1.11x |
+| cdist_ratio_varied_n50 | 0.147 | 0.031 | 0.21x | 0.147 | 0.031 | 0.21x |
+| cdist_ratio_varied_cutoff90_n50 | 0.064 | 0.031 | 0.49x | 0.064 | 0.031 | 0.49x |
+| cdist_ratio_n200 | 2.970 | 0.439 | 0.15x | 2.975 | 0.439 | 0.15x |
+| cdist_wratio_n200 | 34.168 | 37.332 | 1.09x | 34.167 | 37.328 | 1.09x |
+| cdist_ratio_varied_n200 | 2.483 | 0.385 | 0.16x | 2.487 | 0.385 | 0.15x |
+| cdist_ratio_varied_cutoff90_n200 | 1.102 | 0.387 | 0.35x | 1.105 | 0.387 | 0.35x |
+| cdist_ratio_n500 | 17.329 | 2.642 | 0.15x | 17.353 | 2.642 | 0.15x |
+| cdist_wratio_n500 | 206.334 | 227.534 | 1.10x | 206.489 | 227.513 | 1.10x |
+| cdist_ratio_varied_n500 | 14.380 | 2.292 | 0.16x | 14.496 | 2.292 | 0.16x |
+| cdist_ratio_varied_cutoff90_n500 | 6.215 | 2.290 | 0.37x | 6.326 | 2.290 | 0.36x |
 
 ratio > 1 means Lodestar is faster. cpu is the honest one on both sides:
 elapsed time hides .NET's background GC threads, and numpy's BLAS
@@ -3995,25 +3995,25 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-indel
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: rapidfuzz 3.14.6 (py 3.12.15)
-C#:     Lodestar.Text on .NET 10.0.14 (mode Utf16Unit)
+C#:     Lodestar.Text on .NET 10.0.13 (mode Utf16Unit)
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | alphabet | length | Python ns/pair | C# ns/pair | speedup (py/C#) |
 |---|---:|---:|---:|:---|
-| latin | 8 | 71.6 | 12.3 | 5.82x C# faster |
-| latin | 32 | 101.5 | 37.7 | 2.69x C# faster |
-| latin | 128 | 288.4 | 256.9 | 1.12x C# faster |
-| latin | 512 | 3022.3 | 3310.2 | 1.10x Py faster |
-| cjk | 8 | 84.6 | 11.7 | 7.24x C# faster |
-| cjk | 32 | 153.7 | 81.6 | 1.88x C# faster |
-| cjk | 128 | 1350.9 | 845.5 | 1.60x C# faster |
-| cjk | 512 | 11088.0 | 5566.1 | 1.99x C# faster |
+| latin | 8 | 119.3 | 25.8 | 4.63x C# faster |
+| latin | 32 | 183.3 | 86.2 | 2.13x C# faster |
+| latin | 128 | 486.3 | 423.0 | 1.15x C# faster |
+| latin | 512 | 4473.4 | 4942.1 | 1.10x Py faster |
+| cjk | 8 | 142.7 | 26.6 | 5.36x C# faster |
+| cjk | 32 | 331.8 | 222.0 | 1.49x C# faster |
+| cjk | 128 | 1901.7 | 1380.6 | 1.38x C# faster |
+| cjk | 512 | 14860.8 | 8833.4 | 1.68x C# faster |
 
 Note: Indel is len(a)+len(b)-2*LCS on both sides, so this compares the subsequence kernels. Lodestar's is Hyyro's bit-parallel LLCS above a pattern of 8 and a rolling-row dynamic program below it (#273).
 
@@ -4056,25 +4056,25 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-levenshtein
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: rapidfuzz 3.14.6 (py 3.12.15)
-C#:     Lodestar.Text on .NET 10.0.14 (mode Utf16Unit)
+C#:     Lodestar.Text on .NET 10.0.13 (mode Utf16Unit)
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | alphabet | length | Python ns/pair | C# ns/pair | speedup (py/C#) |
 |---|---:|---:|---:|:---|
-| latin | 8 | 85.2 | 9.1 | 9.41x C# faster |
-| latin | 32 | 170.5 | 79.8 | 2.14x C# faster |
-| latin | 128 | 1153.9 | 518.9 | 2.22x C# faster |
-| latin | 512 | 9202.7 | 7349.4 | 1.25x C# faster |
-| cjk | 8 | 87.1 | 9.7 | 8.99x C# faster |
-| cjk | 32 | 195.4 | 116.9 | 1.67x C# faster |
-| cjk | 128 | 1993.6 | 1390.8 | 1.43x C# faster |
-| cjk | 512 | 17355.7 | 11383.8 | 1.52x C# faster |
+| latin | 8 | 147.8 | 18.1 | 8.18x C# faster |
+| latin | 32 | 282.8 | 157.8 | 1.79x C# faster |
+| latin | 128 | 1689.9 | 884.2 | 1.91x C# faster |
+| latin | 512 | 14026.4 | 11561.1 | 1.21x C# faster |
+| cjk | 8 | 159.3 | 17.8 | 8.95x C# faster |
+| cjk | 32 | 387.2 | 290.8 | 1.33x C# faster |
+| cjk | 128 | 2850.1 | 2082.6 | 1.37x C# faster |
+| cjk | 512 | 23656.2 | 19128.6 | 1.24x C# faster |
 
 Note: Python times the realistic per-call loop; rapidfuzz's C core uses the bit-parallel Myers algorithm, so it scales better on long strings.
 
@@ -4082,88 +4082,88 @@ Note: Python times the realistic per-call loop; rapidfuzz's C core uses the bit-
 
 ### compare-metrics
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'scikit-learn': '1.9.1', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu |
 |:---|---:|---:|---:|---:|---:|---:|
-| confusion_matrix_n1000_k2 | 0.002 | 0.445 | 188.54x | 0.002 | 0.445 | 188.54x |
-| accuracy_n1000_k2 | 0.000 | 0.239 | 1996.23x | 0.000 | 0.238 | 1996.38x |
-| precision_recall_f1_macro_n1000_k2 | 0.003 | 0.807 | 317.73x | 0.003 | 0.807 | 317.72x |
-| classification_report_n1000_k2 | 0.004 | 3.156 | 825.83x | 0.004 | 3.156 | 825.86x |
-| roc_auc_binary_n1000_k2 | 0.009 | 0.891 | 103.77x | 0.009 | 0.891 | 103.77x |
-| balanced_accuracy_n1000_k2 | 0.003 | 0.493 | 196.97x | 0.003 | 0.493 | 196.98x |
-| matthews_n1000_k2 | 0.002 | 0.937 | 375.77x | 0.002 | 0.937 | 375.77x |
-| cohen_kappa_n1000_k2 | 0.002 | 0.512 | 206.66x | 0.002 | 0.512 | 206.66x |
-| mse_n1000_k2 | 0.000 | 0.132 | 401.89x | 0.000 | 0.132 | 401.89x |
-| mae_n1000_k2 | 0.000 | 0.131 | 419.73x | 0.000 | 0.131 | 419.68x |
-| median_ae_n1000_k2 | 0.003 | 0.135 | 46.78x | 0.003 | 0.135 | 46.78x |
-| r2_n1000_k2 | 0.001 | 0.153 | 184.74x | 0.001 | 0.153 | 184.74x |
-| confusion_matrix_n1000_k10 | 0.002 | 0.447 | 223.52x | 0.002 | 0.447 | 223.52x |
-| accuracy_n1000_k10 | 0.000 | 0.238 | 1979.62x | 0.000 | 0.238 | 1979.59x |
-| precision_recall_f1_macro_n1000_k10 | 0.002 | 0.799 | 351.11x | 0.002 | 0.799 | 351.10x |
-| classification_report_n1000_k10 | 0.006 | 2.998 | 534.55x | 0.006 | 2.998 | 534.57x |
-| roc_auc_ovr_macro_n1000_k10 | 0.333 | 4.536 | 13.63x | 0.333 | 4.536 | 13.63x |
-| balanced_accuracy_n1000_k10 | 0.002 | 0.477 | 200.71x | 0.002 | 0.476 | 200.71x |
-| matthews_n1000_k10 | 0.002 | 0.895 | 383.90x | 0.002 | 0.894 | 383.91x |
-| cohen_kappa_n1000_k10 | 0.003 | 0.489 | 188.68x | 0.003 | 0.489 | 188.68x |
-| mse_n1000_k10 | 0.000 | 0.129 | 405.67x | 0.000 | 0.129 | 405.65x |
-| mae_n1000_k10 | 0.000 | 0.124 | 397.97x | 0.000 | 0.124 | 397.96x |
-| median_ae_n1000_k10 | 0.003 | 0.131 | 46.72x | 0.003 | 0.131 | 46.72x |
-| r2_n1000_k10 | 0.001 | 0.153 | 185.56x | 0.001 | 0.153 | 185.56x |
-| confusion_matrix_n100000_k2 | 0.229 | 6.569 | 28.66x | 0.229 | 6.569 | 28.66x |
-| accuracy_n100000_k2 | 0.012 | 2.263 | 196.37x | 0.012 | 2.263 | 196.38x |
-| precision_recall_f1_macro_n100000_k2 | 0.230 | 7.876 | 34.22x | 0.230 | 7.875 | 34.22x |
-| classification_report_n100000_k2 | 0.232 | 16.973 | 73.27x | 0.232 | 16.973 | 73.27x |
-| roc_auc_binary_n100000_k2 | 2.268 | 16.995 | 7.49x | 2.267 | 16.993 | 7.49x |
-| balanced_accuracy_n100000_k2 | 0.229 | 6.777 | 29.55x | 0.229 | 6.776 | 29.55x |
-| matthews_n100000_k2 | 0.232 | 13.452 | 57.90x | 0.232 | 13.451 | 57.89x |
-| cohen_kappa_n100000_k2 | 0.232 | 6.606 | 28.45x | 0.232 | 6.604 | 28.45x |
-| mse_n100000_k2 | 0.031 | 0.226 | 7.24x | 0.031 | 0.226 | 7.24x |
-| mae_n100000_k2 | 0.031 | 0.226 | 7.39x | 0.031 | 0.226 | 7.39x |
-| median_ae_n100000_k2 | 0.323 | 1.155 | 3.58x | 0.335 | 1.155 | 3.45x |
-| r2_n100000_k2 | 0.078 | 0.355 | 4.58x | 0.078 | 0.355 | 4.58x |
-| confusion_matrix_n100000_k10 | 0.191 | 6.722 | 35.24x | 0.191 | 6.719 | 35.23x |
-| accuracy_n100000_k10 | 0.012 | 2.316 | 195.29x | 0.012 | 2.315 | 195.27x |
-| precision_recall_f1_macro_n100000_k10 | 0.189 | 8.274 | 43.82x | 0.189 | 8.273 | 43.82x |
-| classification_report_n100000_k10 | 0.189 | 18.387 | 97.04x | 0.189 | 18.385 | 97.03x |
-| roc_auc_ovr_macro_n100000_k10 | 14.801 | 138.136 | 9.33x | 14.800 | 138.112 | 9.33x |
-| balanced_accuracy_n100000_k10 | 0.195 | 6.540 | 33.48x | 0.195 | 6.539 | 33.47x |
-| matthews_n100000_k10 | 0.190 | 13.687 | 72.03x | 0.190 | 13.685 | 72.02x |
-| cohen_kappa_n100000_k10 | 0.191 | 6.582 | 34.55x | 0.190 | 6.581 | 34.55x |
-| mse_n100000_k10 | 0.031 | 0.227 | 7.30x | 0.031 | 0.227 | 7.30x |
-| mae_n100000_k10 | 0.030 | 0.222 | 7.42x | 0.030 | 0.222 | 7.42x |
-| median_ae_n100000_k10 | 0.346 | 1.111 | 3.21x | 0.375 | 1.111 | 2.97x |
-| r2_n100000_k10 | 0.077 | 0.348 | 4.55x | 0.077 | 0.348 | 4.55x |
-| confusion_matrix_n1000000_k2 | 2.314 | 63.068 | 27.26x | 2.314 | 63.062 | 27.26x |
-| accuracy_n1000000_k2 | 0.121 | 20.853 | 171.93x | 0.121 | 20.851 | 171.92x |
-| precision_recall_f1_macro_n1000000_k2 | 2.285 | 69.635 | 30.47x | 2.285 | 69.624 | 30.47x |
-| classification_report_n1000000_k2 | 2.277 | 140.998 | 61.91x | 2.277 | 140.970 | 61.91x |
-| roc_auc_binary_n1000000_k2 | 35.921 | 192.620 | 5.36x | 35.917 | 192.597 | 5.36x |
-| balanced_accuracy_n1000000_k2 | 2.306 | 62.856 | 27.25x | 2.306 | 62.831 | 27.25x |
-| matthews_n1000000_k2 | 2.326 | 127.207 | 54.69x | 2.326 | 127.196 | 54.68x |
-| cohen_kappa_n1000000_k2 | 2.243 | 63.054 | 28.11x | 2.243 | 63.046 | 28.11x |
-| mse_n1000000_k2 | 0.309 | 1.568 | 5.07x | 0.309 | 1.567 | 5.07x |
-| mae_n1000000_k2 | 0.301 | 1.562 | 5.19x | 0.301 | 1.562 | 5.19x |
-| median_ae_n1000000_k2 | 3.285 | 9.757 | 2.97x | 3.370 | 9.755 | 2.89x |
-| r2_n1000000_k2 | 0.772 | 2.550 | 3.30x | 0.772 | 2.550 | 3.30x |
-| confusion_matrix_n1000000_k10 | 1.809 | 60.111 | 33.22x | 1.809 | 60.086 | 33.21x |
-| accuracy_n1000000_k10 | 0.122 | 20.691 | 169.83x | 0.122 | 20.688 | 169.82x |
-| precision_recall_f1_macro_n1000000_k10 | 1.813 | 72.442 | 39.95x | 1.813 | 72.433 | 39.95x |
-| classification_report_n1000000_k10 | 1.803 | 152.271 | 84.44x | 1.803 | 152.260 | 84.44x |
-| balanced_accuracy_n1000000_k10 | 1.809 | 62.563 | 34.59x | 1.809 | 62.556 | 34.59x |
-| matthews_n1000000_k10 | 1.801 | 128.996 | 71.62x | 1.801 | 128.972 | 71.61x |
-| cohen_kappa_n1000000_k10 | 1.810 | 62.688 | 34.63x | 1.810 | 62.686 | 34.63x |
-| mse_n1000000_k10 | 0.320 | 1.625 | 5.07x | 0.320 | 1.624 | 5.07x |
-| mae_n1000000_k10 | 0.311 | 1.619 | 5.21x | 0.311 | 1.619 | 5.21x |
-| median_ae_n1000000_k10 | 3.644 | 9.788 | 2.69x | 3.883 | 9.786 | 2.52x |
-| r2_n1000000_k10 | 0.770 | 2.533 | 3.29x | 0.770 | 2.532 | 3.29x |
+| confusion_matrix_n1000_k2 | 0.004 | 1.014 | 236.90x | 0.004 | 1.014 | 236.92x |
+| accuracy_n1000_k2 | 0.000 | 0.539 | 4035.91x | 0.000 | 0.539 | 4035.97x |
+| precision_recall_f1_macro_n1000_k2 | 0.005 | 1.830 | 368.74x | 0.005 | 1.830 | 368.74x |
+| classification_report_n1000_k2 | 0.007 | 7.015 | 964.88x | 0.007 | 7.015 | 964.93x |
+| roc_auc_binary_n1000_k2 | 0.017 | 1.955 | 112.74x | 0.017 | 1.955 | 112.66x |
+| balanced_accuracy_n1000_k2 | 0.004 | 1.073 | 242.81x | 0.004 | 1.073 | 242.75x |
+| matthews_n1000_k2 | 0.004 | 2.037 | 468.08x | 0.004 | 2.037 | 468.07x |
+| cohen_kappa_n1000_k2 | 0.004 | 1.091 | 250.85x | 0.004 | 1.091 | 250.83x |
+| mse_n1000_k2 | 0.000 | 0.308 | 627.45x | 0.000 | 0.307 | 627.40x |
+| mae_n1000_k2 | 0.000 | 0.306 | 625.81x | 0.000 | 0.306 | 625.76x |
+| median_ae_n1000_k2 | 0.005 | 0.325 | 59.46x | 0.005 | 0.325 | 59.45x |
+| r2_n1000_k2 | 0.001 | 0.376 | 314.78x | 0.001 | 0.376 | 314.79x |
+| confusion_matrix_n1000_k10 | 0.005 | 0.998 | 216.46x | 0.005 | 0.998 | 216.45x |
+| accuracy_n1000_k10 | 0.000 | 0.532 | 3974.74x | 0.000 | 0.532 | 3974.53x |
+| precision_recall_f1_macro_n1000_k10 | 0.006 | 1.837 | 315.88x | 0.006 | 1.837 | 315.90x |
+| classification_report_n1000_k10 | 0.012 | 7.077 | 610.72x | 0.012 | 7.077 | 610.69x |
+| roc_auc_ovr_macro_n1000_k10 | 0.514 | 9.901 | 19.24x | 0.514 | 9.900 | 19.24x |
+| balanced_accuracy_n1000_k10 | 0.005 | 1.058 | 203.13x | 0.005 | 1.058 | 203.13x |
+| matthews_n1000_k10 | 0.005 | 2.064 | 399.33x | 0.005 | 2.064 | 399.33x |
+| cohen_kappa_n1000_k10 | 0.006 | 1.115 | 193.09x | 0.006 | 1.115 | 193.10x |
+| mse_n1000_k10 | 0.000 | 0.308 | 636.79x | 0.000 | 0.308 | 636.73x |
+| mae_n1000_k10 | 0.000 | 0.309 | 638.23x | 0.000 | 0.309 | 638.23x |
+| median_ae_n1000_k10 | 0.006 | 0.320 | 56.31x | 0.006 | 0.320 | 56.31x |
+| r2_n1000_k10 | 0.001 | 0.379 | 316.89x | 0.001 | 0.379 | 316.87x |
+| confusion_matrix_n100000_k2 | 0.460 | 10.923 | 23.77x | 0.460 | 10.922 | 23.77x |
+| accuracy_n100000_k2 | 0.012 | 3.800 | 308.47x | 0.012 | 3.800 | 308.45x |
+| precision_recall_f1_macro_n100000_k2 | 0.460 | 12.581 | 27.32x | 0.460 | 12.579 | 27.32x |
+| classification_report_n100000_k2 | 0.463 | 27.779 | 60.05x | 0.463 | 27.777 | 60.05x |
+| roc_auc_binary_n100000_k2 | 4.299 | 27.428 | 6.38x | 4.298 | 27.423 | 6.38x |
+| balanced_accuracy_n100000_k2 | 0.459 | 11.124 | 24.23x | 0.459 | 11.123 | 24.23x |
+| matthews_n100000_k2 | 0.458 | 22.061 | 48.13x | 0.458 | 22.058 | 48.13x |
+| cohen_kappa_n100000_k2 | 0.456 | 11.090 | 24.34x | 0.456 | 11.089 | 24.34x |
+| mse_n100000_k2 | 0.046 | 0.474 | 10.42x | 0.046 | 0.474 | 10.42x |
+| mae_n100000_k2 | 0.045 | 0.466 | 10.34x | 0.045 | 0.465 | 10.34x |
+| median_ae_n100000_k2 | 0.698 | 1.820 | 2.61x | 0.719 | 1.820 | 2.53x |
+| r2_n100000_k2 | 0.110 | 0.722 | 6.56x | 0.110 | 0.722 | 6.56x |
+| confusion_matrix_n100000_k10 | 0.492 | 10.972 | 22.29x | 0.492 | 10.968 | 22.28x |
+| accuracy_n100000_k10 | 0.013 | 3.820 | 300.59x | 0.013 | 3.819 | 300.54x |
+| precision_recall_f1_macro_n100000_k10 | 0.493 | 13.109 | 26.57x | 0.493 | 13.108 | 26.57x |
+| classification_report_n100000_k10 | 0.500 | 30.014 | 60.02x | 0.500 | 30.012 | 60.02x |
+| roc_auc_ovr_macro_n100000_k10 | 35.076 | 221.562 | 6.32x | 35.071 | 221.546 | 6.32x |
+| balanced_accuracy_n100000_k10 | 0.493 | 10.960 | 22.23x | 0.493 | 10.960 | 22.23x |
+| matthews_n100000_k10 | 0.493 | 22.609 | 45.87x | 0.493 | 22.607 | 45.87x |
+| cohen_kappa_n100000_k10 | 0.494 | 10.964 | 22.21x | 0.494 | 10.964 | 22.21x |
+| mse_n100000_k10 | 0.045 | 0.474 | 10.43x | 0.045 | 0.474 | 10.43x |
+| mae_n100000_k10 | 0.045 | 0.463 | 10.32x | 0.045 | 0.463 | 10.32x |
+| median_ae_n100000_k10 | 0.698 | 1.820 | 2.61x | 0.744 | 1.819 | 2.45x |
+| r2_n100000_k10 | 0.110 | 0.718 | 6.53x | 0.110 | 0.718 | 6.53x |
+| confusion_matrix_n1000000_k2 | 4.603 | 101.549 | 22.06x | 4.603 | 101.542 | 22.06x |
+| accuracy_n1000000_k2 | 0.134 | 33.431 | 249.79x | 0.134 | 33.429 | 249.78x |
+| precision_recall_f1_macro_n1000000_k2 | 4.603 | 109.037 | 23.69x | 4.603 | 109.018 | 23.68x |
+| classification_report_n1000000_k2 | 4.619 | 212.670 | 46.04x | 4.620 | 212.645 | 46.03x |
+| roc_auc_binary_n1000000_k2 | 56.994 | 293.028 | 5.14x | 56.994 | 292.990 | 5.14x |
+| balanced_accuracy_n1000000_k2 | 4.600 | 100.675 | 21.89x | 4.599 | 100.643 | 21.88x |
+| matthews_n1000000_k2 | 4.602 | 200.919 | 43.66x | 4.602 | 200.890 | 43.65x |
+| cohen_kappa_n1000000_k2 | 4.606 | 100.544 | 21.83x | 4.605 | 100.531 | 21.83x |
+| mse_n1000000_k2 | 0.452 | 2.447 | 5.41x | 0.452 | 2.446 | 5.41x |
+| mae_n1000000_k2 | 0.452 | 2.407 | 5.33x | 0.452 | 2.407 | 5.33x |
+| median_ae_n1000000_k2 | 6.437 | 14.440 | 2.24x | 6.517 | 14.438 | 2.22x |
+| r2_n1000000_k2 | 1.105 | 4.412 | 3.99x | 1.105 | 4.410 | 3.99x |
+| confusion_matrix_n1000000_k10 | 4.909 | 100.581 | 20.49x | 4.909 | 100.558 | 20.49x |
+| accuracy_n1000000_k10 | 0.136 | 33.479 | 246.36x | 0.136 | 33.464 | 246.28x |
+| precision_recall_f1_macro_n1000000_k10 | 4.910 | 115.227 | 23.47x | 4.909 | 115.217 | 23.47x |
+| classification_report_n1000000_k10 | 4.913 | 237.443 | 48.33x | 4.913 | 237.424 | 48.32x |
+| balanced_accuracy_n1000000_k10 | 4.908 | 101.116 | 20.60x | 4.907 | 101.106 | 20.60x |
+| matthews_n1000000_k10 | 4.911 | 209.850 | 42.73x | 4.910 | 209.823 | 42.73x |
+| cohen_kappa_n1000000_k10 | 4.908 | 101.168 | 20.61x | 4.908 | 101.160 | 20.61x |
+| mse_n1000000_k10 | 0.443 | 2.530 | 5.71x | 0.443 | 2.530 | 5.71x |
+| mae_n1000000_k10 | 0.447 | 2.502 | 5.60x | 0.446 | 2.502 | 5.60x |
+| median_ae_n1000000_k10 | 6.290 | 14.714 | 2.34x | 6.346 | 14.712 | 2.32x |
+| r2_n1000000_k10 | 1.122 | 4.192 | 3.74x | 1.122 | 4.191 | 3.74x |
 
 ratio > 1 means Lodestar is faster. cpu is the merge gate for this branch
 (docs/guides/performance.md): every operation, every size, must be >= 1x.
@@ -4289,32 +4289,32 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-persistence
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'tokenizers': '0.23.2', 'sentencepiece': '0.2.2', 'scikit-learn': '1.9.1', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu | C# bytes | Py bytes |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| vocab_txt | 3.309 | 5.875 | 1.78x | 3.838 | 5.875 | 1.53x | 228,891 | 228,891 |
-| tokenizer_json_wordpiece | 7.629 | 9.448 | 1.24x | 7.978 | 9.447 | 1.18x | 706,526 | 706,526 |
-| tokenizer_json_unigram | 7.604 | 28.637 | 3.77x | 7.886 | 28.633 | 3.63x | 1,990,038 | 1,990,038 |
-| spiece_model | 4.941 | 19.105 | 3.87x | 5.194 | 19.105 | 3.68x | 533,084 | 533,084 |
-| tfidf_save | 1.205 | 1.541 | 1.28x | 1.234 | 1.541 | 1.25x | 581,787 | 591,922 |
-| tfidf_load | 3.434 | 2.677 | 0.78x | 3.620 | 2.677 | 0.74x | 581,787 | 591,922 |
-| embedding_index_save | 1.964 | 0.892 | 0.45x | 2.228 | 0.892 | 0.40x | 20,589,007 | 15,360,128 |
-| embedding_index_save_file | 74.879 | 54.838 | 0.73x | 7.964 | 4.267 | 0.54x | 20,589,007 | 15,360,128 |
-| embedding_index_load | 3.149 | 0.575 | 0.18x | 3.403 | 0.575 | 0.17x | 20,589,007 | 15,360,128 |
-| embedding_index_load_file | 3.129 | 0.439 | 0.14x | 3.393 | 0.439 | 0.13x | 20,589,007 | 15,360,128 |
-| embedding_index_load_memory | 2.508 | 0.572 | 0.23x | 2.667 | 0.572 | 0.21x | 20,589,007 | 15,360,128 |
-| embedding_index_ingest_npy | 0.984 | 0.574 | 0.58x | 1.179 | 0.574 | 0.49x | 15,360,128 | 15,360,128 |
-| embedding_index_view_floor | 0.000 | 0.000 | 63.29x | 0.000 | 0.000 | 63.29x | 20,589,007 | 15,360,128 |
-| embedding_index_save_gzip | 296.863 | 417.457 | 1.41x | 299.061 | 417.426 | 1.40x | 15,250,490 | 14,022,374 |
-| embedding_index_load_gzip | 48.424 | 48.765 | 1.01x | 48.722 | 48.761 | 1.00x | 15,250,490 | 14,022,374 |
+| vocab_txt | 5.112 | 9.896 | 1.94x | 5.463 | 9.895 | 1.81x | 228,891 | 228,891 |
+| tokenizer_json_wordpiece | 12.061 | 16.085 | 1.33x | 12.343 | 16.084 | 1.30x | 706,526 | 706,526 |
+| tokenizer_json_unigram | 13.886 | 39.621 | 2.85x | 14.217 | 39.616 | 2.79x | 1,990,038 | 1,990,038 |
+| spiece_model | 7.948 | 29.742 | 3.74x | 8.215 | 29.740 | 3.62x | 533,084 | 533,084 |
+| tfidf_save | 1.483 | 2.332 | 1.57x | 1.501 | 2.332 | 1.55x | 581,787 | 591,922 |
+| tfidf_load | 4.677 | 4.134 | 0.88x | 4.880 | 4.134 | 0.85x | 581,787 | 591,922 |
+| embedding_index_save | 4.338 | 1.508 | 0.35x | 4.538 | 1.508 | 0.33x | 20,589,007 | 15,360,128 |
+| embedding_index_save_file | 50.009 | 37.386 | 0.75x | 10.874 | 5.065 | 0.47x | 20,589,007 | 15,360,128 |
+| embedding_index_load | 5.685 | 1.359 | 0.24x | 6.052 | 1.359 | 0.22x | 20,589,007 | 15,360,128 |
+| embedding_index_load_file | 6.483 | 0.957 | 0.15x | 6.867 | 0.955 | 0.14x | 20,589,007 | 15,360,128 |
+| embedding_index_load_memory | 4.497 | 1.384 | 0.31x | 4.781 | 1.383 | 0.29x | 20,589,007 | 15,360,128 |
+| embedding_index_ingest_npy | 1.463 | 1.436 | 0.98x | 1.785 | 1.436 | 0.80x | 15,360,128 | 15,360,128 |
+| embedding_index_view_floor | 0.000 | 0.001 | 81.30x | 0.000 | 0.001 | 81.31x | 20,589,007 | 15,360,128 |
+| embedding_index_save_gzip | 409.471 | 555.195 | 1.36x | 409.398 | 555.123 | 1.36x | 15,250,490 | 14,022,374 |
+| embedding_index_load_gzip | 70.827 | 66.729 | 0.94x | 70.796 | 66.719 | 0.94x | 15,250,490 | 14,022,374 |
 
 ratio > 1 means Lodestar is faster. cpu is the honest one: elapsed time
 hides work .NET does on background GC threads; CPython is single-threaded.
@@ -4325,50 +4325,50 @@ carries none, and the two columns then disappear rather than read zero.
 
 ### compare-splitters
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'scikit-learn': '1.9.1', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu |
 |:---|---:|---:|---:|---:|---:|---:|
-| kfold_n10000 | 0.042 | 0.061 | 1.46x | 0.042 | 0.061 | 1.46x |
-| stratified_n10000 | 0.092 | 0.420 | 4.55x | 0.092 | 0.420 | 4.55x |
-| traintest_n10000 | 0.003 | 0.100 | 33.84x | 0.003 | 0.100 | 33.79x |
-| kfold_seeded_n10000 | 0.174 | 0.409 | 2.34x | 0.174 | 0.409 | 2.34x |
-| stratified_seeded_n10000 | 0.173 | 0.835 | 4.84x | 0.173 | 0.835 | 4.84x |
-| traintest_seeded_n10000 | 0.038 | 0.226 | 5.90x | 0.038 | 0.226 | 5.90x |
-| stratified_traintest_n10000 | 0.500 | 1.522 | 3.04x | 0.500 | 1.522 | 3.04x |
-| group_kfold_n10000 | 0.062 | 0.306 | 4.93x | 0.062 | 0.306 | 4.93x |
-| stratified_group_kfold_n10000 | 0.130 | 14.471 | 111.04x | 0.130 | 14.470 | 111.02x |
-| timeseries_n10000 | 0.000 | 0.007 | 90.84x | 0.000 | 0.007 | 90.84x |
-| repeated_kfold_n10000 | 0.690 | 1.237 | 1.79x | 0.690 | 1.237 | 1.79x |
-| kfold_n100000 | 0.684 | 1.879 | 2.75x | 0.777 | 1.879 | 2.42x |
-| stratified_n100000 | 1.171 | 4.566 | 3.90x | 1.282 | 4.565 | 3.56x |
-| traintest_n100000 | 0.154 | 0.206 | 1.34x | 0.154 | 0.206 | 1.33x |
-| kfold_seeded_n100000 | 2.663 | 5.135 | 1.93x | 2.783 | 5.135 | 1.85x |
-| stratified_seeded_n100000 | 3.122 | 7.848 | 2.51x | 3.239 | 7.848 | 2.42x |
-| traintest_seeded_n100000 | 1.559 | 1.127 | 0.72x | 1.586 | 1.127 | 0.71x |
-| stratified_traintest_n100000 | 6.260 | 13.758 | 2.20x | 6.326 | 13.757 | 2.17x |
-| group_kfold_n100000 | 0.843 | 4.276 | 5.07x | 0.932 | 4.276 | 4.59x |
-| stratified_group_kfold_n100000 | 1.555 | 142.592 | 91.69x | 1.649 | 142.573 | 86.45x |
-| timeseries_n100000 | 0.000 | 0.029 | 372.46x | 0.000 | 0.029 | 372.47x |
-| repeated_kfold_n100000 | 7.300 | 14.015 | 1.92x | 7.412 | 14.014 | 1.89x |
-| kfold_n1000000 | 5.262 | 11.409 | 2.17x | 5.666 | 11.407 | 2.01x |
-| stratified_n1000000 | 11.085 | 44.144 | 3.98x | 11.540 | 44.141 | 3.82x |
-| traintest_n1000000 | 0.313 | 1.172 | 3.75x | 0.353 | 1.172 | 3.32x |
-| kfold_seeded_n1000000 | 27.516 | 44.021 | 1.60x | 28.363 | 44.016 | 1.55x |
-| stratified_seeded_n1000000 | 35.202 | 74.213 | 2.11x | 36.510 | 74.206 | 2.03x |
-| traintest_seeded_n1000000 | 15.437 | 10.082 | 0.65x | 15.577 | 10.080 | 0.65x |
-| stratified_traintest_n1000000 | 74.531 | 147.843 | 1.98x | 74.747 | 147.834 | 1.98x |
-| group_kfold_n1000000 | 7.787 | 34.980 | 4.49x | 8.257 | 34.973 | 4.24x |
-| stratified_group_kfold_n1000000 | 16.695 | 1454.660 | 87.13x | 17.740 | 1454.542 | 81.99x |
-| timeseries_n1000000 | 0.000 | 0.245 | 3897.22x | 0.000 | 0.245 | 3896.96x |
-| repeated_kfold_n1000000 | 78.297 | 135.254 | 1.73x | 80.046 | 135.226 | 1.69x |
+| kfold_n10000 | 0.092 | 0.113 | 1.23x | 0.092 | 0.113 | 1.23x |
+| stratified_n10000 | 0.180 | 0.884 | 4.91x | 0.180 | 0.884 | 4.91x |
+| traintest_n10000 | 0.005 | 0.239 | 50.65x | 0.005 | 0.239 | 50.64x |
+| kfold_seeded_n10000 | 0.308 | 0.670 | 2.17x | 0.308 | 0.670 | 2.17x |
+| stratified_seeded_n10000 | 0.437 | 1.483 | 3.40x | 0.437 | 1.483 | 3.40x |
+| traintest_seeded_n10000 | 0.174 | 0.525 | 3.01x | 0.174 | 0.525 | 3.01x |
+| stratified_traintest_n10000 | 0.669 | 2.756 | 4.12x | 0.669 | 2.756 | 4.12x |
+| group_kfold_n10000 | 0.129 | 0.603 | 4.67x | 0.129 | 0.603 | 4.67x |
+| stratified_group_kfold_n10000 | 0.245 | 32.000 | 130.50x | 0.245 | 31.997 | 130.49x |
+| timeseries_n10000 | 0.000 | 0.012 | 87.72x | 0.000 | 0.012 | 87.72x |
+| repeated_kfold_n10000 | 0.990 | 1.784 | 1.80x | 0.990 | 1.784 | 1.80x |
+| kfold_n100000 | 1.151 | 2.535 | 2.20x | 1.302 | 2.535 | 1.95x |
+| stratified_n100000 | 2.186 | 7.095 | 3.25x | 2.318 | 7.094 | 3.06x |
+| traintest_n100000 | 0.209 | 0.406 | 1.94x | 0.211 | 0.406 | 1.93x |
+| kfold_seeded_n100000 | 3.532 | 6.906 | 1.96x | 3.685 | 6.906 | 1.87x |
+| stratified_seeded_n100000 | 4.600 | 11.395 | 2.48x | 4.776 | 11.393 | 2.39x |
+| traintest_seeded_n100000 | 2.058 | 2.004 | 0.97x | 2.102 | 2.004 | 0.95x |
+| stratified_traintest_n100000 | 8.087 | 23.747 | 2.94x | 8.185 | 23.745 | 2.90x |
+| group_kfold_n100000 | 1.588 | 6.778 | 4.27x | 1.722 | 6.778 | 3.94x |
+| stratified_group_kfold_n100000 | 2.604 | 323.799 | 124.35x | 2.744 | 323.776 | 118.00x |
+| timeseries_n100000 | 0.000 | 0.042 | 350.95x | 0.000 | 0.042 | 350.96x |
+| repeated_kfold_n100000 | 9.948 | 18.965 | 1.91x | 10.153 | 18.963 | 1.87x |
+| kfold_n1000000 | 9.377 | 17.311 | 1.85x | 9.940 | 17.310 | 1.74x |
+| stratified_n1000000 | 20.348 | 66.685 | 3.28x | 20.891 | 66.662 | 3.19x |
+| traintest_n1000000 | 0.481 | 2.069 | 4.30x | 0.554 | 2.069 | 3.74x |
+| kfold_seeded_n1000000 | 36.254 | 58.664 | 1.62x | 36.987 | 58.653 | 1.59x |
+| stratified_seeded_n1000000 | 47.931 | 109.014 | 2.27x | 49.174 | 109.003 | 2.22x |
+| traintest_seeded_n1000000 | 20.681 | 19.218 | 0.93x | 20.954 | 19.216 | 0.92x |
+| stratified_traintest_n1000000 | 93.697 | 234.430 | 2.50x | 94.239 | 234.399 | 2.49x |
+| group_kfold_n1000000 | 14.827 | 53.277 | 3.59x | 15.585 | 53.270 | 3.42x |
+| stratified_group_kfold_n1000000 | 27.405 | 3216.178 | 117.36x | 28.482 | 3215.802 | 112.91x |
+| timeseries_n1000000 | 0.000 | 0.328 | 3097.57x | 0.000 | 0.328 | 3097.93x |
+| repeated_kfold_n1000000 | 106.545 | 173.143 | 1.63x | 108.103 | 173.125 | 1.60x |
 
 ratio > 1 means Lodestar is faster. cpu is the honest one on both sides:
 elapsed time hides .NET's background GC threads, and numpy's BLAS
@@ -4378,38 +4378,38 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-stats
 
-_As of 2026-10-27, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'scipy': '1.18.1', 'statsmodels': '0.15.0', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu |
 |:---|---:|---:|---:|---:|---:|---:|
-| welch_t_n1000 | 0.003 | 0.334 | 122.14x | 0.003 | 0.334 | 122.11x |
-| mann_whitney_n1000 | 0.019 | 0.286 | 14.74x | 0.019 | 0.285 | 14.72x |
-| chi_square_n1000 | 0.000 | 0.139 | 1538.34x | 0.000 | 0.139 | 1538.25x |
-| fligner_n1000 | 0.039 | 0.312 | 8.07x | 0.039 | 0.311 | 8.07x |
-| anderson_ksamp_n1000 | 0.037 | 0.175 | 4.72x | 0.037 | 0.175 | 4.72x |
-| spearman_matrix_n1000 | 0.050 | 0.309 | 6.16x | 0.050 | 0.308 | 6.16x |
-| pointbiserial_n1000 | 0.006 | 0.241 | 38.62x | 0.006 | 0.241 | 38.62x |
-| welch_t_n10000 | 0.025 | 0.355 | 14.12x | 0.025 | 0.355 | 14.12x |
-| mann_whitney_n10000 | 0.288 | 1.549 | 5.37x | 0.288 | 1.549 | 5.37x |
-| chi_square_n10000 | 0.001 | 0.135 | 198.34x | 0.001 | 0.135 | 198.32x |
-| fligner_n10000 | 0.644 | 1.878 | 2.92x | 0.684 | 1.878 | 2.75x |
-| anderson_ksamp_n10000 | 0.959 | 2.364 | 2.47x | 1.017 | 2.364 | 2.33x |
-| spearman_matrix_n10000 | 0.896 | 2.748 | 3.07x | 0.923 | 2.748 | 2.98x |
-| pointbiserial_n10000 | 0.057 | 0.265 | 4.61x | 0.057 | 0.265 | 4.61x |
-| welch_t_n100000 | 0.253 | 0.580 | 2.29x | 0.253 | 0.580 | 2.29x |
-| mann_whitney_n100000 | 3.272 | 16.297 | 4.98x | 3.272 | 16.295 | 4.98x |
-| chi_square_n100000 | 0.008 | 0.144 | 18.27x | 0.008 | 0.144 | 18.27x |
-| fligner_n100000 | 7.911 | 20.249 | 2.56x | 8.385 | 20.247 | 2.41x |
-| anderson_ksamp_n100000 | 8.076 | 26.955 | 3.34x | 8.417 | 26.951 | 3.20x |
-| spearman_matrix_n100000 | 8.038 | 32.977 | 4.10x | 8.501 | 32.974 | 3.88x |
-| pointbiserial_n100000 | 0.881 | 0.680 | 0.77x | 0.889 | 2.713 | 3.05x |
+| welch_t_n1000 | 0.005 | 0.823 | 151.96x | 0.005 | 0.823 | 151.96x |
+| mann_whitney_n1000 | 0.031 | 0.748 | 24.50x | 0.031 | 0.748 | 24.50x |
+| chi_square_n1000 | 0.000 | 0.340 | 1673.73x | 0.000 | 0.340 | 1673.84x |
+| fligner_n1000 | 0.075 | 0.820 | 11.01x | 0.075 | 0.820 | 11.01x |
+| anderson_ksamp_n1000 | 0.167 | 0.396 | 2.37x | 0.167 | 0.396 | 2.37x |
+| spearman_matrix_n1000 | 0.094 | 0.931 | 9.90x | 0.094 | 0.931 | 9.90x |
+| pointbiserial_n1000 | 0.010 | 0.573 | 55.77x | 0.010 | 0.573 | 55.77x |
+| welch_t_n10000 | 0.052 | 0.872 | 16.88x | 0.052 | 0.872 | 16.88x |
+| mann_whitney_n10000 | 0.706 | 2.840 | 4.03x | 0.705 | 2.840 | 4.03x |
+| chi_square_n10000 | 0.001 | 0.349 | 254.72x | 0.001 | 0.349 | 254.72x |
+| fligner_n10000 | 1.405 | 3.250 | 2.31x | 1.471 | 3.250 | 2.21x |
+| anderson_ksamp_n10000 | 2.034 | 4.021 | 1.98x | 2.156 | 4.020 | 1.86x |
+| spearman_matrix_n10000 | 2.199 | 4.781 | 2.17x | 2.276 | 4.780 | 2.10x |
+| pointbiserial_n10000 | 0.099 | 0.646 | 6.52x | 0.099 | 0.646 | 6.52x |
+| welch_t_n100000 | 0.517 | 1.246 | 2.41x | 0.517 | 1.245 | 2.41x |
+| mann_whitney_n100000 | 7.745 | 28.716 | 3.71x | 7.744 | 28.714 | 3.71x |
+| chi_square_n100000 | 0.014 | 0.366 | 26.62x | 0.014 | 0.366 | 26.62x |
+| fligner_n100000 | 14.486 | 32.957 | 2.28x | 14.902 | 32.955 | 2.21x |
+| anderson_ksamp_n100000 | 15.603 | 44.008 | 2.82x | 15.995 | 44.005 | 2.75x |
+| spearman_matrix_n100000 | 18.078 | 54.171 | 3.00x | 18.500 | 54.168 | 2.93x |
+| pointbiserial_n100000 | 1.288 | 1.440 | 1.12x | 1.302 | 5.743 | 4.41x |
 
 ratio > 1 means Lodestar is faster. cpu is the honest one on both sides:
 elapsed time hides .NET's background GC threads, and numpy's BLAS
@@ -4524,37 +4524,37 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-transformers
 
-_As of 2026-10-26, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
+_As of 2026-10-25, measured at commit `6dd69a3f07ee838a1a1aa90df3d1115b7a27fb90`._
 
 ```text
 Python: {'scikit-learn': '1.9.1', 'numpy': '2.5.3'} (py 3.12.15)
-C#:     Lodestar on .NET 10.0.14
+C#:     Lodestar on .NET 10.0.13
 ```
 
 <!-- markdownlint-disable MD060 -->
 
 | operation | C# ms | Py ms | wall | C# cpu | Py cpu | cpu |
 |:---|---:|---:|---:|---:|---:|---:|
-| normalize_n10000 | 0.267 | 0.461 | 1.72x | 0.270 | 0.461 | 1.71x |
-| polynomial_n10000 | 0.732 | 1.017 | 1.39x | 0.737 | 1.017 | 1.38x |
-| kbins_fit_n10000 | 1.455 | 2.622 | 1.80x | 1.455 | 2.621 | 1.80x |
-| kbins_n10000 | 0.727 | 4.452 | 6.12x | 0.830 | 4.452 | 5.37x |
-| quantile_fit_n10000 | 1.543 | 3.779 | 2.45x | 1.543 | 3.778 | 2.45x |
-| quantile_n10000 | 1.806 | 1.693 | 0.94x | 1.809 | 1.693 | 0.94x |
-| power_fit_n10000 | 6.155 | 135.810 | 22.06x | 6.160 | 135.810 | 22.05x |
-| power_n10000 | 1.538 | 1.516 | 0.99x | 1.540 | 1.516 | 0.98x |
-| knn_impute_n10000 | 7.360 | 22.407 | 3.04x | 7.359 | 89.358 | 12.14x |
-| label_n10000 | 1.161 | 0.765 | 0.66x | 1.161 | 0.765 | 0.66x |
-| normalize_n100000 | 1.398 | 1.834 | 1.31x | 1.770 | 1.834 | 1.04x |
-| polynomial_n100000 | 2.713 | 7.050 | 2.60x | 3.321 | 7.049 | 2.12x |
-| kbins_fit_n100000 | 14.699 | 8.168 | 0.56x | 15.509 | 8.167 | 0.53x |
-| kbins_n100000 | 6.579 | 12.315 | 1.87x | 7.334 | 12.313 | 1.68x |
-| quantile_fit_n100000 | 15.046 | 18.144 | 1.21x | 15.791 | 18.142 | 1.15x |
-| quantile_n100000 | 16.740 | 14.658 | 0.88x | 17.160 | 14.657 | 0.85x |
-| power_fit_n100000 | 65.505 | 916.508 | 13.99x | 68.343 | 916.373 | 13.41x |
-| power_n100000 | 14.129 | 10.075 | 0.71x | 14.565 | 10.074 | 0.69x |
-| knn_impute_n100000 | 7.349 | 19.307 | 2.63x | 7.347 | 77.056 | 10.49x |
-| label_n100000 | 15.429 | 7.159 | 0.46x | 15.728 | 7.158 | 0.46x |
+| normalize_n10000 | 0.270 | 0.465 | 1.72x | 0.273 | 0.465 | 1.70x |
+| polynomial_n10000 | 0.737 | 1.032 | 1.40x | 0.742 | 1.032 | 1.39x |
+| kbins_fit_n10000 | 1.450 | 2.622 | 1.81x | 1.450 | 2.622 | 1.81x |
+| kbins_n10000 | 0.722 | 4.468 | 6.18x | 0.815 | 4.467 | 5.48x |
+| quantile_fit_n10000 | 1.543 | 3.797 | 2.46x | 1.543 | 3.796 | 2.46x |
+| quantile_n10000 | 1.838 | 1.702 | 0.93x | 1.842 | 1.702 | 0.92x |
+| power_fit_n10000 | 6.187 | 135.365 | 21.88x | 6.190 | 135.343 | 21.87x |
+| power_n10000 | 1.545 | 1.518 | 0.98x | 1.549 | 1.518 | 0.98x |
+| knn_impute_n10000 | 7.351 | 23.650 | 3.22x | 7.350 | 94.270 | 12.83x |
+| label_n10000 | 1.155 | 0.764 | 0.66x | 1.156 | 0.764 | 0.66x |
+| normalize_n100000 | 1.423 | 1.859 | 1.31x | 1.799 | 1.859 | 1.03x |
+| polynomial_n100000 | 2.875 | 7.192 | 2.50x | 3.515 | 7.191 | 2.05x |
+| kbins_fit_n100000 | 14.854 | 8.270 | 0.56x | 15.666 | 8.270 | 0.53x |
+| kbins_n100000 | 6.545 | 12.597 | 1.92x | 7.223 | 12.596 | 1.74x |
+| quantile_fit_n100000 | 15.051 | 18.098 | 1.20x | 15.798 | 18.097 | 1.15x |
+| quantile_n100000 | 17.013 | 14.897 | 0.88x | 17.406 | 14.896 | 0.86x |
+| power_fit_n100000 | 67.106 | 917.186 | 13.67x | 69.896 | 917.142 | 13.12x |
+| power_n100000 | 14.163 | 10.071 | 0.71x | 14.613 | 10.071 | 0.69x |
+| knn_impute_n100000 | 7.367 | 19.384 | 2.63x | 7.366 | 77.267 | 10.49x |
+| label_n100000 | 15.419 | 7.292 | 0.47x | 15.752 | 7.292 | 0.46x |
 
 ratio > 1 means Lodestar is faster. cpu is the honest one on both sides:
 elapsed time hides .NET's background GC threads, and numpy's BLAS
