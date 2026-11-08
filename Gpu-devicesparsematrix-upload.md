@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Gpu is **0.2.0** — read [its documentation](Gpu-0.2.0-gpu-kernels).
+
 [Home](Home) › [Gpu](Gpu) › [GPU kernels](Gpu-compute)
 
 # DeviceSparseMatrix.Upload
