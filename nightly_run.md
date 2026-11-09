@@ -1,6 +1,6 @@
 # Nightly benchmark run
 
-<!-- nightly-baseline: 14b043ca871a992efb802a8f505c531cba268731 -->
+<!-- nightly-baseline: 3dc12cb55643ed5d23038116d508c7210d9ff247 -->
 <!-- nightly-owed: TiledCosineTopKBenchmarks TiledSparseDenseProductBenchmarks -->
 <!-- nightly-cut: TiledCosineTopKBenchmarks TiledSparseDenseProductBenchmarks -->
 
@@ -16,8 +16,8 @@ against a baseline measured in the same run, on the same VM, in the same minute,
 
 ## This run
 
-- Commit: `14b043ca871a992efb802a8f505c531cba268731`
-- Previous run: `14b043ca871a992efb802a8f505c531cba268731`
+- Commit: `3dc12cb55643ed5d23038116d508c7210d9ff247`
+- Previous run: `3dc12cb55643ed5d23038116d508c7210d9ff247`
 - Runner: Linux / X64 (GitHub hosted)
 
 ## Asked for last
