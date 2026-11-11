@@ -92,9 +92,9 @@ keeps the size of that last step.
 | [`NelsonAalen`](Survival-nelsonaalen) | The cumulative hazard function. |
 | [`NelsonAalenCurve`](Survival-nelsonaalencurve) | What it returns: the accumulated hazard and its steps. |
 | [`PairwiseLogRankResult`](Survival-pairwiselogrankresult) | One pair of groups from the pairwise test. |
-| [`ParametricFit`](Survival-parametricfit) | What a parametric fit returns: the parameter table and the fitted curves. |
 | [`ParametricModel`](Survival-parametricmodel) | Which parametric model runs. |
 | [`ParametricOptions`](Survival-parametricoptions) | The level, the iteration budget and the piecewise breakpoints a parametric fit takes. |
+| [`ParametricSummary`](Survival-parametricsummary) | What a parametric fit returns: the parameter table and the fitted curves. |
 | [`ParametricSurvival`](Survival-parametricsurvival) | lifelines' six parametric fitters, right-, left- and interval-censored. |
 | [`RestrictedMeanResult`](Survival-restrictedmeanresult) | The restricted mean survival time and its variance. |
 | [`SurvivalCurve`](Survival-survivalcurve) | What the Breslow-Fleming-Harrington estimator returns: the estimate, its bounds and its steps. |

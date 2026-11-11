@@ -3,7 +3,7 @@
 
 [Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
 
-# ParametricFit.Survival
+# ParametricSummary.Survival
 
 The fitted survival function at given times: lifelines' `survival_function_at_times`.
 
@@ -25,15 +25,15 @@ using Lodestar.Survival;
 double[] months = [5, 8, 12, 3, 15, 9, 20, 6, 11, 14];
 bool[] died = [true, true, false, true, true, true, false, true, true, false];
 
-ParametricFit fit = ParametricSurvival.Fit(ParametricModel.Weibull, months, died);
+ParametricSummary fit = ParametricSurvival.Fit(months, died, ParametricModel.Weibull);
 
 double atTen = Math.Round(fit.Survival([10.0])[0], 6);   // => 0.556323
 ```
 
 **Remarks** — the curve is defined at every time, past the last duration too, which is where it is
 least to be trusted: the model's shape, not the data, says what happens there.
-[`SurvivalBounds`](Survival-parametricfit-survivalbounds) gives its interval.
+[`SurvivalBounds`](Survival-parametricsummary-survivalbounds) gives its interval.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`ParametricFit`](Survival-parametricfit), [`ParametricFit.CumulativeHazard`](Survival-parametricfit-cumulativehazard).
+**See also** — [`ParametricSummary`](Survival-parametricsummary), [`ParametricSummary.CumulativeHazard`](Survival-parametricsummary-cumulativehazard).

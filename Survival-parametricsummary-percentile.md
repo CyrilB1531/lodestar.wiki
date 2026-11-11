@@ -3,7 +3,7 @@
 
 [Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
 
-# ParametricFit.Percentile
+# ParametricSummary.Percentile
 
 The time by which the fitted survival falls to a level: lifelines' `percentile`.
 
@@ -27,7 +27,7 @@ using Lodestar.Survival;
 double[] months = [5, 8, 12, 3, 15, 9, 20, 6, 11, 14];
 bool[] died = [true, true, false, true, true, true, false, true, true, false];
 
-ParametricFit fit = ParametricSurvival.Fit(ParametricModel.Weibull, months, died);
+ParametricSummary fit = ParametricSurvival.Fit(months, died, ParametricModel.Weibull);
 
 double quarterLeft = Math.Round(fit.Percentile(0.25), 6);    // => 16.57602
 double median = Math.Round(fit.MedianSurvivalTime, 6);       // => 11.032146
@@ -40,4 +40,4 @@ its incomplete gamma function.
 
 **Applies to** — net10.0, netstandard2.0.
 
-**See also** — [`ParametricFit`](Survival-parametricfit), [`AftSummary.PredictPercentile`](Survival-aftsummary-predictpercentile).
+**See also** — [`ParametricSummary`](Survival-parametricsummary), [`AftSummary.PredictPercentile`](Survival-aftsummary-predictpercentile).
