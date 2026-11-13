@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Embeddings is **0.8.0** — read [its documentation](Embeddings-0.8.0-embeddings).
+
 [Home](Home) › [Embeddings](Embeddings) › [Tokenization](Embeddings-tokenization)
 
 # BatchEncoder
@@ -70,4 +73,5 @@ day.
 | [`BatchEncoder.Encode`](Embeddings-batchencoder-encode) | One string to ids, template applied. |
 | [`BatchEncoder.EncodeBatch`](Embeddings-batchencoder-encodebatch) | Many strings to one padded rectangle. |
 | [`BatchEncoder.EncodeAll`](Embeddings-batchencoder-encodeall) | Every text as its own row of ids, unpadded. |
+| [`BatchEncoder.WithDefaultMaxLength`](Embeddings-batchencoder-withdefaultmaxlength) | The same encoder, capped where it sets no `MaxLength` of its own. |
 | [`BatchEncoder.Pad`](Embeddings-batchencoder-pad) | A window of encoded rows, laid out as one rectangle. |
