@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Onnx is **0.1.1** — read [its documentation](Onnx-0.1.1-onnx).
-
 [Home](Home) › [Onnx](Onnx) › [ONNX inference](Onnx-inference)
 
 # OnnxTextEmbedder
@@ -28,9 +25,6 @@ batch and its sequence axis at more cells than one array holds, which no call co
 out ([#1427](https://github.com/CyrilB1531/lodestar/issues/1427)). A missing file,
 or one ONNX Runtime cannot read as a model, fails with its `OnnxRuntimeException`
 ([#1524](https://github.com/CyrilB1531/lodestar/issues/1524)).
-A sentence-transformers configuration it cannot take does not stop it opening: it is read only when one of the text
-overloads of [`EmbedBatch`](Onnx-onnxtextembedder-embedbatch), the only members that use it, first runs, and they refuse it
-([#1257](https://github.com/CyrilB1531/lodestar/issues/1257)).
 Constructing it loads the model, which is why this type is the one place in Lodestar that needs a
 file you supply.
 
@@ -42,16 +36,8 @@ is the longest input, in tokens, the model takes: its declared sequence axis whe
 the positions its position-embedding table can index, read from the graph once at construction
 (a RoBERTa-style table of 514 rows reads 512); null when it has neither. It too throws
 `ObjectDisposedException` after `Dispose`, where it answered from its cached value
-([#1552](https://github.com/CyrilB1531/lodestar/issues/1552)). It caps what
-[`EmbedBatch`](Onnx-onnxtextembedder-embedbatch) truncates to when `MaxLength` is left null: the
-length the configuration sentence-transformers reads for the model's Transformer module — the folder holding the
-model, or the `onnx/` it sits in, when a `modules.json` lists it there, at `""` in its own or under its name in its
-parent's — the first of the seven legacy names Python finds true, a `model_max_length` in its `tokenizer_args` or
-`processor_kwargs` over its `max_seq_length`, and a `max_length` or a `truncation` that cuts nothing in its
-`processing_kwargs`, its `text` and `common` buckets merged key by key, `common`'s winning, over both, read once, from
-the folder the model was opened from, when a text overload first needs it, else 256; its `do_lower_case` is read there too, and
-lowercases the texts [`EmbedBatch`](Onnx-onnxtextembedder-embedbatch) encodes
-([#1257](https://github.com/CyrilB1531/lodestar/issues/1257)).
+([#1552](https://github.com/CyrilB1531/lodestar/issues/1552)). It is what
+[`EmbedBatch`](Onnx-onnxtextembedder-embedbatch) truncates to when `MaxLength` is left null.
 
 **Example** — the shape of a call. It is not executed: see below.
 
