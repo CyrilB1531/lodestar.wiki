@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Extensions.VectorData is **0.1.0** — read [its documentation](ExtensionsVectorData-0.1.0-lodestarvectorstore).
-
 [Home](Home) › [ExtensionsVectorData](ExtensionsVectorData) › [Vector store](ExtensionsVectorData-store)
 
 # LodestarVectorStore.GetDynamicCollection
