@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **0.7.0** — read [its documentation](Text-0.7.0-quickstart).
-
 [Home](Home) › [Text](Text) › [Distances](Text-distances)
 
 # RatcliffObershelp
