@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Cluster is **0.2.0** — read [its documentation](Cluster-0.2.0-agglomerativeclustering).
+
 [Home](Home) › [Cluster](Cluster) › [Partitioning](Cluster-partitioning)
 
 # Linkage
