@@ -2,7 +2,7 @@
 
 # TrendTerms
 
-The deterministic terms a unit-root or stationarity regression, or a vector autoregression, carries.
+The deterministic terms a unit-root or stationarity regression carries.
 
 <!-- docs-declaration -->
 
@@ -11,10 +11,9 @@ public enum TrendTerms
 ```
 
 **Fields** — `None` is no constant and no trend, the reference's `"n"`, for the augmented
-Dickey-Fuller test and [`VarOptions.Trend`](Stats-TimeSeries-varoptions) only. `Constant` is a constant, `"c"`, the default
-of both tests and of the vector autoregression. `ConstantAndTrend` adds a linear trend, `"ct"`, for the two tests
-only. `ConstantAndQuadraticTrend` adds a linear and a quadratic trend, `"ctt"`, for the augmented Dickey-Fuller test
-only.
+Dickey-Fuller test only. `Constant` is a constant, `"c"`, the default of both tests.
+`ConstantAndTrend` adds a linear trend, `"ct"`. `ConstantAndQuadraticTrend` adds a linear and a
+quadratic trend, `"ctt"`, for the augmented Dickey-Fuller test only.
 
 **Example** — the same series against a quadratic trend, where the unit root is rejected outright.
 
