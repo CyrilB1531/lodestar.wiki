@@ -21,7 +21,7 @@ amends `0004`'s row to say so). Forecasting stays delegated to `Microsoft.ML.Tim
 | --- | --- |
 | [`VectorAutoregression`](Stats-TimeSeries-vectorautoregression) | Fits the model and builds the table. |
 | [`VarSummary`](Stats-TimeSeries-varsummary) | The coefficients per equation, their inference, and the whole-model numbers. |
-| [`VarOptions`](Stats-TimeSeries-varoptions) | Whether each equation carries a constant. |
+| [`VarOptions`](Stats-TimeSeries-varoptions) | The deterministic terms each equation carries. |
 
 ## See also
 
