@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Survival is **0.2.0** — read [its documentation](Survival-0.2.0-survival-analysis).
+
 [Home](Home) › [Survival](Survival) › [Survival estimators](Survival-estimators)
 
 # AftSummary
@@ -20,7 +23,8 @@ parameter's covariates, then its intercept, then the ancillary parameter's block
 - `StandardErrors` are the square roots of the covariance's diagonal: the inverse observed
   information, or the sandwich when `Robust`.
 - `ZStatistics` is each coefficient over its standard error, and `PValues` are two-sided, from the
-  normal tail of that ratio held past a double so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+  normal tail of each coefficient over the root of its variance, held past a double and the root not rounded first, so
+  the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 - `ConfidenceLower` and `ConfidenceUpper` are each coefficient's interval at `ConfidenceLevel`.
 - `ExpCoefficients`, `ExpConfidenceLower` and `ExpConfidenceUpper` are the exponentials of the three
   above: how much a unit of the covariate multiplies the parameter.

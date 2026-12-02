@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Stats is **0.5.0** — read [its documentation](Stats-0.5.0-hypothesis-testing).
+
 [Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
 
 # MannWhitney.Test
@@ -62,8 +65,8 @@ y.Length = 10_000` still qualifies for `Auto`'s exact route by that rule and wou
 multi-gigabyte table if the product bound did not also apply.
 
 The normal approximation's tail is read at the continuity-corrected deviation over the variance's
-root, that quotient held past a double, since the tail amplifies its rounding about `z²`-fold
-([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+root, the variance formed from the counts and the tie term as two doubles and the quotient held past a double, since
+the tail amplifies their rounding about `z²`-fold ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 **Applies to** — net10.0, netstandard2.0.
 
