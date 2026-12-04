@@ -4,6 +4,7 @@
 
 - [Abstractions](Abstractions)
   - [0.2.0](Abstractions-0.2.0-csrmatrix)
+  - [1.0.0](Abstractions-1.0.0-Lodestar.Abstractions)
 - [Text](Text)
   - [0.3.1](Text-0.3.1-quickstart)
   - [0.3.2](Text-0.3.2-quickstart)

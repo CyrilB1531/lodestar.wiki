@@ -53,7 +53,7 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 
 | Package | Latest released | Documentation |
 | --- | --- | --- |
-| `Lodestar.Abstractions` | 0.2.0 | [Abstractions](Abstractions) |
+| `Lodestar.Abstractions` | 1.0.0 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 0.7.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 0.8.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.1 | [Onnx](Onnx) |
