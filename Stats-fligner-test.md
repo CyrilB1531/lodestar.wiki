@@ -31,7 +31,7 @@ deviations are measured from, [`Center.Median`](Stats-center) by default as scip
 freedom. Both are `NaN` where a group is empty, whatever the trim's size, an infinite value meets an
 infinite centre, or a `NaN` propagates, as scipy answers; and where every deviation ties, which
 leaves the scores no variance — 0/0, where scipy's rounding answers `NaN` or a finite value by
-the groups ([decision 0010](0010-each-algorithm-follows-its-defining-document)).
+the groups ([decision 0007](0007-the-deliberate-divergences)).
 
 **Exceptions** — `ArgumentException` when there are fewer than two groups, or `nanPolicy` is
 [`NanPolicy.Raise`](Stats-nanpolicy) and a group holds a `NaN`. `ArgumentOutOfRangeException`

@@ -24,7 +24,7 @@ to [`NanPolicy.Propagate`](Stats-nanpolicy).
 faults). AS R94 divides by the range throughout; here the sums run on values divided by the range
 past a range of `1e100`, where a square would overflow, W being unchanged by the scale. A NaN or infinite range answers
 `NaN` for both, a case the algorithm leaves undefined
-([decision 0010](0010-each-algorithm-follows-its-defining-document)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+([decision 0007](0007-the-deliberate-divergences)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — a symmetric sample against a heavily right-skewed one of the same size.
 

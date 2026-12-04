@@ -60,7 +60,7 @@ bool undefined = double.IsNaN(tied.Statistic);   // => True
 The tie correction this statistic divides by is `1 - (t³ - t) / (n³ - n)` for a tie group
 spanning `t` of the `n` pooled values; when every value is tied, `t = n` and the correction is
 exactly `0`, so H is `0/0`. Kruskal and Wallis leave that case undefined, and the answer is `NaN`
-([decision 0010](0010-each-algorithm-follows-its-defining-document)), where
+([decision 0007](0007-the-deliberate-divergences)), where
 this used to throw.
 
 **H can round a hair below zero, and the p-value is then `NaN`.** When the groups' mean ranks are

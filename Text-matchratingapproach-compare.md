@@ -56,7 +56,7 @@ That table, and the length it is keyed by, were measured directly against `jelly
 bisection rather than assumed from a textbook. The length is counted in **UTF-8 bytes**, as
 jellyfish counts it: identical to the character count for ASCII names, and larger for anything
 else, so `Compare("日本", "AB")` is `null` — six bytes against two —
-[decision 0009](0009-the-phonetic-encoders-follow-jellyfish-whole).
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from).
 
 **Applies to** — net10.0, netstandard2.0.
 

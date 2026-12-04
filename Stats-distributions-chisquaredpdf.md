@@ -14,7 +14,7 @@ public static double ChiSquaredPdf(double x, double df)
 ```
 
 **Parameters** — `x` is the point; below zero the density is zero, `NaN` answers `NaN`, and `+∞` answers zero, the density's limit at every df, where scipy's formula forms `∞/∞`
-past two and answers `NaN` ([decision 0010](0010-each-algorithm-follows-its-defining-document)). `df` is the degrees of freedom, which must be positive and finite.
+past two and answers `NaN` ([decision 0007](0007-the-deliberate-divergences)). `df` is the degrees of freedom, which must be positive and finite.
 
 **Returns** — `scipy.stats.chi2.pdf(x, df)`.
 

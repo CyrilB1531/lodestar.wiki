@@ -24,7 +24,7 @@ fractional under `Variance.Welch`.
 
 **Exceptions** — `ArgumentException` when `nanPolicy` is `NanPolicy.Raise` and either sample holds
 a `NaN`. An empty sample, given or left by omission, answers `NaN` for the statistic and the p-value
-([decision 0010](0010-each-algorithm-follows-its-defining-document)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+([decision 0007](0007-the-deliberate-divergences)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — two samples with clearly different means.
 

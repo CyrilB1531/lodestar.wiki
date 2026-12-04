@@ -20,7 +20,7 @@ public static AndersonResult KSample(AndersonKSampleVariant variant, double[][] 
 ```
 
 **Parameters** — `samples` are the samples, at least two; an empty or null one, or a pool of one
-distinct value, answers a NaN statistic and p-value with the table ([decision 0010](0010-each-algorithm-follows-its-defining-document)). `variant` is which form of the statistic, scipy's `variant`;
+distinct value, answers a NaN statistic and p-value with the table ([decision 0007](0007-the-deliberate-divergences)). `variant` is which form of the statistic, scipy's `variant`;
 [`AndersonKSampleVariant.Midrank`](Stats-andersonksamplevariant) by default.
 
 **Returns** — an [`AndersonResult`](Stats-andersonresult): the normalised statistic, the p-value

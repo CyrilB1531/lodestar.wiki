@@ -26,7 +26,7 @@ aligned-filtered pair count under [`NanPolicy.Omit`](Stats-nanpolicy).
 **Exceptions** — `ArgumentException` when the two samples differ in length, or `nanPolicy` is
 `NanPolicy.Raise` and either sample holds a `NaN`. Samples holding no pair, given or left by
 omission, answer `NaN` for the statistic and the p-value
-([decision 0010](0010-each-algorithm-follows-its-defining-document)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+([decision 0007](0007-the-deliberate-divergences)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — the same seven machines, measured before and after a configuration change.
 

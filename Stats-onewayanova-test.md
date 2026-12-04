@@ -65,7 +65,7 @@ bool alsoNaN = double.IsNaN(OneWayAnova.Test([0.1, 0.1, 0.1], [0.1, 0.1, 0.1]).S
 No variation within and none between has no ratio, and scipy's own `f_oneway` returns the same
 `NaN` on the same input — the honest answer, not a guard this package chose to skip.
 [`KruskalWallis.Test`](Stats-kruskalwallis-test) answers its analogous all-tied input the same way
-([decision 0010](0010-each-algorithm-follows-its-defining-document)).
+([decision 0007](0007-the-deliberate-divergences)).
 
 Groups each constant at *different* values are a perfect separation: the statistic is
 `PositiveInfinity` and the p-value an exact `0`, as scipy's.

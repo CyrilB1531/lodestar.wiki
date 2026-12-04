@@ -32,7 +32,7 @@ Four characters is why it merges so much: over the 402-word corpus it pins,
 recall first — and the reason not to reach for it when a wrong match is expensive.
 
 Reference behaviour is `jellyfish.soundex` 1.2.1, rule for rule on any input,
-[decision 0009](0009-the-phonetic-encoders-follow-jellyfish-whole).
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from).
 
 **Applies to** — net10.0, netstandard2.0.
 

@@ -48,7 +48,7 @@ uses for sounds it does not write plainly.
 `T` goes silent before `CH`, and `GH` before a consonant: `Fletcher` is `FLXR` and `Highness` is
 `HNS`. Every rule is jellyfish's, on any input at all — a random letter sequence such as
 `xhdzhumzj` encodes to jellyfish's own `XHTSHMSJ` — which is what
-[decision 0009](0009-the-phonetic-encoders-follow-jellyfish-whole) settles.
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from) settles.
 
 **Applies to** — net10.0, netstandard2.0.
 

@@ -37,7 +37,7 @@ guessing.
 
 Reference behaviour is `jellyfish.match_rating_codex` and `jellyfish.match_rating_comparison`
 1.2.1, rule for rule — codex length included, which jellyfish measures in UTF-8 bytes —
-[decision 0009](0009-the-phonetic-encoders-follow-jellyfish-whole).
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from).
 
 **Applies to** — net10.0, netstandard2.0.
 

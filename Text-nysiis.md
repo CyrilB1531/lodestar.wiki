@@ -34,7 +34,7 @@ This is the **modern, non-truncated variant** — the original NYSIIS capped the
 characters, and that cap is not applied here, which is why a code can run to eleven.
 
 Reference behaviour is `jellyfish.nysiis` 1.2.1, rule for rule on any input,
-[decision 0009](0009-the-phonetic-encoders-follow-jellyfish-whole).
+[decision 0005](0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from).
 
 **Applies to** — net10.0, netstandard2.0.
 
