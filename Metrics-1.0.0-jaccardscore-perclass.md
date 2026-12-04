@@ -1,0 +1,42 @@
+> **Lodestar.Metrics 1.0.0.** This page is frozen at that release. Read [the current documentation](Metrics) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Classification metrics](Metrics-1.0.0-classification)
+
+# JaccardScore.PerClass
+
+One coefficient per class, in label order — `jaccard_score(average=None)`.
+
+<!-- docs-declaration -->
+
+```csharp
+public static double[] PerClass(ReadOnlySpan<int> yTrue, ReadOnlySpan<int> yPred, ZeroDivision zeroDivision = ZeroDivision.Zero, ReadOnlySpan<int> labels = default, ReadOnlySpan<double> sampleWeight = default)
+```
+
+**Parameters** — `yTrue` and `yPred` are the labels to count a matrix from. `zeroDivision` is the answer for a class neither side carries. `labels` fixes the label set
+and its order. `sampleWeight` is one weight per sample.
+
+**Returns** — a fresh `double[]`, one entry per class in label order.
+
+**Exceptions** — `ArgumentException` when the inputs disagree in length or the weights do not match, hold a non-finite value or are zero throughout. `UndefinedMetricException` when a class is empty on
+both sides and `zeroDivision` is `ZeroDivision.Throw`.
+
+**Example** — the per-class view the averages hide.
+
+```csharp
+using Lodestar.Metrics;
+
+int[] truth = [0, 1, 2, 1];
+int[] predicted = [0, 2, 2, 1];
+
+double[] perClass = JaccardScore.PerClass(truth, predicted);
+double second = perClass[1];  // => 0.5
+```
+
+The three classes score `1`, `0.5` and `0.5`, whose plain mean is the `0.6666…`
+[`JaccardScore.Score`](Metrics-1.0.0-jaccardscore-score) reports under `Averaging.Macro`.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`JaccardScore.Score`](Metrics-1.0.0-jaccardscore-score),
+[`Precision.PerClass`](Metrics-1.0.0-precision-perclass), the [Python equivalence table](equivalence).

@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Embeddings is **0.8.0** — read [its documentation](Embeddings-0.8.0-embeddings).
+> The latest published Lodestar.Embeddings is **1.0.0** — read [its documentation](Embeddings-1.0.0-embeddings).
 
 # Embeddings
 

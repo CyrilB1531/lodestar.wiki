@@ -54,14 +54,14 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | Package | Latest released | Documentation |
 | --- | --- | --- |
 | `Lodestar.Abstractions` | 1.0.0 | [Abstractions](Abstractions) |
-| `Lodestar.Text` | 0.7.0 | [Text](Text) |
-| `Lodestar.Embeddings` | 0.8.0 | [Embeddings](Embeddings) |
+| `Lodestar.Text` | 1.0.0 | [Text](Text) |
+| `Lodestar.Embeddings` | 1.0.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 0.1.1 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 0.1.1 | [ExtensionsAI](ExtensionsAI) |
 | `Lodestar.Extensions.VectorData` | 0.1.0 | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 0.1.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 0.5.0 | [Fuzzy](Fuzzy) |
-| `Lodestar.Metrics` | 0.4.0 | [Metrics](Metrics) |
+| `Lodestar.Metrics` | 1.0.0 | [Metrics](Metrics) |
 | `Lodestar.Preprocessing` | 0.2.0 | [Preprocessing](Preprocessing) |
 | `Lodestar.Cluster` | 0.2.0 | [Cluster](Cluster) |
 | `Lodestar.Conformal` | 0.2.0 | [Conformal](Conformal) |

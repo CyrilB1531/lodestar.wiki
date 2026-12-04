@@ -1,0 +1,101 @@
+> **Lodestar.Metrics 1.0.0.** This page is frozen at that release. Read [the current documentation](Metrics) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home)
+
+# Regression metrics — `Lodestar.Metrics`
+
+Your model predicted a number and the truth was a different number. How wrong is that? Every type on
+this page answers it, and they disagree about what "wrong" should cost. Squaring the miss makes one
+bad prediction dominate; taking the median makes it disappear entirely; dividing by the truth makes
+being 1 out on 10 as bad as being 100 out on 1000. None of these is the correct answer — the right
+one is the one that matches what a mistake actually costs you — and reporting the wrong one is the
+usual reason a model that looks good on a metric behaves badly in use.
+
+Two families sit here, and it is worth knowing which one you are reading.
+
+- An **error** — everything with `Error` or `Loss` in its name — is `0` when the prediction is
+  perfect and grows without bound. It is in the units of your target, or their square, so `0.5` means
+  nothing until you know what the target was measured in.
+- A **score** — `R2` and `ExplainedVariance` — is `1` when the prediction is perfect, `0` for a model
+  no better than always predicting the mean, and **negative** for one that is worse than that. It is
+  unitless, so it can be compared across problems, which is precisely what an error cannot do.
+
+## How the parameters fit together
+
+Everything here except `MaxError` shares one shape, and reading it once saves reading it sixteen
+times. The three deviances read it with one parameter more — a `power` that moves the domain of
+validity as well as the formula — and `TweedieDeviance` has that table.
+
+```mermaid
+flowchart TD
+    A["<b>yTrue</b>, <b>yPred</b> — one flat span each.<br/>With more than one output they are row-major:<br/>sample 0's outputs, then sample 1's."] --> B["<b>outputCount</b> says where one row ends"]
+    B --> C["per sample and per output, a residual,<br/>charged the way this metric charges it"]
+    C --> D["<b>sampleWeight</b> weights the <i>rows</i><br/>— one weight per sample, not per value"]
+    D --> E["one number per output"]
+    E --> F["<b>PerOutput</b><br/>returns that array as it is"]
+    E --> G["<b>Score</b><br/>reduces it: a plain mean, or a mean<br/>weighted by <b>outputWeights</b>"]
+    E --> H["<b>VarianceWeighted</b><br/>reduces it by each output's own variance<br/>— <i>R2 and ExplainedVariance only</i>"]
+```
+
+`outputCount` defaults to `1`, which is the ordinary case: one target per sample, one number out.
+There is no two-dimensional overload because a `ReadOnlySpan<T>` cannot carry one, and `PerOutput`
+is a method rather than an enum member because it changes the return type, which no argument can.
+
+Two refusals every metric here shares, both reproducing the message their Python layer prints. A
+`sampleWeight` that is zero **throughout** is refused, and so is a `sampleWeight` or `outputWeights`
+whose **sum** is zero, so `[1, -1, 0]` is refused and `[-1, -2, -3]` scores — except that
+`MedianAbsoluteError` never divides by the total and scores a zero-sum `sampleWeight`, as
+`median_absolute_error` does ([#1273](https://github.com/CyrilB1531/lodestar/issues/1273)). Both arrive as `ArgumentException`. Non-finite values in `yTrue` or
+`yPred` are refused too, and so are non-finite `outputWeights`, with the targets' own "Input contains
+NaN." or its infinity counterpart ([#1461](https://github.com/CyrilB1531/lodestar/issues/1461)) —
+except by `RootMeanSquaredError`, whose reference never checks them and averages them into `NaN`. On a single output, any `outputWeights`
+is refused with "Custom weights are useful only in multi-output cases." — by every metric that takes
+them except `RootMeanSquaredError`, which accepts one as `root_mean_squared_error` does
+([#1533](https://github.com/CyrilB1531/lodestar/issues/1533)).
+
+Classification metrics — how often a label was right — are on the
+[classification page](Metrics-1.0.0-classification), not here. `ZeroDivision`, which `R2` takes, is documented
+there.
+
+## Which one do I report?
+
+```mermaid
+flowchart TD
+    A["What are you reporting?"] --> B{"An error in the target's units,<br/>or a unitless score?"}
+    B -->|a score, to compare across problems| C{"Should a constant bias<br/>count against the model?"}
+    C -->|yes, it is a real error| D["R2"]
+    C -->|no, only the spread matters| E["ExplainedVariance"]
+    B -->|an error| F{"How should one very<br/>bad prediction count?"}
+    F -->|more than its share| G{"In the target's units?"}
+    G -->|yes| H["RootMeanSquaredError"]
+    G -->|no, squared is fine| I["MeanSquaredError"]
+    F -->|exactly its share| J["MeanAbsoluteError"]
+    F -->|not at all| K["MedianAbsoluteError"]
+    F -->|it is the only thing that matters| L["MaxError"]
+    A --> M{"Is the target a count or a<br/>quantity spanning orders of magnitude?"}
+    M -->|yes, and relative error is what hurts| N["MeanAbsolutePercentageError"]
+    M -->|yes, and under-prediction hurts more| O["MeanSquaredLogError,<br/>RootMeanSquaredLogError"]
+    A --> P{"Are you predicting a quantile<br/>rather than a mean?"}
+    P -->|yes| Q["PinballLoss"]
+```
+
+| Type | What it measures |
+| --- | --- |
+| [`ExplainedVariance`](Metrics-1.0.0-explainedvariance) | The share of the truth's spread the prediction accounts for, ignoring a constant bias. |
+| [`MaxError`](Metrics-1.0.0-maxerror) | The single worst prediction, and nothing else. |
+| [`MeanAbsoluteError`](Metrics-1.0.0-meanabsoluteerror) | The average miss, in the target's own units. |
+| [`MeanAbsolutePercentageError`](Metrics-1.0.0-meanabsolutepercentageerror) | The average miss as a fraction of the truth. |
+| [`MeanSquaredError`](Metrics-1.0.0-meansquarederror) | The average squared miss — the one big errors dominate. |
+| [`MeanSquaredLogError`](Metrics-1.0.0-meansquaredlogerror) | The same, on `log(1 + y)`, so a ratio matters more than a difference. |
+| [`MedianAbsoluteError`](Metrics-1.0.0-medianabsoluteerror) | The typical miss, immune to any number of outliers. |
+| [`PinballLoss`](Metrics-1.0.0-pinballloss) | The loss for a quantile prediction, charging over- and under-shooting differently. |
+| [`R2`](Metrics-1.0.0-r2) | How much better than always predicting the mean, as a unitless score. |
+| [`RootMeanSquaredError`](Metrics-1.0.0-rootmeansquarederror) | `MeanSquaredError` back in the target's units. |
+| [`RootMeanSquaredLogError`](Metrics-1.0.0-rootmeansquaredlogerror) | `MeanSquaredLogError` back in log units. |
+| [`TweedieDeviance`](Metrics-1.0.0-tweediedeviance) | The deviance a squared error becomes when the target is not normally distributed. |
+| [`PoissonDeviance`](Metrics-1.0.0-poissondeviance) | `TweedieDeviance` at power 1 — the deviance for a count. |
+| [`GammaDeviance`](Metrics-1.0.0-gammadeviance) | `TweedieDeviance` at power 2 — scale-invariant, for a positive quantity. |
+| [`D2Tweedie`](Metrics-1.0.0-d2tweedie) | What share of a deviance the model explains, against a constant baseline. |
+| [`D2Pinball`](Metrics-1.0.0-d2pinball) | The same for a quantile prediction, against the best constant quantile. |
+| [`D2AbsoluteError`](Metrics-1.0.0-d2absoluteerror) | `D2Pinball` at the median — `R2`'s question with an outlier-proof baseline. |

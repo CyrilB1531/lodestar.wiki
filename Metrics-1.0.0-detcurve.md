@@ -1,0 +1,34 @@
+> **Lodestar.Metrics 1.0.0.** This page is frozen at that release. Read [the current documentation](Metrics) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Classification metrics](Metrics-1.0.0-classification)
+
+# DetCurve
+
+The detection error tradeoff curve: the same two errors [`RocCurve`](Metrics-1.0.0-roccurve) plots, but **both
+as errors** — false positives against false *negatives* rather than against true positives.
+
+That is the whole difference, and it matters for reading a plot: on a DET curve both axes are things
+you want small, so a better model sits nearer the origin, where on a ROC curve a better model bows
+away from the diagonal.
+
+Each list is a read-only view the curve owns, so no cast writes through it
+([#1473](https://github.com/CyrilB1531/lodestar/issues/1473)).
+
+## It is the shortest of the three on the same input
+
+Neither endpoint is carried. The curve starts where false positives stop being zero and stops where
+false negatives reach zero, because the region outside that is where one of the two errors is
+constant and the plot says nothing. Measured on the worked case: 3 points, where the ROC curve has
+5 and the precision-recall curve 5.
+
+Its points also run the other way — thresholds **ascending**, so the false-positive rate descends.
+
+`dropIntermediate` is `false` here, as the reference has it, and shares
+[`PrecisionRecallCurve`](Metrics-1.0.0-precisionrecallcurve)'s rule rather than [`RocCurve`](Metrics-1.0.0-roccurve)'s.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`DetCurve.Compute`](Metrics-1.0.0-detcurve-compute) | Draws the curve from labels and scores. |

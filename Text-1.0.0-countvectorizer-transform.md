@@ -1,0 +1,52 @@
+> **Lodestar.Text 1.0.0.** This page is frozen at that release. Read [the current documentation](Text) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Vectorization](Text-1.0.0-vectorizers)
+
+# CountVectorizer.Transform
+
+Count a corpus against the vocabulary already learned.
+
+<!-- docs-declaration -->
+
+```csharp
+
+public CsrMatrix Transform(IEnumerable<string> documents)
+```
+
+**Parameters** — `documents` is the corpus to count. Its terms are looked up in the vocabulary
+learned by [`Fit`](Text-1.0.0-countvectorizer-fit); terms absent from it are dropped.
+
+**Returns** — [`CsrMatrix`](Abstractions-csrmatrix), one row per document and one column per **learned**
+term, so its width is the fit's width whatever this corpus holds.
+
+**Exceptions** — `InvalidOperationException` when nothing has been fitted yet.
+`ArgumentNullException` when `documents` is null. `ArgumentException` when `documents` holds a null document.
+
+**Example** — a document holding an unseen term, and one holding none of the vocabulary.
+
+```csharp
+using Lodestar.Abstractions;
+using Lodestar.Text.Vectorization;
+
+var cv = new CountVectorizer();
+cv.Fit(["the cat eats", "the dog eats"]);
+
+CsrMatrix counts = cv.Transform(["the cat sleeps", "nothing here matches"]);
+
+int width = counts.ColumnCount;   // => 4
+int stored = counts.NonZeroCount; // => 2
+```
+
+**Remarks** — two stored cells: `the` and `cat` from the first document, nothing at all from the
+second. A document that shares no term with the vocabulary produces an **empty row** rather than an
+error — it is a legitimate answer, and one worth checking for downstream, because an empty row has
+no norm and normalizing leaves it alone.
+
+Transforming before fitting throws rather than fitting implicitly, because the alternative is a
+vocabulary learned from whatever corpus happened to arrive first.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`CountVectorizer.Fit`](Text-1.0.0-countvectorizer-fit),
+[`CountVectorizer.FitTransform`](Text-1.0.0-countvectorizer-fittransform).

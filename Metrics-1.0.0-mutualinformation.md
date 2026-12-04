@@ -1,0 +1,14 @@
+> **Lodestar.Metrics 1.0.0.** This page is frozen at that release. Read [the current documentation](Metrics) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Clustering metrics](Metrics-1.0.0-clustering)
+
+# MutualInformation
+
+How much one labelling tells you about the other, unnormalised and in nats.
+
+## Members
+
+| Member | What it does |
+| --- | --- |
+| [`MutualInformation.Score`](Metrics-1.0.0-mutualinformation-score) | The information two labellings share, in nats. |

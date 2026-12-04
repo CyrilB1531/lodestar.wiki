@@ -1,0 +1,54 @@
+> **Lodestar.Metrics 1.0.0.** This page is frozen at that release. Read [the current documentation](Metrics) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Clustering metrics](Metrics-1.0.0-clustering)
+
+# Silhouette.PerSampleFromDistances
+
+The score of each sample, from a distance matrix.
+
+<!-- docs-declaration -->
+
+```csharp
+public static double[] PerSampleFromDistances(ReadOnlySpan<int> labels, ReadOnlySpan<double> distances)
+```
+
+**Parameters** — as `Silhouette.ScoreFromDistances`: `labels`, and the `n × n` matrix
+`distances` row-major.
+
+**Returns** — `double[]`, one value per sample in the order the samples were given.
+
+**Exceptions** — `ArgumentException` when the inputs disagree in size, when a distance is not
+finite, when a diagonal entry exceeds `100·ε` — "The precomputed distance matrix contains non-zero
+elements on the diagonal. Use np.fill_diagonal(X, 0)." — and when the number of
+distinct labels falls outside `[2, n - 1]` — scikit-learn's own bound, carried with its own
+sentence: `Number of labels is 1. Valid values are 2 to n_samples - 1 (inclusive)`. Last, a negative
+distance, with `pairwise_distances`' sentence "Negative values in data passed to `pairwise_distances`.
+Precomputed distance  need to have non-negative values.." — the double space and the two stops are
+the reference's, and a matrix holding both a negative entry and a bad label count gets the label
+sentence, as scikit-learn orders them (#1275).
+
+**Example** — the same per-sample diagnosis, on a matrix.
+
+```csharp
+using Lodestar.Metrics;
+
+double[] distances =
+[
+    0.0, 1.0, 9.0,
+    1.0, 0.0, 9.0,
+    9.0, 9.0, 0.0,
+];
+int[] labels = [0, 0, 1];
+
+double[] scores = Silhouette.PerSampleFromDistances(labels, distances);
+double alone = scores[2];   // => 0
+```
+
+**Remarks** — the third sample is a cluster of one, so it scores `0`, and the other two score
+high. This is the computation the three other members are written in terms of: `Silhouette.Score`
+and `Silhouette.PerSample` build the euclidean matrix and call it.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — `Silhouette.ScoreFromDistances`, `Silhouette.PerSample`, the [Python equivalence table](equivalence).
