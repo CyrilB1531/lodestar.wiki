@@ -56,11 +56,11 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | `Lodestar.Abstractions` | 1.0.0 | [Abstractions](Abstractions) |
 | `Lodestar.Text` | 1.0.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 1.0.0 | [Embeddings](Embeddings) |
-| `Lodestar.Onnx` | 0.1.1 | [Onnx](Onnx) |
+| `Lodestar.Onnx` | 1.0.0 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 0.1.1 | [ExtensionsAI](ExtensionsAI) |
-| `Lodestar.Extensions.VectorData` | 0.1.0 | [ExtensionsVectorData](ExtensionsVectorData) |
+| `Lodestar.Extensions.VectorData` | 1.0.0 | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 1.0.0 | [ExtensionsMathNet](ExtensionsMathNet) |
-| `Lodestar.Fuzzy` | 0.5.0 | [Fuzzy](Fuzzy) |
+| `Lodestar.Fuzzy` | 1.0.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 1.0.0 | [Metrics](Metrics) |
 | `Lodestar.Preprocessing` | 0.2.0 | [Preprocessing](Preprocessing) |
 | `Lodestar.Cluster` | 1.0.0 | [Cluster](Cluster) |

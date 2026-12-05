@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Extensions.VectorData is **0.1.0** — read [its documentation](ExtensionsVectorData-0.1.0-lodestarvectorstore).
+> The latest published Lodestar.Extensions.VectorData is **1.0.0** — read [its documentation](ExtensionsVectorData-1.0.0-Lodestar.Extensions.VectorData).
 
 # ExtensionsVectorData
 
