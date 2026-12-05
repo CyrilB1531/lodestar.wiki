@@ -1,5 +1,5 @@
 > **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Preprocessing is **0.2.0** — read [its documentation](Preprocessing-0.2.0-binencoding).
+> The latest published Lodestar.Preprocessing is **1.0.0** — read [its documentation](Preprocessing-1.0.0-Lodestar.Preprocessing).
 
 # Preprocessing
 

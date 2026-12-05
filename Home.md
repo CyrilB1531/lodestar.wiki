@@ -62,12 +62,12 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | `Lodestar.Extensions.MathNet` | 1.0.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 1.0.0 | [Fuzzy](Fuzzy) |
 | `Lodestar.Metrics` | 1.0.0 | [Metrics](Metrics) |
-| `Lodestar.Preprocessing` | 0.2.0 | [Preprocessing](Preprocessing) |
+| `Lodestar.Preprocessing` | 1.0.0 | [Preprocessing](Preprocessing) |
 | `Lodestar.Cluster` | 1.0.0 | [Cluster](Cluster) |
 | `Lodestar.Conformal` | 1.0.0 | [Conformal](Conformal) |
 | `Lodestar.Decomposition` | 1.0.0 | [Decomposition](Decomposition) |
 | `Lodestar.Stats` | 1.0.0 | [Stats](Stats) |
-| `Lodestar.Stats.Regression` | 0.2.0 | [Stats-Regression](Stats-Regression) |
+| `Lodestar.Stats.Regression` | 1.0.0 | [Stats-Regression](Stats-Regression) |
 | `Lodestar.Stats.TimeSeries` | 0.1.0 | [Stats-TimeSeries](Stats-TimeSeries) |
-| `Lodestar.Survival` | 0.2.0 | [Survival](Survival) |
+| `Lodestar.Survival` | 1.0.0 | [Survival](Survival) |
 | `Lodestar.Gpu` | 1.0.0 | [Gpu](Gpu) |
