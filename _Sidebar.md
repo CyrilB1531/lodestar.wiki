@@ -27,6 +27,7 @@
 - [ExtensionsAI](ExtensionsAI)
   - [0.1.0](ExtensionsAI-0.1.0-generation)
   - [0.1.1](ExtensionsAI-0.1.1-generation)
+  - [1.0.0](ExtensionsAI-1.0.0-Lodestar.Extensions.AI)
 - [ExtensionsVectorData](ExtensionsVectorData)
   - [0.1.0](ExtensionsVectorData-0.1.0-lodestarvectorstore)
   - [1.0.0](ExtensionsVectorData-1.0.0-Lodestar.Extensions.VectorData)

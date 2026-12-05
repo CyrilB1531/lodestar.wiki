@@ -57,7 +57,7 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | `Lodestar.Text` | 1.0.0 | [Text](Text) |
 | `Lodestar.Embeddings` | 1.0.0 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 1.0.0 | [Onnx](Onnx) |
-| `Lodestar.Extensions.AI` | 0.1.1 | [ExtensionsAI](ExtensionsAI) |
+| `Lodestar.Extensions.AI` | 1.0.0 | [ExtensionsAI](ExtensionsAI) |
 | `Lodestar.Extensions.VectorData` | 1.0.0 | [ExtensionsVectorData](ExtensionsVectorData) |
 | `Lodestar.Extensions.MathNet` | 1.0.0 | [ExtensionsMathNet](ExtensionsMathNet) |
 | `Lodestar.Fuzzy` | 1.0.0 | [Fuzzy](Fuzzy) |
@@ -68,6 +68,6 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | `Lodestar.Decomposition` | 1.0.0 | [Decomposition](Decomposition) |
 | `Lodestar.Stats` | 1.0.0 | [Stats](Stats) |
 | `Lodestar.Stats.Regression` | 1.0.0 | [Stats-Regression](Stats-Regression) |
-| `Lodestar.Stats.TimeSeries` | 0.1.0 | [Stats-TimeSeries](Stats-TimeSeries) |
+| `Lodestar.Stats.TimeSeries` | 1.0.0 | [Stats-TimeSeries](Stats-TimeSeries) |
 | `Lodestar.Survival` | 1.0.0 | [Survival](Survival) |
 | `Lodestar.Gpu` | 1.0.0 | [Gpu](Gpu) |
