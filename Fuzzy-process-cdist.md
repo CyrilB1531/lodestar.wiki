@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Fuzzy is **1.0.0** — read [its documentation](Fuzzy-1.0.0-migrating-from-rapidfuzz).
-
 [Home](Home) › [Fuzzy](Fuzzy) › [Fuzzy matching](Fuzzy-matching)
 
 # Process.Cdist

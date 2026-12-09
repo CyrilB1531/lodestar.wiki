@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Metrics is **1.0.0** — read [its documentation](Metrics-1.0.0-metrics).
-
 [Home](Home) › [Metrics](Metrics) › [Ranking metrics](Metrics-ranking)
 
 # CoverageError
