@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Extensions.AI is **1.0.0** — read [its documentation](ExtensionsAI-1.0.0-Lodestar.Extensions.AI).
+
 [Home](Home) › [ExtensionsAI](ExtensionsAI)
 
 # Lodestar.Extensions.AI
@@ -49,7 +52,7 @@ built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Onnx` 1.0.0 or later
 - `Lodestar.Embeddings` 1.0.0 or later
-- `Microsoft.Extensions.AI.Abstractions` 11.0.1 or later
+- `Microsoft.Extensions.AI.Abstractions` 11.1.0 or later
 - `System.Memory` 4.6.3 or later, on `netstandard2.0` only
 - `System.Numerics.Vectors` 4.6.1 or later, on `netstandard2.0` only
 

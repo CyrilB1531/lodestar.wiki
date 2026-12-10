@@ -1,8 +1,13 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **1.0.0** — read [its documentation](Text-1.0.0-quickstart).
+
 [Home](Home) › [Text](Text)
 
 # Indexing strings for fast lookup — `Lodestar.Text.Indexing`
 
-[`Process.Extract`](Fuzzy-process-extract) is linear: every call scores the query against every choice, in full. That is
+[`Process.Extract`](Fuzzy-process-extract) is linear: every call visits every choice, and under [`Fuzz.WRatio`](Fuzzy-fuzz-wratio) or
+[`Fuzz.Ratio`](Fuzzy-fuzz-ratio) a cutoff, or with a `limit` the least result kept, spares only the ones a bound rules out — under
+`Ratio`, unless the choices are a collection of fewer than three. That is
 fine for one query against a short list. It stops being fine for a spelling corrector that repeats
 the same full scan for every keystroke against a dictionary of thousands of words.
 `Lodestar.Text.Indexing` holds a metric index built once and queried many times: `BkTree` answers

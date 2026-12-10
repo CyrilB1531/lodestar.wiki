@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Text is **1.0.0** — read [its documentation](Text-1.0.0-quickstart).
+
 [Home](Home) › [Text](Text) › [Distances](Text-distances)
 
 # Levenshtein.Distance
@@ -14,7 +17,10 @@ public static int Distance<T>(ReadOnlySpan<T> a, ReadOnlySpan<T> b) where T : IE
 **Parameters** — `a` and `b` are the two strings to compare; a `string` converts implicitly, so
 nothing is allocated for them. `element` says what counts as one character:
 `TextElement.Utf16Unit` by default, the native and fastest choice, or `TextElement.CodePoint` to
-match Python outside the Basic Multilingual Plane.
+match Python outside the Basic Multilingual Plane. The second overload compares any two spans of an
+`IEquatable<T>`; two `ReadOnlySpan<char>` with no `element` bind to it, C# preferring a candidate
+with no default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, the number of edits. Zero when the two are equal, and never negative.
 
