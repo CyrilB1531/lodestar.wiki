@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Stats is **1.0.0** — read [its documentation](Stats-1.0.0-hypothesis-testing).
-
 [Home](Home) › [Stats](Stats) › [Hypothesis tests](Stats-tests)
 
 # ProportionInterval
