@@ -1,0 +1,62 @@
+> **Lodestar.Embeddings 1.0.1.** This page is frozen at that release. Read [the current documentation](Embeddings) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Loading vocabularies](Embeddings-1.0.1-persistence)
+
+# VocabTxtLoader.Load
+
+Reads a `vocab.txt` into a WordPiece vocabulary.
+
+<!-- docs-declaration -->
+
+```csharp
+public static WordPieceVocabulary Load(Stream source, ArtifactLoadOptions options = null, string unkToken = "[UNK]", string continuationPrefix = "##", bool lowercase = false)
+public static WordPieceVocabulary Load(string path, ArtifactLoadOptions options = null, string unkToken = "[UNK]", string continuationPrefix = "##", bool lowercase = false)
+```
+
+**Parameters** — `source` is a readable stream, never disposed here; `path` is the file to read. `options` bounds what will be accepted and defaults to
+[`ArtifactLoadOptions`](Embeddings-1.0.1-artifactloadoptions)'s own defaults.
+`unkToken` is the piece an unknown word maps to, `continuationPrefix` marks a word-internal
+piece, and `lowercase` says whether the model was trained on lowercased text.
+
+**Returns** — `WordPieceVocabulary`, ids assigned by line number: the first line is id `0`.
+
+**Exceptions** — `FileNotFoundException` or `IOException` from the path overload, when the file is missing or cannot be read ([#1504](https://github.com/CyrilB1531/lodestar/issues/1504)).
+`ArgumentNullException` for a null source, path, `unkToken` or
+`continuationPrefix`, the names refused before a byte is read ([#1439](https://github.com/CyrilB1531/lodestar/issues/1439)). `InvalidDataException`
+when the content is not the format expected, declares a model this loader does not read, or
+exceeds a bound in `options` — the message names both the limit and the value.
+
+**Example** — an uncased BERT checkpoint, which is the case `lowercase` exists for.
+
+<!-- docs-run: skip - the file is a model artifact, and model artifacts are never committed (CONTRIBUTING.md) -->
+
+```csharp
+using Lodestar.Embeddings.Persistence;
+using Lodestar.Embeddings.Tokenization;
+
+WordPieceVocabulary vocab = VocabTxtLoader.Load("bert-base-uncased/vocab.txt", lowercase: true);
+```
+
+**Remarks** — **`lowercase` is the parameter to get right**, and the file cannot tell you its value. Loading an
+uncased checkpoint without it leaves every capitalised word mapping to the unknown piece, which
+does not throw, does not look wrong, and produces embeddings that are quietly meaningless. The
+name of the checkpoint is usually the only evidence — `bert-base-uncased` against
+`bert-base-cased`.
+
+The id **is** the line number, so the file's order is the vocabulary's order and a reordered
+`vocab.txt` is a different vocabulary. Two quirks of the Python loop this matches are reproduced
+deliberately rather than corrected; `docs/equivalence.md`'s loader row names them.
+
+The vocabulary comes back with
+[`WordPieceVocabulary.BasicTokenization`](Embeddings-1.0.1-wordpiecevocabulary) set, which is BERT's
+pipeline; `vocab with { BasicTokenization = false }` splits as `pre_tokenizers.Whitespace()` does
+instead.
+
+The defaults `[UNK]` and `##` are BERT's. A model using other markers has to say so here, because
+`vocab.txt` records neither.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`VocabTxtLoader`](Embeddings-1.0.1-vocabtxtloader), [`VocabTxtLoader.LoadAsync`](Embeddings-1.0.1-vocabtxtloader-loadasync),
+[the persistence index](Embeddings-1.0.1-persistence).

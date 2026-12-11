@@ -1,0 +1,56 @@
+> **Lodestar.Embeddings 1.0.1.** This page is frozen at that release. Read [the current documentation](Embeddings) for what `main` says now.
+> A link to a decision or a migration page follows `main`, and leaves the archive.
+
+[Home](Home) › [Loading vocabularies](Embeddings-1.0.1-persistence)
+
+# TokenizerJsonLoader.LoadUnigram
+
+Reads the Unigram model a `tokenizer.json` declares.
+
+<!-- docs-declaration -->
+
+```csharp
+public static SentencePieceVocabulary LoadUnigram(Stream source, ArtifactLoadOptions options = null)
+public static SentencePieceVocabulary LoadUnigram(string path, ArtifactLoadOptions options = null)
+```
+
+**Parameters** — `source` is a readable stream, never disposed here; `path` is the file to read. `options` bounds what will be accepted and defaults to
+[`ArtifactLoadOptions`](Embeddings-1.0.1-artifactloadoptions)'s own defaults.
+
+**Returns** — `SentencePieceVocabulary`, the same type [`SentencePieceModelLoader.Load`](Embeddings-1.0.1-sentencepiecemodelloader-load)
+produces.
+
+**Exceptions** — `FileNotFoundException` or `IOException` from the path overload, when the file is missing or cannot be read ([#1504](https://github.com/CyrilB1531/lodestar/issues/1504)).
+`ArgumentNullException` for a null source or path. `InvalidDataException`
+when the file declares a different model, declares a pipeline this package does not
+reproduce, or exceeds a bound in `options` — the message names what was refused and why.
+
+**Example** — the `tokenizer.json` route to a Unigram model.
+
+<!-- docs-run: skip - the file is a model artifact, and model artifacts are never committed (CONTRIBUTING.md) -->
+
+```csharp
+using Lodestar.Embeddings.Persistence;
+using Lodestar.Embeddings.Tokenization;
+
+SentencePieceVocabulary vocab = TokenizerJsonLoader.LoadUnigram("tokenizer.json");
+```
+
+**Remarks** — This is the alternative to [`SentencePieceModelLoader.Load`](Embeddings-1.0.1-sentencepiecemodelloader-load)
+for a checkpoint that ships `tokenizer.json` rather than `spiece.model`. Both produce the same
+type, so the tokenizer built afterwards does not care which was used.
+
+**It refuses a file that declares a `BPE` model**, including one that also declares
+`byte_fallback` — this call is for the Unigram pipeline, and `byte_fallback` is a `BPE`-model
+setting this pipeline does not reproduce, so a plain BPE checkpoint and one with `byte_fallback`
+are both refused for declaring the wrong model kind. A Llama-2 or Mistral v0.1 `tokenizer.json` is
+the second shape: the message names `byte_fallback` directly rather than only "wrong model type",
+and points at [`LoadBpe`](Embeddings-1.0.1-tokenizerjsonloader-loadbpe) — which is the call that loads such a
+file today, `byte_fallback` and all ([decision 0007](0007-the-deliberate-divergences)).
+The routing survives; only the reason changed.
+
+**Applies to** — net10.0, netstandard2.0.
+
+**See also** — [`SentencePieceModelLoader.Load`](Embeddings-1.0.1-sentencepiecemodelloader-load),
+[`TokenizerJsonLoader.LoadBpe`](Embeddings-1.0.1-tokenizerjsonloader-loadbpe),
+[`TokenizerJsonLoader`](Embeddings-1.0.1-tokenizerjsonloader).

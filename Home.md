@@ -78,8 +78,8 @@ any of them. [nuget.org](https://www.nuget.org/packages?q=owner%3ACyrilB1531+Lod
 | Package | Latest released | Documentation |
 | --- | --- | --- |
 | `Lodestar.Abstractions` | 1.0.0 | [Abstractions](Abstractions) |
-| `Lodestar.Text` | 1.0.0 | [Text](Text) |
-| `Lodestar.Embeddings` | 1.0.0 | [Embeddings](Embeddings) |
+| `Lodestar.Text` | 1.0.1 | [Text](Text) |
+| `Lodestar.Embeddings` | 1.0.1 | [Embeddings](Embeddings) |
 | `Lodestar.Onnx` | 1.0.0 | [Onnx](Onnx) |
 | `Lodestar.Extensions.AI` | 1.0.0 | [ExtensionsAI](ExtensionsAI) |
 | `Lodestar.Extensions.VectorData` | 1.0.0 | [ExtensionsVectorData](ExtensionsVectorData) |
