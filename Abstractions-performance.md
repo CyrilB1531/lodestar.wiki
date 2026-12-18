@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Abstractions is **1.0.0** — read [its documentation](Abstractions-1.0.0-Lodestar.Abstractions).
+
 [Home](Home) › [Abstractions](Abstractions)
 
 # Performance — Lodestar.Abstractions
