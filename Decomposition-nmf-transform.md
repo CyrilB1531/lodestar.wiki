@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Decomposition is **1.0.0** — read [its documentation](Decomposition-1.0.0-decomposition).
+
 [Home](Home) › [Decomposition](Decomposition) › [Factorization](Decomposition-factorization)
 
 # Nmf.Transform
