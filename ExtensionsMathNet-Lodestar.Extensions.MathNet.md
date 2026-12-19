@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Extensions.MathNet is **1.0.0** — read [its documentation](ExtensionsMathNet-1.0.0-Lodestar.Extensions.MathNet).
-
 [Home](Home) › [ExtensionsMathNet](ExtensionsMathNet)
 
 # Lodestar.Extensions.MathNet

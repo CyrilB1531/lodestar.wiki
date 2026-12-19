@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Preprocessing is **1.0.0** — read [its documentation](Preprocessing-1.0.0-Lodestar.Preprocessing).
-
 [Home](Home) › [Preprocessing](Preprocessing) › [Feature scaling](Preprocessing-scaling)
 
 # StandardScaler.PartialFit

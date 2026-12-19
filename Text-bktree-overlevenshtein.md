@@ -1,6 +1,3 @@
-> **Development build.** This page describes `main`, not a released package.
-> The latest published Lodestar.Text is **1.0.1** — read [its documentation](Text-1.0.1-quickstart).
-
 [Home](Home) › [Text](Text) › [String indexing](Text-indexing)
 
 # BkTree.OverLevenshtein
