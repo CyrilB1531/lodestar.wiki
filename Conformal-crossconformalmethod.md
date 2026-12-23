@@ -1,3 +1,6 @@
+> **Development build.** This page describes `main`, not a released package.
+> The latest published Lodestar.Conformal is **1.0.0** — read [its documentation](Conformal-1.0.0-conformal).
+
 [Home](Home) › [Conformal](Conformal) › [Conformal prediction](Conformal-prediction)
 
 # CrossConformalMethod
